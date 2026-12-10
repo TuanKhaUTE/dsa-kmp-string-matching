@@ -117,7 +117,7 @@ Năm commit cục bộ đã được xác nhận bằng git log. Chưa có remot
 | f3297f1 | docs: map syllabus and week one rubric | Chưa có; remote chưa tạo. |
 | 1ac5455 | docs: record design decisions and AI usage | Chưa có; remote chưa tạo. |
 
-Commit chứa báo cáo này sẽ được tạo sau khi rà soát cuối; SHA của nó sẽ có trong git log và câu trả lời cuối.
+Commit chứa báo cáo này được tạo sau khi rà soát cuối: `5604352` (`docs: draft week one progress report`).
 
 ## 12. Vấn đề còn mở và giới hạn
 
