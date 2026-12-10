@@ -19,7 +19,7 @@ Tệp Markdown này là bản nội dung đầy đủ để nhập portal; báo 
 | Tài khoản GitHub đã xác nhận qua kết nối | TuanKhaUTE |
 | Repository URL | [TuanKhaUTE/dsa-kmp-string-matching](https://github.com/TuanKhaUTE/dsa-kmp-string-matching) — private, nhánh `main`; không đổi visibility. Tại mốc review `d58be7a`, có 8 commit trên remote. |
 
-Repository local đang ở nhánh `main`. Ở mốc review ban đầu, remote HEAD đã được xác minh khớp `main` tại `d58be7adfa9aed03c0ee79843417f5d8925f16d8`; phần tài liệu sửa trong phiên này sẽ có commit riêng và phải xác minh lại sau push. GitHub metadata trước đó xác nhận visibility `private`, default branch `main`. Các liên kết commit nền có trong mục 11.
+Repository local đang ở nhánh `main`. Ở mốc review ban đầu, remote HEAD đã được xác minh khớp `main` tại `d58be7adfa9aed03c0ee79843417f5d8925f16d8`. Ba commit nội dung của phiên này đã được push; sau push, remote HEAD được xác minh tại `55aac85dd2e96be162168c238d3c0dde92471457`. GitHub metadata trước đó xác nhận visibility `private`, default branch `main`; không đổi visibility. Bản ghi xác minh này sẽ được push trong commit riêng và remote HEAD sẽ được kiểm tra lại sau đó. Các liên kết commit có trong mục 11.
 
 ## 2. Mục tiêu Tuần 1 và trạng thái thực tế
 
@@ -111,7 +111,7 @@ AI đã đọc trực quan đủ 12 trang rubric PDF và tra SIAM/Springer để
 
 ## 11. Commit history có thể xác minh
 
-Tám commit nền đã có tại review HEAD `d58be7adfa9aed03c0ee79843417f5d8925f16d8`; remote HEAD ở mốc đó đã được xác minh trỏ `refs/heads/main`. GitHub metadata trước đây báo `visibility=private`, `default_branch=main`. Các commit sửa tài liệu/report của phiên này sẽ được liệt kê sau khi tạo và push.
+Tám commit nền đã có tại review HEAD `d58be7adfa9aed03c0ee79843417f5d8925f16d8`; remote HEAD ở mốc đó đã được xác minh trỏ `refs/heads/main`. GitHub metadata trước đây báo `visibility=private`, `default_branch=main`. Ba commit nội dung được push lên `main`; lần `git ls-remote --symref origin HEAD refs/heads/main` sau push trả về cùng SHA `55aac85dd2e96be162168c238d3c0dde92471457` cho `HEAD` và `refs/heads/main`.
 
 | SHA | Commit message | Permalink GitHub |
 |---|---|---|
@@ -123,8 +123,11 @@ Tám commit nền đã có tại review HEAD `d58be7adfa9aed03c0ee79843417f5d892
 | 5604352 | docs: draft week one progress report | [5604352](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/5604352c237652fbc4b2eab7dc4879015a020e2a) |
 | 0a1e750 | docs: correct report commit reference | [0a1e750](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/0a1e750b00983c6d0a0d27958d8b3a1641536d7f) |
 | d58be7a | docs: sync week one report with GitHub | [d58be7a](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/d58be7adfa9aed03c0ee79843417f5d8925f16d8) |
+| e40e8ec | docs: correct KMP and Rabin-Karp analysis | [e40e8ec](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/e40e8ec) |
+| 5184712 | docs: update Week 1 portal report and AI log | [5184712](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/5184712) |
+| 55aac85 | docs: add Week 1 progress report in Word | [55aac85](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/55aac85) |
 
-Các commit sửa report, AI log và tài liệu sẽ được thêm vào bằng các commit riêng trong phiên này.
+Một commit tiếp theo ghi lại bảng commit và xác minh push đã nêu; sau đó remote HEAD được kiểm tra lại.
 
 ## 12. Vấn đề còn mở và giới hạn
 
