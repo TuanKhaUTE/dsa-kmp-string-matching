@@ -1,6 +1,6 @@
 # Báo cáo tiến độ Final Project - Tuần 1
 
-> **TRẠNG THÁI: BẢN NHÁP DO AI HỖ TRỢ - CHƯA SẴN SÀNG NỘP.** Sinh viên cần tự đọc, kiểm tra và viết lại phần giải thích bằng lời của mình; tự làm trace bằng tay; xác minh với syllabus/hướng dẫn chính thức; cập nhật repository link và bằng chứng thật. Không dùng nguyên văn như lời cam kết cá nhân.
+> **TRẠNG THÁI: BẢN NHÁP ĐỂ SINH VIÊN RÀ SOÁT.** Phần hand trace, teach-back và xác minh syllabus còn chờ sinh viên. Báo cáo ghi rõ repository baseline chưa tìm thấy; không tự nhận đã clone hoặc chạy test gốc.
 
 Tệp Markdown này là bản nội dung đầy đủ để nhập portal; báo cáo Word được cung cấp riêng dưới tên `DSA_Week1_ProgressReport_KMP.docx`. Nội dung portal gồm cả các trường khai báo AI ở mục 10.
 
@@ -17,17 +17,30 @@ Tệp Markdown này là bản nội dung đầy đủ để nhập portal; báo 
 | Hạn báo cáo Tuần 1 | 11/12/2026 (theo định dạng ngày/tháng/năm trong brief) |
 | Thư mục local | D:\School\DSA\dsa-kmp-string-matching |
 | Tài khoản GitHub đã xác nhận qua kết nối | TuanKhaUTE |
-| Repository URL | [TuanKhaUTE/dsa-kmp-string-matching](https://github.com/TuanKhaUTE/dsa-kmp-string-matching) — private, nhánh `main`; không đổi visibility. Tại mốc review `d58be7a`, có 8 commit trên remote. |
+| Repository đích | [TuanKhaUTE/dsa-kmp-string-matching](https://github.com/TuanKhaUTE/dsa-kmp-string-matching) — private, nhánh `main`; đây là repo cá nhân, không phải repository nguồn của nhóm vòng trước. |
 
-Repository local đang ở nhánh `main`. Ở mốc review ban đầu, remote HEAD đã được xác minh khớp `main` tại `d58be7adfa9aed03c0ee79843417f5d8925f16d8`. Ba commit nội dung của phiên này đã được push; sau push, remote HEAD được xác minh tại `55aac85dd2e96be162168c238d3c0dde92471457`. GitHub metadata trước đó xác nhận visibility `private`, default branch `main`; không đổi visibility. Bản ghi xác minh này sẽ được push trong commit riêng và remote HEAD sẽ được kiểm tra lại sau đó. Các liên kết commit có trong mục 11.
+Khi bắt đầu tiếp nhận baseline, `main`, `origin/main` và remote HEAD cùng ở `62f37961d51e243397b21a171cc94395de44d863`; tại thời điểm đó có 12 commit tài liệu của project cá nhân. Nhánh backup local `backup/pre-baseline-audit-2026-12-10` giữ nguyên commit này. Repo vẫn private; visibility không thay đổi. Không có commit hoặc source nào từ nhóm trước được nhập.
+
+Theo email ngày 10/12/2026 do em cung cấp, thầy Huỳnh Xuân Phụng chỉ đạo: “Em tạo repo mới, clone bài 2 bạn kia về làm tiếp.” Em và trợ lý AI đã tìm repository của hai bạn có MSSV 25110018 và 25110017 trong tài liệu truy cập được, Drive, GitHub và email kết nối nhưng chưa xác định được URL đúng. Vì vậy em chưa thể clone, xác minh baseline SHA, kiểm tra số commit/test hay chạy test. Chi tiết và giới hạn xác minh nằm trong [BASELINE_AUDIT.md](../../BASELINE_AUDIT.md).
 
 ## 2. Mục tiêu Tuần 1 và trạng thái thực tế
 
-Tuần 1 cần làm rõ bài toán, chọn thuật toán/cấu trúc dữ liệu, chuẩn bị trace bằng tay, lập test plan và benchmark plan, đối chiếu syllabus, ghi AI usage và lên lịch bốn tuần.
+Trong tuần này, em tập trung tìm hiểu bài toán KMP và tiếp nhận chỉ đạo kế thừa source code vòng trước. Em cũng cập nhật kế hoạch kiểm thử, benchmark, syllabus mapping và báo cáo. Repository nguồn chưa tìm thấy nên phần kiểm kê code/test vẫn để mở.
 
 AI đã soạn tài liệu yêu cầu, thiết kế, kế hoạch kiểm tra/đo, syllabus mapping tạm, roadmap, worksheet trống và trace tham khảo. AI đã đọc rubric cục bộ và kiểm chứng thư mục hai nguồn nghiên cứu dự kiến. Các tài liệu này chưa được sinh viên xác nhận.
 
-Chưa hoàn thành: trace viết tay thật, sinh viên teach-back, xác nhận syllabus/mẫu báo cáo/chính sách, xác nhận baseline vòng trước và mời giảng viên vào repo (chưa có GitHub username). Repository riêng, push `main` và permalink commit đã xác minh. Chưa có mã nguồn, test chạy, benchmark, corpus hay kết quả đọc/tái lập nghiên cứu.
+Chưa hoàn thành: tìm đúng repository baseline; chạy test gốc; hand trace viết tay; teach-back; đối chiếu syllabus/mẫu chính thức; và mời giảng viên vào repo (chưa có GitHub username). Chưa có source baseline, test output, benchmark, corpus hay kết quả nghiên cứu do sinh viên tự tái lập.
+
+### Kết quả tiếp nhận baseline
+
+| Hạng mục | Trạng thái |
+|---|---|
+| Chỉ đạo | Theo email thầy Huỳnh Xuân Phụng ngày 10/12/2026 do em cung cấp: tạo repo mới và tiếp tục từ bài 2 của hai bạn trước. |
+| Repository/commit nguồn | Chưa tìm thấy URL hoặc SHA có thể xác minh đúng nhóm MSSV 25110018, 25110017. |
+| Con số trong brief | 17 test và 39 commit chưa được kiểm chứng; không ghi là kết quả thực tế. |
+| Ngôn ngữ/cấu trúc/chức năng | Chưa xác định vì chưa có README hoặc source để đọc. |
+| Test baseline | Chưa chạy; không có command/output để lưu. Đây không phải kết quả pass hoặc fail. |
+| Quyết định | Chưa clone/import; không dùng repo KMP khác thay thế. Chi tiết: [BASELINE_AUDIT.md](../../BASELINE_AUDIT.md). |
 
 ## 3. Hiểu bài toán
 
@@ -46,15 +59,15 @@ Các yêu cầu bổ sung gồm raw CSV, input edge/large/trace, giải thích �
 
 ## 4. Lựa chọn thuật toán và cấu trúc dữ liệu
 
-Thiết kế đề xuất dùng C++17 và thư viện chuẩn; đây là giả định chưa được kiểm tra với hướng dẫn ngôn ngữ chính thức. API dự kiến nhận string_view và trả vector<size_t>. Prefix function dùng vector<size_t> vì cần truy cập bảng theo chỉ số; vector kết quả giữ mọi vị trí theo thứ tự.
+Thiết kế thuật toán trong tài liệu hiện là tham chiếu, chưa đối chiếu với source nhóm trước. C++17, `string_view`, byte offset và API `vector<size_t>` là giả định cũ; em sẽ chỉ giữ chúng nếu phù hợp với baseline và yêu cầu môn.
 
-- **KMP:** pi[i] là độ dài border proper dài nhất của P[0..i]. Khi mismatch ở trạng thái j, chuyển sang pi[j-1]. Con trỏ T không quay lùi. Pseudocode dùng cờ `matched` để không lặp lại so sánh thành công tại j>0. Phi=j tăng nhiều nhất n; mỗi fallback mismatch giảm ít nhất 1, nên có nhiều nhất n fallback. Tối đa một so sánh không phải fallback cho mỗi byte, do đó scan có tối đa 2n phép so sánh ký tự; prefix function tốn O(m), và ghi mọi match tốn O(occ). Tổng là O(n+m+occ).
+- **KMP:** pi[i] là độ dài border proper dài nhất của P[0..i]. Khi mismatch ở trạng thái j, chuyển sang pi[j-1]. Con trỏ text không lùi. Pseudocode tham chiếu dùng cờ `matched` để không so sánh lặp lại cặp ký tự thành công sau vòng fallback. Chứng minh giới hạn phép so sánh nằm ngay dưới đây; cần đối chiếu cách cài với baseline trước khi áp dụng cho source thật.
 - **Naive Search:** thử từng vị trí bắt đầu và so sánh từ đầu mẫu. Cách cài đơn giản, độc lập để làm oracle; worst case O(nm).
-- **Rabin-Karp:** cập nhật fingerprint cửa sổ bằng hash cuộn uint64_t. Hash bằng nhau chỉ tạo ứng viên; phải xác minh bytes trước khi báo match. Nếu có `occ` match thật và `c` false hash collisions, tổng work là O(n+m+m(occ+c)): phần xác minh match thật O(m*occ), false collision O(m*c). Với nhiều collision giả, trường hợp xấu là O(nm). Fixed-base hash modulo 2^64 không có cam kết expected-time tổng quát nếu chưa nêu giả định hash phù hợp.
+- **Rabin-Karp:** phương án tham chiếu cập nhật fingerprint cửa sổ bằng hash cuộn 64-bit. Hash bằng nhau chỉ tạo ứng viên; phải xác minh nội dung thật. Nếu có `occ` match thật và `c` false hash collisions, tổng work là O(n+m+m(occ+c)): xác minh match thật O(m*occ), collision giả O(m*c). Cần kiểm tra hash và API thực tế của baseline trước khi coi đây là thiết kế cuối.
 
-Với KMP, prefix function tốn O(m), scan có tối đa 2n phép so sánh ký tự theo pseudocode có cờ `matched`: nhiều nhất n phép so sánh fallback và nhiều nhất một so sánh cuối/so sánh khớp cho từng byte text. Dạng pseudocode cũ vừa thoát vòng `while` vì ký tự bằng nhau vừa chạy `if` so sánh lại cặp đó, nên không khớp với chứng minh 2n; thiết kế đã đổi pseudocode để chỉ đếm một lần. Có thêm O(occ) để ghi các vị trí, nên tổng là O(n+m+occ).
+Trong pseudocode KMP, mỗi mismatch ở vòng fallback làm j giảm ít nhất 1. Qua toàn bộ scan, j tăng không quá n lần, nên số fallback mismatch cũng không quá n. Với mỗi byte text còn nhiều nhất một so sánh cuối: so sánh khớp trong vòng lặp hoặc phép kiểm tra khi j = 0. Cờ `matched` ngăn tính lại phép so sánh thành công vừa làm thoát vòng lặp. Vì vậy scan có tối đa 2n phép so sánh; prefix function tốn O(m), còn ghi mọi vị trí tốn O(occ), tổng là O(n+m+occ). Dạng pseudocode cũ vừa thoát `while` khi hai ký tự bằng nhau vừa chạy `if` so sánh lại cặp đó, nên giới hạn 2n không áp dụng cho dạng ấy.
 
-Chỉ số dự kiến là byte offset zero-based. Mẫu rỗng được đề xuất trả [0..n]; cả hai quy ước này cần giảng viên xác nhận nếu có quy định chính thức khác. Xem [thiết kế chi tiết](../../ALGORITHM_DESIGN.md).
+Byte offset zero-based và quy ước mẫu rỗng `[0..n]` là các đề xuất cũ, chưa đối chiếu với baseline hoặc hướng dẫn chính thức. Xem [thiết kế chi tiết](../../ALGORITHM_DESIGN.md).
 
 ## 5. Trace ngắn và trạng thái bằng chứng
 
@@ -72,7 +85,7 @@ Worksheet trống: [TRACE_WORKSHEET.md](../../evidence/week-1/TRACE_WORKSHEET.md
 - Va chạm hash: ép fingerprint bằng nhau giữa hai cửa sổ có bytes khác nhau, xác nhận bước so sánh nội dung loại match giả.
 - Adversarial/large: a^(n-1)b với a^(m-1)b; a^n với a^(m-1)b; chuỗi a^n có pattern a^m để kiểm tra match dày.
 
-**Đã chạy:** 0 test case trong phiên Tuần 1. Các con số trên là mục tiêu kế hoạch, không phải kết quả. Kết quả cuối cần nêu số lượng thực chạy và mismatch thật.
+**Test của project cá nhân:** chưa chạy; các con số trên là mục tiêu, không phải kết quả. **Test baseline:** chưa chạy vì source/repository chưa có. Kết quả cuối cần nêu đúng số lượng thực chạy và mismatch thật.
 
 ## 7. Kế hoạch benchmark
 
@@ -97,21 +110,21 @@ Bất nhất cần ghi nhãn: preprint arXiv của bài thứ hai có năm 2022,
 
 ## 10. AI usage và xác minh
 
-AI Usage Log đã bắt đầu trong [AI_USAGE_LOG.md](../../../AI_USAGE_LOG.md). Phiên trước dùng Codex desktop, GitHub connected tools, Computer Use và web search; runtime chỉ hiện model family GPT-6, không lộ build cụ thể. Theo thông tin sinh viên cung cấp, lượt ChatGPT review trước đã đọc 14 tệp Markdown, 8 commit và 16 internal links tại HEAD `d58be7a`, rồi nêu ba vấn đề được sửa trong phiên này: chi phí xác minh Rabin-Karp, so sánh KMP bị đếm lặp và giới hạn alphabet 320. Codex tra lại claim alphabet 320 trên trang nhà xuất bản Springer. AI review là kiểm tra của AI; chưa có human verification của sinh viên.
+AI Usage Log ở [AI_USAGE_LOG.md](../../../AI_USAGE_LOG.md) ghi các tương tác đáng kể. Theo thông tin sinh viên cung cấp, ChatGPT từng review 14 tệp Markdown, 8 commit và 16 internal links tại HEAD `d58be7a`; sau đó ba phát hiện về độ phức tạp Rabin-Karp, đếm so sánh KMP và alphabet 320 được sửa. Ở phiên này, AI tìm baseline trong GitHub, Drive và email nhưng chưa tìm được nguồn đúng. AI review và search không thay cho human verification; sinh viên chưa xác nhận độc lập source hoặc nội dung báo cáo.
 
-AI đã đọc trực quan đủ 12 trang rubric PDF và tra SIAM/Springer để kiểm tra thư mục. Ở lần kiểm tra hiện tại, script đã quét 19 internal Markdown links và không phát hiện target/anchor hỏng; kiểm tra XML của báo cáo Word xác nhận 199/199 run văn bản dùng Times New Roman màu đen và tài liệu có 9 bảng. `style_lint.py` hoàn tất với exit code 0; heuristic nhận diện một số tiêu đề bìa/nhãn bảng là heading-like dù lưu bằng Normal và định dạng trực tiếp. AI đã xem đủ 7 trang trong Microsoft Word Print Layout; không thấy tràn/cắt chữ. Chưa xuất được PDF/PNG vì máy thiếu LibreOffice `soffice.exe`. AI chưa chạy compiler/test/benchmark, chưa có sinh viên xác minh, và chưa có sửa đổi do sinh viên thực hiện.
+AI đã đọc rubric PDF và tra SIAM/Springer ở phiên trước. Trong phiên này, GitHub API xác nhận repo đích private, default branch `main`, remote HEAD `62f37961d51e243397b21a171cc94395de44d863`, khớp local lúc bắt đầu; nhánh backup trỏ cùng SHA. Tìm kiếm Drive, Gmail và GitHub không tìm được source baseline. Chưa chạy compiler, test baseline, benchmark hoặc triển khai Week 2. Sinh viên chưa xác minh độc lập báo cáo.
 
 ### Các trường khai báo AI trên portal
 
 - **AI tool:** Codex desktop; GitHub connected tools; web search.
 - **Model/version:** GPT-6 (tên triển khai chi tiết không được runtime hiển thị).
-- **Prompt used:** Brief Final Project đính kèm và yêu cầu hiện tại sửa ba phát hiện từ review ChatGPT, hoàn thiện báo cáo Word/nội dung portal, kiểm tra link/diff, commit và push nếu PASS.
+- **Prompt used:** Brief Final Project đính kèm; yêu cầu tiếp tục từ chỉ đạo email của giảng viên, tìm/xác minh repo của MSSV 25110018 và 25110017, audit R1-R6, chỉ tích hợp đúng baseline, cập nhật báo cáo Word/portal, và commit/push khi validation PASS.
 - **AI-generated output:** Bản nháp requirements, thuật toán, test/benchmark plan, mapping, roadmap, worksheet trống, trace tham khảo, report, checklist, AI log và các sửa đổi phân tích/benchmark/report trong phiên này.
 - **Revised/completed version:** AI đã cập nhật tài liệu và soạn báo cáo Word cùng nội dung portal. Không có sinh viên sửa/duyệt được ghi nhận; sinh viên vẫn cần viết lại teach-back, tự làm trace thật, xác nhận syllabus/giả định và bổ sung kết quả thực nghiệm sau này.
 
 ## 11. Commit history có thể xác minh
 
-Tám commit nền đã có tại review HEAD `d58be7adfa9aed03c0ee79843417f5d8925f16d8`; remote HEAD ở mốc đó đã được xác minh trỏ `refs/heads/main`. GitHub metadata trước đây báo `visibility=private`, `default_branch=main`. Ba commit nội dung được push lên `main`; lần `git ls-remote --symref origin HEAD refs/heads/main` sau push trả về cùng SHA `55aac85dd2e96be162168c238d3c0dde92471457` cho `HEAD` và `refs/heads/main`.
+Các commit trong bảng dưới đây là lịch sử project cá nhân của Trần Tuấn Kha, không phải commit kế thừa từ nhóm trước. Tại đầu công việc baseline intake, có 12 commit; remote HEAD `62f37961d51e243397b21a171cc94395de44d863` được GitHub API xác nhận khớp local. Repo private, nhánh `main`. Không có history baseline được nhập.
 
 | SHA | Commit message | Permalink GitHub |
 |---|---|---|
@@ -126,27 +139,34 @@ Tám commit nền đã có tại review HEAD `d58be7adfa9aed03c0ee79843417f5d892
 | e40e8ec | docs: correct KMP and Rabin-Karp analysis | [e40e8ec](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/e40e8ec) |
 | 5184712 | docs: update Week 1 portal report and AI log | [5184712](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/5184712) |
 | 55aac85 | docs: add Week 1 progress report in Word | [55aac85](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/55aac85) |
+| 62f3796 | docs: record Week 1 commit evidence | [62f3796](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/62f37961d51e243397b21a171cc94395de44d863) |
 
-Một commit tiếp theo ghi lại bảng commit và xác minh push đã nêu; sau đó remote HEAD được kiểm tra lại.
+Đây là 12 commit có sẵn trước khi bắt đầu tiếp nhận baseline. Các commit thay đổi tài liệu trong phiên hiện tại được phân biệt trong lịch sử Git sau khi hoàn thành.
+
+### Commit sau khi tiếp nhận chỉ đạo
+
+| SHA | Nội dung | Link |
+|---|---|---|
+| eda9de3 | Ghi nhận tìm kiếm và blocker baseline; cập nhật hướng dẫn, yêu cầu, kế hoạch, thiết kế, test/benchmark plan, rubric và syllabus mapping. | [eda9de3](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/eda9de3) |
 
 ## 12. Vấn đề còn mở và giới hạn
 
 - Syllabus Appendix A và chính sách liêm chính riêng chưa tìm thấy. Có mẫu OOP `OOP_Week3_ProgressReport_Elearning.docx` ngoài thư mục DSA; báo cáo Word này dùng bố cục và logo của mẫu làm tham khảo, không lấy dữ kiện OOP. Chưa có weekly template riêng của DSA.
 - C++17, byte indexing và empty-pattern behavior đang là quyết định đề xuất.
-- Giảng viên chưa xác nhận baseline vòng trước; không dùng tài sản của nhóm khác.
-- Git 2.51.1 và Python 3.13 có sẵn; GitHub CLI `gh` và compiler C++ chưa có trong PATH nên chưa build/test. Repo private đã tạo và push; chưa biết username GitHub của giảng viên để mời.
+- Giảng viên đã chỉ đạo kế thừa; repository nguồn chưa tìm thấy. Không có baseline SHA, commit/test count, source tree, language, build command hoặc test result để báo.
+- C++17, byte indexing, API và empty-pattern behavior chỉ là giả định cũ. Repo đích private; chưa biết username GitHub của giảng viên để mời.
 - Chưa có nghiên cứu sinh viên đọc, thí nghiệm, dữ liệu corpus, benchmark hay ảnh trace.
 - Bản report do AI soạn chưa phải lời văn sinh viên, và không được nộp nguyên dạng.
 
 ## 13. Cam kết Tuần 2
 
-Sinh viên cần xác nhận tài liệu/ngôn ngữ/empty pattern với giảng viên, viết tay và nộp trace, cung cấp username giảng viên để cấp quyền xem repo private, cài compiler, rồi bắt đầu KMP + Naive Search và test cố định/ngẫu nhiên. Mục tiêu là chạy 10.000 cặp oracle, lưu số thực tế, lập luận complexity bằng lời của sinh viên và cập nhật báo cáo bằng commit nhỏ, có kiểm chứng.
+Trước khi bắt đầu Week 2, em cần nhận URL/quyền truy cập repository đúng, clone baseline riêng, đọc toàn bộ source/tests/history/build instructions, chạy test gốc và lập bảng đối chiếu R1-R6. Chỉ sau audit mới chốt môi trường và phần cần bổ sung. Hand trace và teach-back vẫn do em tự hoàn thành; Week 2 chưa bắt đầu.
 
 ## 14. Rubric Tuần 1 - checklist trạng thái
 
 | Tiêu chí tuần | Trạng thái tại 10/12/2026 |
 |---|---|
-| A1 - Tiến độ có artifact và lịch sử xác minh được | Lịch sử commit đã push; remote HEAD và permalink xác minh được. Trace viết tay của sinh viên chưa có. Chưa đủ. |
+| A1 - Tiến độ có artifact và lịch sử xác minh được | Có audit tìm nguồn và history của repo cá nhân; baseline source/test chưa xác minh, trace viết tay chưa có. Chưa đủ. |
 | A2 - Hiểu bằng lời riêng/teach-back | Có bản nháp AI và câu hỏi ôn; sinh viên chưa viết lại/trả lời. Chờ sinh viên. |
 | A3 - AI log và xác minh cụ thể | Log đã ghi đầu ra/lỗi thật; sinh viên chưa tự xác minh. Một phần, chưa đủ. |
 | A4 - Liên hệ syllabus | Mapping theo Project 17 trong PDF; chưa đối chiếu syllabus chính thức. Tạm thời. |
