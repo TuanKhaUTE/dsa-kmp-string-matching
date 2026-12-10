@@ -124,9 +124,11 @@ Các permalinks đại diện cho hand trace, tích hợp baseline và các thay
 | `36299ed78615083eb04dc0d26c37bc7760e66ba0` | Merge tích hợp baseline, parent thứ hai là source SHA | [commit](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/36299ed78615083eb04dc0d26c37bc7760e66ba0) |
 | `e37a3ade8318711a47db62ca3386f6f960e11004` | Ghi baseline kế thừa, audit R1-R6 và kết quả validation | [commit](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/e37a3ade8318711a47db62ca3386f6f960e11004) |
 | `3011e0fe2b6037684817191790328a6db5346ebb` | Ghi AI log, privacy scan và cập nhật README/rubric | [commit](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/3011e0fe2b6037684817191790328a6db5346ebb) |
+| `a56c04c704312c89dc86d7896e3bc7058bb94524` | Hoàn thiện portal report Week 1 | [commit](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/a56c04c704312c89dc86d7896e3bc7058bb94524) |
+| `dea4d31a326414e43cfdebd9fe58e817d43e71e8` | Đồng bộ Word report với baseline audit | [commit](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/dea4d31a326414e43cfdebd9fe58e817d43e71e8) |
 | `faea3a8c09ba217b797a2b40d97567538329c371` | Baseline source main | [source commit](https://github.com/tobyasteria/KMP-String-Matching/commit/faea3a8c09ba217b797a2b40d97567538329c371) |
 
-Commit audit và AI/privacy phía trên đã được tạo cục bộ sau khi validation pass; push lên repository cá nhân sẽ được thực hiện sau vòng kiểm tra cuối. Full log: [main commit history](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commits/main).
+Các commit audit, AI/privacy, portal và Word trong bảng đã được tạo cục bộ sau khi validation pass; push `main` lên repository cá nhân sẽ được thực hiện sau vòng kiểm tra cuối. Full log: [main commit history](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commits/main).
 
 ## 11. Rubric Week 1 và mục còn thiếu
 
