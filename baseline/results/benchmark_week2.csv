@@ -1,0 +1,7 @@
+Dataset,TextLength,PatternLength,Repetitions,NaiveAvg_us,KMPAvg_us,MatchCount,Verification
+Natural,10000,10,10,13.300,19.960,135,PASS
+Natural,50000,10,10,55.490,93.380,676,PASS
+Natural,100000,10,10,110.740,197.560,1352,PASS
+Adversarial,10000,101,10,556.320,34.770,0,PASS
+Adversarial,50000,101,10,3953.760,206.670,0,PASS
+Adversarial,100000,101,10,8144.380,376.770,0,PASS
