@@ -9,7 +9,9 @@ Theo chỉ đạo của giảng viên ngày 10/12/2026 (email được sinh viê
 
 ## Trạng thái
 
-Tại thời điểm tiếp nhận, `main` có 12 commit tài liệu của project riêng này và được giữ nguyên; nhánh backup local `backup/pre-baseline-audit-2026-12-10` trỏ về commit `62f3796`. Chưa có source baseline được xác minh, nên không biết số commit/test gốc và chưa chạy test baseline. Chưa có số liệu benchmark hay ảnh trace viết tay của sinh viên.
+Tại thời điểm tiếp nhận, `main` có 12 commit tài liệu của project riêng này và được giữ nguyên; nhánh backup local `backup/pre-baseline-audit-2026-12-10` trỏ về commit `62f3796`. Chưa có source baseline được xác minh, nên không biết số commit/test gốc và chưa chạy test baseline. Benchmark chưa chạy. Sinh viên đã cung cấp hai ảnh hand trace viết tay theo hướng dẫn ChatGPT; ChatGPT đã review kết quả. Việc này chưa thay cho independent teach-back hoặc oral defense.
+
+Ảnh gốc được giữ nguyên: [Hand trace page 1](docs/evidence/week-1/hand_trace_page_1.webp) và [Hand trace page 2](docs/evidence/week-1/hand_trace_page_2.webp). Trước khi đổi visibility, quét 16 commit lịch sử không thấy mẫu credentials, nhưng history có student IDs của nhóm vòng trước. Repository vẫn private cho tới khi việc công khai các định danh đó được cho phép hoặc có kế hoạch xử lý history được duyệt.
 
 ## Tài liệu
 
@@ -25,6 +27,8 @@ Tại thời điểm tiếp nhận, `main` có 12 commit tài liệu của proje
 - [Báo cáo Tuần 1 dạng Markdown để nhập portal](docs/reports/week-1/REPORT.md)
 - [Báo cáo Tuần 1 dạng Word](DSA_Week1_ProgressReport_KMP.docx)
 - [Worksheet trace trống](docs/evidence/week-1/TRACE_WORKSHEET.md)
+- [Hand trace page 1](docs/evidence/week-1/hand_trace_page_1.webp)
+- [Hand trace page 2](docs/evidence/week-1/hand_trace_page_2.webp)
 
 Repository GitHub riêng tư: [TuanKhaUTE/dsa-kmp-string-matching](https://github.com/TuanKhaUTE/dsa-kmp-string-matching). `origin` đã cấu hình, nhánh `main` đã push và remote HEAD được xác minh khớp local sau mỗi lần push. Tài khoản GitHub là `TuanKhaUTE`.
 
