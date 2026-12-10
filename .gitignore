@@ -1,0 +1,14 @@
+# Build output
+/build/
+*.o
+*.obj
+*.exe
+*.pdb
+
+# IDE state
+.vs/
+*.user
+*.suo
+
+# Local scratch files
+/tmp/
