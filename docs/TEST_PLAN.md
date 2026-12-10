@@ -3,6 +3,10 @@
 **Ngày:** 10/12/2026<br>
 **Trạng thái:** Kế hoạch; chưa có test nào được chạy
 
+## Cổng kiểm thử baseline
+
+Giảng viên đã chỉ đạo kế thừa source nhóm trước nhưng repository chưa xác định được. Không có baseline test command hoặc test suite để chạy và lưu output. Không coi 17 tests trong brief là số test đã kiểm tra; xem [BASELINE_AUDIT.md](BASELINE_AUDIT.md). Kế hoạch bên dưới là đề xuất của project cá nhân, chưa chạy và chưa thay thế test gốc.
+
 ## Quy ước cho kết quả kỳ vọng
 
 Chỉ số là byte offset zero-based; kết quả sắp tăng dần; match chồng lấn được giữ. Mẫu rỗng dự kiến trả mọi ranh giới [0..n], chờ xác nhận giảng viên. Mỗi test đối chiếu KMP và Rabin-Karp với Naive Search, trừ property test chỉ kiểm tra prefix function.

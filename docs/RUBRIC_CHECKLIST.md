@@ -2,13 +2,13 @@
 
 **Nguồn đang dùng:** D:\School\DSA\rubric.pdf, mục 3.1-3.2.<br>
 **Ngày rà soát:** 10/12/2026<br>
-**Trạng thái:** Rubric cục bộ đã đọc; syllabus chính thức và mẫu tuần chưa tìm thấy.
+**Trạng thái:** Rubric cục bộ đã đọc; syllabus chính thức, mẫu tuần và repository baseline chưa tìm thấy.
 
 Rubric nêu báo cáo tuần có phần chung và phần teach-back cá nhân. Tuần 1 cần vấn đề viết lại bằng lời của sinh viên, lựa chọn phương pháp/cấu trúc dữ liệu có lý do, ví dụ trace do sinh viên tự làm bằng tay, test plan, syllabus mapping và AI log. Tài liệu này là checklist công việc, không phải dự đoán điểm.
 
 | Tiêu chí | Bằng chứng hiện có | Trạng thái |
 |---|---|---|
-| A1. Tiến độ thật, artifact tuần và lịch sử có thể kiểm tra (2.0) | Có báo cáo Word, nội dung portal, tài liệu và lịch sử commit trên repo private; trace viết tay thật của sinh viên chưa có. | Chưa đủ. |
+| A1. Tiến độ thật, artifact tuần và lịch sử có thể kiểm tra (2.0) | Có báo cáo Word, portal, tài liệu và audit ghi lại tìm kiếm baseline; source/test/commit gốc chưa xác minh, trace viết tay thật chưa có. | Chưa đủ. |
 | A2. Hiểu bằng lời riêng và teach-back cá nhân (2.5) | Có bản giải thích kỹ thuật và câu hỏi tự luyện do AI hỗ trợ. Sinh viên chưa rà soát, viết lại hay trả lời probe. | Chờ sinh viên. |
 | A3. AI có log và xác minh cụ thể (1.5) | AI_USAGE_LOG.md ghi các tương tác đáng kể, review AI, ba phát hiện, sửa đổi và cách kiểm tra. AI review không thay thế xác minh của sinh viên. | Có log; cần sinh viên xác minh. |
 | A4. Nối với chủ đề syllabus (1.0) | Có mapping Project 17 theo rubric PDF. PDF yêu cầu kiểm tra lại với syllabus chính thức. | Tạm thời. |

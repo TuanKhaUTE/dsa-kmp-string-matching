@@ -8,13 +8,13 @@
 
 ## Mục tiêu
 
-Hoàn thành một chương trình C++17 nhỏ, dễ giải thích, tìm tất cả lần xuất hiện của mẫu bằng KMP; dùng Naive Search làm đối chiếu độc lập và Rabin-Karp làm thuật toán so sánh. Mọi kết luận cuối kỳ phải gắn với mã, dữ liệu, log và cách đo có thể lặp lại.
+Tiếp nhận source code của nhóm vòng trước theo chỉ đạo của giảng viên, kiểm tra baseline trước rồi chỉ bổ sung phần còn thiếu so với yêu cầu R1-R6. Ngôn ngữ, compiler, API và cấu trúc sẽ theo source đã xác minh; C++17 trong tài liệu hiện là giả định chưa được đối chiếu.
 
 ## Phạm vi và giới hạn
 
-- Tuần 1 chỉ lập hồ sơ dự án, thiết kế, worksheet trace trống, kế hoạch kiểm thử và benchmark. Chưa viết thuật toán hay tạo số liệu.
-- Không dùng lại mã, test, commit hoặc số liệu của nhóm khác khi chưa có xác nhận của giảng viên.
-- Dự kiến C++17 và thư viện chuẩn; cần kiểm tra lại với hướng dẫn chính thức.
+- Tuần 1 lập hồ sơ, tìm đúng repo, lưu bằng chứng tìm kiếm và lập audit. Chưa viết thuật toán hay tạo số liệu.
+- Giảng viên đã chỉ đạo kế thừa; tuy vậy chưa tìm được repo đúng, nên chưa nhập mã, test, commit hay kết quả của nhóm trước.
+- Chỉ bắt đầu phát triển sau khi xác minh topic/thành viên, clone riêng, đọc README/source/tests/history/build và chạy lại test gốc.
 - Bản báo cáo được tạo với AI là tài liệu nháp. Sinh viên phải tự kiểm tra, sửa thành cách diễn đạt của mình và tự hoàn thành trace viết tay trước khi nộp.
 
 ## Tuần 1 - Tìm hiểu và lập kế hoạch
@@ -27,14 +27,15 @@ Hoàn thành một chương trình C++17 nhỏ, dễ giải thích, tìm tất c
 - Chuẩn bị trace mẫu tham khảo và worksheet trống; chưa có ảnh/scan sinh viên tự làm.
 - Lập kế hoạch correctness/property tests, benchmark, nguồn đọc và đối chiếu Project 17.
 - Tạo nhật ký AI với công cụ, prompt, đầu ra, bước xác minh, thay đổi và giới hạn.
+- Ghi nhận email chỉ đạo và tìm kiếm repository nguồn trong [baseline audit](BASELINE_AUDIT.md); nguồn chưa xác định nên chưa clone hoặc chạy test.
 
 ### Còn chờ
 
 - Sinh viên viết trace bằng tay, chụp/scan và tự giải thích lại bằng lời của mình.
 - Xác nhận Appendix A với syllabus chính thức; tìm WEEKLY_REPORT_TEMPLATE.md và chính sách liêm chính nếu có.
-- Giảng viên xác nhận baseline vòng trước có áp dụng hay không và cách cấp quyền xem repo.
+- Nhận URL hoặc quyền truy cập repo nguồn chính xác; audit và chạy test gốc trước khi nhập source/history.
 - Repository private đã tạo dưới owner `TuanKhaUTE`; `origin/main` đã push và remote HEAD được xác minh khớp local. Cần biết username GitHub của giảng viên để cấp quyền xem.
-- C++ compiler chưa có trong PATH nên chưa thể bắt đầu build.
+- Chưa thể xác định compiler/build command của baseline vì chưa có source. Chưa chạy test của nhóm trước.
 
 ### Điều kiện kết thúc tuần
 
@@ -46,8 +47,10 @@ Hoàn thành một chương trình C++17 nhỏ, dễ giải thích, tìm tất c
 
 ## Tuần 2 - Cài đặt phần lõi
 
-- Cài compiler C++17 phù hợp với máy và ghi phiên bản.
-- Tạo API prefix function, KMP search và Naive Search; xử lý overlap, mẫu rỗng và chỉ số byte theo quyết định đã ghi.
+- Cổng bắt đầu: chỉ mở khi tìm và xác minh repo đúng. Clone baseline vào thư mục riêng; đọc README, source, tests, lịch sử và build instructions; lưu SHA gốc.
+- Chọn/cài compiler đúng với ngôn ngữ baseline và ghi phiên bản.
+- Chạy toàn bộ test gốc, lưu lệnh/stdout/stderr và số pass/fail; lập ma trận chức năng R1-R6.
+- Chỉ sau audit mới quyết định phần cần bổ sung; không viết lại tính năng baseline đã có.
 - Thêm kiểm thử ví dụ cố định và oracle độc lập; mục tiêu 10.000 cặp ngẫu nhiên có seed cố định, ghi số case thực chạy và số sai khác thực tế.
 - Viết bản nháp chứng minh correctness và lập luận thế năng cho KMP.
 - Chạy trace bằng tay qua chương trình để kiểm tra đối chiếu, đồng thời lưu một ví dụ AI tạo đầu ra yếu/sai chỉ khi phát hiện thật và ghi cách tìm ra.
@@ -55,9 +58,9 @@ Hoàn thành một chương trình C++17 nhỏ, dễ giải thích, tìm tất c
 
 ## Tuần 3 - Hoàn thiện tính năng và thực nghiệm
 
-- Thêm Rabin-Karp hash cuộn 64-bit, xác minh nội dung khi fingerprint trùng và kiểm thử buộc va chạm.
-- Thêm property test cho failure-link trên 10.000 mẫu ngẫu nhiên tối đa 200 byte; báo số chạy thực tế.
-- Chạy benchmark random/adversarial, ít nhất 5 lần đo mỗi ô; lưu từng lần vào CSV và báo median.
+- Chỉ bổ sung Rabin-Karp hash cuộn 64-bit và test va chạm nếu audit xác nhận baseline chưa có; nếu đã có, kiểm tra và mở rộng thay vì viết lại.
+- Chỉ bổ sung property tests cho failure-link sau khi xác định hệ test hiện tại; ghi đúng số mẫu thực chạy.
+- Sau khi giữ ổn định baseline tests, chạy benchmark random/adversarial, ít nhất 5 lần đo mỗi ô; lưu từng lần vào CSV và báo median.
 - Sinh chuỗi DNA tái lập được 1 MiB (hoặc corpus được phép dùng), tìm 5 mẫu có độ dài khác nhau và ghi wall-clock time.
 - Đọc hai nguồn đã chọn, xác minh trích dẫn, thử tái lập claim “Naive nhanh hơn KMP trong phần lớn các test exact matching, KMP nhanh hơn chỉ 3/600 test” với sai khác protocol được ghi rõ.
 - Thử một tối ưu nhỏ có thể giải thích, ví dụ đổi thứ tự đo hoặc giảm cấp phát; giữ hay bỏ dựa trên số liệu thật.
@@ -74,7 +77,8 @@ Hoàn thành một chương trình C++17 nhỏ, dễ giải thích, tìm tất c
 
 | Rủi ro | Cách xử lý |
 |---|---|
-| Không tìm thấy hướng dẫn chính thức cho ngôn ngữ hoặc syllabus | Giữ giả định được đánh dấu; hỏi giảng viên trước khi chốt. |
+| Chưa tìm thấy repository nguồn | Xin URL/quyền truy cập; không dùng repo khác; chặn việc import và test cho tới khi được xác minh. |
+| Chưa tìm thấy hướng dẫn chính thức cho ngôn ngữ hoặc syllabus | Giữ giả định được đánh dấu; hỏi giảng viên trước khi chốt. |
 | Compiler chưa được cài | Tuần 2 cài đúng công cụ, ghi phiên bản và command; không báo test trước đó. |
 | Giảng viên chưa được cấp quyền vào repository private | Giữ trạng thái pending; xác nhận username GitHub của giảng viên trước khi mời. |
 | Benchmark ngẫu nhiên không giống bài báo | Báo cả điều kiện khác nhau; chỉ gọi là tái lập gần đúng khi protocol không giống nguyên bản. |

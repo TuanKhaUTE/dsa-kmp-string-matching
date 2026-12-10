@@ -3,9 +3,11 @@
 **Ngày:** 10/12/2026<br>
 **Trạng thái:** Đề xuất cho Tuần 1; chưa cài đặt
 
+> **Phạm vi:** Chưa đối chiếu với baseline vì chưa tìm được repository nguồn đúng. C++17, `std::string_view`, byte offsets và API bên dưới là phương án thiết kế ban đầu, không khẳng định source kế thừa dùng ngôn ngữ hay giao diện này. Sau audit sẽ giữ phần phù hợp và thay phần không khớp.
+
 ## Mô hình bài toán
 
-Cho văn bản T dài n byte và mẫu P dài m byte. Trả về mọi vị trí bắt đầu trong T mà P khớp chính xác, theo thứ tự tăng dần và tính từ 0. Hai lần khớp có thể chồng lấn. Ví dụ T = aaaaa và P = aaa cho kết quả [0, 1, 2].
+Mô hình khái niệm là văn bản T dài n symbol và mẫu P dài m symbol. Trả về mọi vị trí bắt đầu mà P khớp chính xác, theo thứ tự tăng dần; hai lần khớp có thể chồng lấn. Ví dụ T = aaaaa và P = aaa cho kết quả [0, 1, 2]. Đơn vị symbol/byte và quy ước chỉ số sẽ được điều chỉnh theo baseline sau khi có source.
 
 Lựa chọn byte offset giúp API nhất quán với std::string_view. Với Unicode UTF-8, chỉ số này là vị trí byte, không phải vị trí ký tự hiển thị. Corpus và ví dụ ban đầu dùng ASCII/DNA.
 

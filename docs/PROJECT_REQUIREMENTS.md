@@ -49,15 +49,17 @@ R1-R6, các yêu cầu bổ sung ở trên, cấu trúc tài liệu gợi ý, c�
 
 ### Giả định thiết kế cần được duyệt hoặc kiểm tra
 
-- Dự kiến dùng C++17 và thư viện chuẩn; chưa thấy quy định ngôn ngữ chính thức.
-- Các chuỗi được xử lý như dãy byte; chỉ số trả về là byte offset zero-based.
+- Ngôn ngữ, API và cấu trúc hiện chưa biết do chưa tìm được repo kế thừa. C++17, `string_view` và byte indexing trong tài liệu thiết kế chỉ là đề xuất trước đó, không được coi là đặc tính baseline.
+- Đơn vị ký tự/chỉ số và quy ước overlap sẽ được đối chiếu với source và yêu cầu chính thức sau khi có repository.
 - Mẫu rỗng dự kiến khớp tại mọi ranh giới từ 0 đến n. Đây là quyết định đề xuất, cần hỏi giảng viên nếu đề môn có quy ước khác.
 - Dùng bộ kiểm thử tự viết nhỏ để tránh phụ thuộc thư viện ngoài; có thể thay đổi sau khi xác nhận môi trường.
 - Dùng chuỗi DNA sinh tái lập được dài 1 MiB nếu không có corpus thực tế được phép dùng.
 
 ## Baseline vòng trước
 
-Đề bài nhắc một nhóm vòng trước có mã số sinh viên khác, 17 bài test tự động và 39 commit. Brief tại thời điểm nhận cho biết sinh viên 23110028 chưa có repository. Repo cá nhân riêng được tạo sau đó; không sử dụng test, commit hay mã của nhóm kia. Cần hỏi giảng viên xem có baseline chính thức nào áp dụng cho cá nhân hay không.
+Ngày 10/12/2026, theo email do sinh viên cung cấp, giảng viên Huỳnh Xuân Phụng chỉ đạo: “Em tạo repo mới, clone bài 2 bạn kia về làm tiếp.” Vì vậy phạm vi project chuyển sang tiếp nhận source của nhóm MSSV 25110018 và 25110017. Brief nêu 17 automated tests và 39 commits; hai con số này chưa được xác minh vì repository nguồn chưa tìm thấy.
+
+Repo đích `TuanKhaUTE/dsa-kmp-string-matching` là project riêng của Trần Tuấn Kha, không phải repo nguồn. Tại thời điểm đầu công việc tiếp nhận, repo đích có 12 commit tài liệu; nhánh backup `backup/pre-baseline-audit-2026-12-10` giữ nguyên SHA `62f37961d51e243397b21a171cc94395de44d863`. Chưa nhập source/test/commit của nhóm trước, không push vào repo gốc, không force-push và không đổi visibility. Xem [BASELINE_AUDIT.md](BASELINE_AUDIT.md).
 
 ## Việc cần xác nhận
 
@@ -65,4 +67,4 @@ R1-R6, các yêu cầu bổ sung ở trên, cấu trúc tài liệu gợi ý, c�
 2. Quy ước cho pattern rỗng và đơn vị chỉ số.
 3. Syllabus Appendix A bản chính thức và mẫu báo cáo tuần.
 4. Cách xin quyền xem repository riêng cho giảng viên.
-5. Baseline vòng trước có áp dụng hay không.
+5. URL repository nguồn chính xác và quyền truy cập; topic/member cần đối chiếu với README hoặc metadata repo.

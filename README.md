@@ -5,15 +5,16 @@
 **Giảng viên:** Huỳnh Xuân Phụng<br>
 **Ngày cập nhật:** 10/12/2026
 
-Đồ án dự kiến cài đặt Knuth-Morris-Pratt (KMP) để tìm tất cả vị trí xuất hiện của một chuỗi mẫu trong văn bản, kể cả các lần xuất hiện chồng lấn. Phần thực nghiệm sẽ đối chiếu KMP với tìm kiếm ngây thơ và Rabin-Karp.
+Theo chỉ đạo của giảng viên ngày 10/12/2026 (email được sinh viên trích dẫn), đồ án sẽ tiếp tục từ source code của nhóm vòng trước. Chưa tìm được đúng repository của nhóm MSSV 25110018 và 25110017, nên chưa clone, kiểm tra source hoặc xác định ngôn ngữ/API. Không dùng repository tương tự thay thế. Chi tiết nằm trong [baseline audit](docs/BASELINE_AUDIT.md).
 
 ## Trạng thái
 
-Hiện chỉ có tài liệu lập kế hoạch Tuần 1. Chưa có mã thuật toán, kết quả kiểm thử, số liệu benchmark, kết quả đọc tài liệu nghiên cứu hay ảnh trace viết tay của sinh viên.
+Tại thời điểm tiếp nhận, `main` có 12 commit tài liệu của project riêng này và được giữ nguyên; nhánh backup local `backup/pre-baseline-audit-2026-12-10` trỏ về commit `62f3796`. Chưa có source baseline được xác minh, nên không biết số commit/test gốc và chưa chạy test baseline. Chưa có số liệu benchmark hay ảnh trace viết tay của sinh viên.
 
 ## Tài liệu
 
 - [Yêu cầu dự án](docs/PROJECT_REQUIREMENTS.md)
+- [Kiểm toán baseline kế thừa](docs/BASELINE_AUDIT.md)
 - [Kế hoạch bốn tuần](docs/PROJECT_PLAN.md)
 - [Thiết kế thuật toán](docs/ALGORITHM_DESIGN.md)
 - [Kế hoạch kiểm thử](docs/TEST_PLAN.md)
@@ -29,8 +30,8 @@ Repository GitHub riêng tư: [TuanKhaUTE/dsa-kmp-string-matching](https://githu
 
 ## Công nghệ dự kiến
 
-C++17, thư viện chuẩn, cấu trúc đơn giản và không cần framework kiểm thử bên ngoài. Máy hiện tại chưa có trình biên dịch C++ trong PATH nên việc cài đặt và chạy chương trình chưa bắt đầu.
+Ngôn ngữ, compiler, thư viện và cấu trúc sẽ theo baseline sau khi tìm đúng repo. C++17 và thư viện chuẩn trong bản thiết kế hiện là giả định, chưa được xác nhận từ code vòng trước.
 
 ## Build/run
 
-Chưa có source code hoặc lệnh build/run đã kiểm chứng trong Tuần 1. Hướng dẫn chạy sẽ được bổ sung cùng phần cài đặt lõi ở Tuần 2 sau khi xác nhận compiler và cấu trúc tệp.
+Chưa có source baseline, lệnh build/run hay test command nào được kiểm chứng. Không bắt đầu triển khai Week 2 cho tới khi nhận và audit đúng repo nguồn.

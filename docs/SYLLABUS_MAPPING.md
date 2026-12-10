@@ -3,6 +3,8 @@
 **Ngày:** 10/12/2026<br>
 **Trạng thái:** Tạm theo rubric tìm thấy; cần so khớp syllabus chính thức
 
+Mapping này mô tả yêu cầu môn học, không phải kết quả kiểm kê source baseline. Repository của nhóm vòng trước chưa tìm thấy nên chưa thể gắn các chủ đề với file/hàm cụ thể. Cập nhật code locations sau khi audit, không suy đoán chức năng đã có.
+
 Rubric cục bộ liệt kê Project 17 “KMP matching” với các chủ đề: String algorithms; prefix function; KMP O(n+m); naive worst case. Ghi chú trong chính PDF yêu cầu kiểm tra và chỉnh cột syllabus theo syllabus chính thức trước khi dùng. Vì vậy mapping dưới đây là tạm thời.
 
 | Chủ đề được liệt kê cho Project 17 | Phần dự kiến trong đồ án | Bằng chứng dự kiến |

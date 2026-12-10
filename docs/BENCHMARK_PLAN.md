@@ -3,6 +3,10 @@
 **Ngày:** 10/12/2026<br>
 **Trạng thái:** Protocol đề xuất; chưa đo thời gian nào
 
+## Quan hệ với baseline kế thừa
+
+Ngôn ngữ, API và cách build của baseline chưa xác định vì chưa tìm được repo đúng. Các cell bên dưới là protocol đề xuất của project cá nhân; chưa chạy và chưa xác nhận tương thích với chương trình vòng trước. Không ghi kết quả benchmark trước khi audit source và test gốc. Xem [BASELINE_AUDIT.md](BASELINE_AUDIT.md).
+
 ## Câu hỏi thực nghiệm
 
 1. KMP giảm thời gian hoặc số phép so sánh đến mức nào trên họ adversarial có tiền tố lặp dài?
