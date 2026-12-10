@@ -2,7 +2,7 @@
 
 **Sinh viên:** Trần Tuấn Kha (23110028)<br>
 **Giảng viên:** Huỳnh Xuân Phụng<br>
-**Ngày cập nhật:** 10/12/2026
+**Ngày cập nhật:** 11/12/2026
 
 Theo chỉ đạo của giảng viên được em cung cấp, project kế thừa bài của hai sinh viên vòng trước. Baseline đã xác minh là [tobyasteria/KMP-String-Matching](https://github.com/tobyasteria/KMP-String-Matching), `main` tại `faea3a8c09ba217b797a2b40d97567538329c371`, 39 commit reachable, C++17. Snapshot nằm trong [`baseline/`](baseline/). Merge commit tích hợp giữ baseline SHA làm parent thứ hai; source gốc không bị sửa hoặc push.
 
@@ -28,6 +28,8 @@ Repository cá nhân [TuanKhaUTE/dsa-kmp-string-matching](https://github.com/Tua
 - [Checklist rubric](docs/RUBRIC_CHECKLIST.md)
 - [Quyết định thiết kế](docs/DECISIONS.md)
 - [Báo cáo đầy đủ để nhập portal](docs/reports/week-1/REPORT.md)
+- [Bản TXT để copy vào portal](WEEK1_PORTAL_SUBMISSION.txt)
+- [AI declaration theo từng trường portal](WEEK1_AI_DECLARATION.txt)
 - [Báo cáo Word](DSA_Week1_ProgressReport_KMP.docx)
 - [Validation output gốc](docs/evidence/week-1/baseline-validation-2026-12-10.txt)
 - [Hand trace trang 1](docs/evidence/week-1/hand_trace_page_1.webp)
