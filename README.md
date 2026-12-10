@@ -21,7 +21,9 @@ Hiện chỉ có tài liệu lập kế hoạch Tuần 1. Chưa có mã thuật 
 - [Đối chiếu syllabus](docs/SYLLABUS_MAPPING.md)
 - [Checklist rubric](docs/RUBRIC_CHECKLIST.md)
 - [Quyết định thiết kế](docs/DECISIONS.md)
-- [Báo cáo Tuần 1 - bản nháp](docs/reports/week-1/REPORT.md)
+- [Báo cáo Tuần 1 dạng Markdown để nhập portal](docs/reports/week-1/REPORT.md)
+- [Báo cáo Tuần 1 dạng Word](DSA_Week1_ProgressReport_KMP.docx)
+- [Worksheet trace trống](docs/evidence/week-1/TRACE_WORKSHEET.md)
 
 Repository GitHub riêng tư: [TuanKhaUTE/dsa-kmp-string-matching](https://github.com/TuanKhaUTE/dsa-kmp-string-matching). `origin` đã cấu hình, nhánh `main` đã push và remote HEAD được xác minh khớp local sau mỗi lần push. Tài khoản GitHub là `TuanKhaUTE`.
 

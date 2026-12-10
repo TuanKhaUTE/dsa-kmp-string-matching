@@ -2,6 +2,8 @@
 
 > **TRẠNG THÁI: BẢN NHÁP DO AI HỖ TRỢ - CHƯA SẴN SÀNG NỘP.** Sinh viên cần tự đọc, kiểm tra và viết lại phần giải thích bằng lời của mình; tự làm trace bằng tay; xác minh với syllabus/hướng dẫn chính thức; cập nhật repository link và bằng chứng thật. Không dùng nguyên văn như lời cam kết cá nhân.
 
+Tệp Markdown này là bản nội dung đầy đủ để nhập portal; báo cáo Word được cung cấp riêng dưới tên `DSA_Week1_ProgressReport_KMP.docx`. Nội dung portal gồm cả các trường khai báo AI ở mục 10.
+
 ## 1. Thông tin sinh viên và repository
 
 | Trường | Nội dung |
@@ -15,9 +17,9 @@
 | Hạn báo cáo Tuần 1 | 11/12/2026 (theo định dạng ngày/tháng/năm trong brief) |
 | Thư mục local | D:\School\DSA\dsa-kmp-string-matching |
 | Tài khoản GitHub đã xác nhận qua kết nối | TuanKhaUTE |
-| Repository URL | [TuanKhaUTE/dsa-kmp-string-matching](https://github.com/TuanKhaUTE/dsa-kmp-string-matching) — private, nhánh `main`. Bảy commit nền đã push; bản sync report này được thêm tiếp theo. |
+| Repository URL | [TuanKhaUTE/dsa-kmp-string-matching](https://github.com/TuanKhaUTE/dsa-kmp-string-matching) — private, nhánh `main`; không đổi visibility. Tại mốc review `d58be7a`, có 8 commit trên remote. |
 
-Repository local đang ở nhánh `main`. Ngay trước commit sync report, remote HEAD và `origin/main` đã được xác minh khớp local HEAD `0a1e750b00983c6d0a0d27958d8b3a1641536d7f`; GitHub metadata xác nhận visibility `private`, default branch `main`. Các liên kết commit có trong mục 11.
+Repository local đang ở nhánh `main`. Ở mốc review ban đầu, remote HEAD đã được xác minh khớp `main` tại `d58be7adfa9aed03c0ee79843417f5d8925f16d8`; phần tài liệu sửa trong phiên này sẽ có commit riêng và phải xác minh lại sau push. GitHub metadata trước đó xác nhận visibility `private`, default branch `main`. Các liên kết commit nền có trong mục 11.
 
 ## 2. Mục tiêu Tuần 1 và trạng thái thực tế
 
@@ -46,11 +48,11 @@ Các yêu cầu bổ sung gồm raw CSV, input edge/large/trace, giải thích �
 
 Thiết kế đề xuất dùng C++17 và thư viện chuẩn; đây là giả định chưa được kiểm tra với hướng dẫn ngôn ngữ chính thức. API dự kiến nhận string_view và trả vector<size_t>. Prefix function dùng vector<size_t> vì cần truy cập bảng theo chỉ số; vector kết quả giữ mọi vị trí theo thứ tự.
 
-- **KMP:** pi[i] là độ dài border proper dài nhất của P[0..i]. Khi mismatch ở trạng thái j, chuyển sang pi[j-1]. Con trỏ T không quay lùi. Khi tìm được match, ghi i+1-m rồi đặt j=pi[m-1] để giữ khả năng overlap.
+- **KMP:** pi[i] là độ dài border proper dài nhất của P[0..i]. Khi mismatch ở trạng thái j, chuyển sang pi[j-1]. Con trỏ T không quay lùi. Pseudocode dùng cờ `matched` để không lặp lại so sánh thành công tại j>0. Phi=j tăng nhiều nhất n; mỗi fallback mismatch giảm ít nhất 1, nên có nhiều nhất n fallback. Tối đa một so sánh không phải fallback cho mỗi byte, do đó scan có tối đa 2n phép so sánh ký tự; prefix function tốn O(m), và ghi mọi match tốn O(occ). Tổng là O(n+m+occ).
 - **Naive Search:** thử từng vị trí bắt đầu và so sánh từ đầu mẫu. Cách cài đơn giản, độc lập để làm oracle; worst case O(nm).
-- **Rabin-Karp:** cập nhật fingerprint cửa sổ bằng hash cuộn uint64_t. Hash bằng nhau chỉ tạo ứng viên; phải so sánh đủ bytes trước khi báo match. Expected time tuyến tính khi xác suất collision thấp; trường hợp xấu vẫn O(nm).
+- **Rabin-Karp:** cập nhật fingerprint cửa sổ bằng hash cuộn uint64_t. Hash bằng nhau chỉ tạo ứng viên; phải xác minh bytes trước khi báo match. Nếu có `occ` match thật và `c` false hash collisions, tổng work là O(n+m+m(occ+c)): phần xác minh match thật O(m*occ), false collision O(m*c). Với nhiều collision giả, trường hợp xấu là O(nm). Fixed-base hash modulo 2^64 không có cam kết expected-time tổng quát nếu chưa nêu giả định hash phù hợp.
 
-Với KMP, prefix function tốn O(m), scan có O(n) thao tác amortized: potential j chỉ tăng tổng cộng nhiều nhất n; mỗi failure link làm j giảm ít nhất 1 nên có tối đa n bước fallback. Sau mỗi byte có nhiều nhất một phép so sánh cuối ở trạng thái 0 hoặc một lần khớp. Có thêm O(occ) để ghi các vị trí, nên tổng là O(n+m+occ).
+Với KMP, prefix function tốn O(m), scan có tối đa 2n phép so sánh ký tự theo pseudocode có cờ `matched`: nhiều nhất n phép so sánh fallback và nhiều nhất một so sánh cuối/so sánh khớp cho từng byte text. Dạng pseudocode cũ vừa thoát vòng `while` vì ký tự bằng nhau vừa chạy `if` so sánh lại cặp đó, nên không khớp với chứng minh 2n; thiết kế đã đổi pseudocode để chỉ đếm một lần. Có thêm O(occ) để ghi các vị trí, nên tổng là O(n+m+occ).
 
 Chỉ số dự kiến là byte offset zero-based. Mẫu rỗng được đề xuất trả [0..n]; cả hai quy ước này cần giảng viên xác nhận nếu có quy định chính thức khác. Xem [thiết kế chi tiết](../../ALGORITHM_DESIGN.md).
 
@@ -76,38 +78,40 @@ Worksheet trống: [TRACE_WORKSHEET.md](../../evidence/week-1/TRACE_WORKSHEET.md
 
 Protocol gồm 93 core cells: 48 cell random, 12 cell gần worst-case, 12 cell tiền tố lặp không match, 16 cell output dày và 5 cell DNA. Kích thước text đến 1.000.000 byte; pattern dài từ 1 đến 512 byte theo họ. Nguồn mẫu DNA dự kiến là chuỗi DNA-style sinh tái lập 1 MiB, với năm pattern dài 8, 16, 32, 64 và 128 byte.
 
-Mỗi cell có 1 warm-up không lưu và 9 lượt đo cho mỗi thuật toán; median là giá trị thứ 5 sau khi sắp xếp. Cùng input/seed được dùng cho cả ba thuật toán. Tạo input ngoài vùng timer; thời gian search gồm preprocessing/hash và tạo vector kết quả; checksum tính sau timer. Timer dự kiến là steady_clock. Mọi lần đo thô sẽ có một dòng CSV gồm suite, cell, input case, family, algorithm, seed, n, m, alphabet, hash base, run index, elapsed_ns, match_count, compiler, build flags và commit SHA.
+Mỗi cell có 1 warm-up không lưu và 9 lượt đo cho mỗi thuật toán; median là giá trị thứ 5 sau khi sắp xếp. Cùng input/seed được dùng cho cả ba thuật toán. Tạo input ngoài vùng timer; thời gian search gồm preprocessing/hash và tạo vector kết quả; checksum tính sau timer. Timer dự kiến là steady_clock. Timing CSV ghi elapsed_ns và match_count, cùng `length_unit` (`byte` hoặc `symbol`); một diagnostics CSV riêng cho Rabin-Karp ghi `hash_candidate_count`, `false_collision_count` và `verification_symbol_comparisons`, không để instrumentation làm thay đổi timing.
+
+Bài báo nghiên cứu dùng alphabet size đến 320, vượt giới hạn 256 giá trị byte của core `string_view`. Phương án tái lập là `vector<uint16_t>` symbol codes 0..319 trong suite riêng; nếu kernel symbol-level chưa sẵn sàng thì kết quả phải được ghi là tái lập một phần, không tuyên bố đủ 600 tests. Xem [benchmark plan](../../BENCHMARK_PLAN.md).
 
 **Đo thực tế:** 0 cell, 0 lượt và 0 timing rows. Xem [benchmark protocol](../../BENCHMARK_PLAN.md).
 
 ## 8. Đối chiếu syllabus
 
-Rubric cục bộ ghi Project 17 KMP matching với String algorithms, prefix function, KMP O(n+m) và naive worst case. Kế hoạch nối prefix function với bảng pi/property test; KMP với proof/test; Naive với worst-case input và so sánh. Rubric yêu cầu kiểm tra Appendix A theo syllabus chính thức, nhưng file syllabus chính thức chưa tìm thấy. Mapping hiện là tạm: [SYLLABUS_MAPPING.md](../../SYLLABUS_MAPPING.md).
+Rubric cục bộ ghi Project 17 KMP matching với String algorithms, prefix function, KMP O(n+m) và naive worst case. Kế hoạch nối prefix function với bảng pi/property test; KMP scan có tối đa 2n so sánh theo pseudocode đã tránh đếm lặp; báo cáo mọi vị trí có thêm O(occ). Naive được kiểm tra với worst-case input. Rubric yêu cầu kiểm tra Appendix A theo syllabus chính thức, nhưng file syllabus chính thức chưa tìm thấy. Mapping hiện là tạm: [SYLLABUS_MAPPING.md](../../SYLLABUS_MAPPING.md).
 
 ## 9. Nguồn nghiên cứu dự kiến
 
 1. Knuth, Donald E., James H. Morris Jr., and Vaughan R. Pratt. “Fast Pattern Matching in Strings.” SIAM Journal on Computing 6(2), 323-350 (1977). [DOI 10.1137/0206024](https://doi.org/10.1137/0206024). SIAM publisher record confirms the citation. Sinh viên chưa xác nhận đã đọc.
-2. Amir, Ora, Amihood Amir, Aviezri Fraenkel, and David Sarne. “On the Practical Power of Automata in Pattern Matching.” SN Computer Science 5, Article 400 (2024). [DOI 10.1007/s42979-024-02679-7](https://doi.org/10.1007/s42979-024-02679-7). Paper reports that KMP was faster than Naive in 3 of 600 exact-matching tests. Dự kiến thử tái lập claim này với 600 input cases và ghi rõ khác biệt môi trường.
+2. Amir, Ora, Amihood Amir, Aviezri Fraenkel, and David Sarne. “On the Practical Power of Automata in Pattern Matching.” SN Computer Science 5, Article 400 (2024). [DOI 10.1007/s42979-024-02679-7](https://doi.org/10.1007/s42979-024-02679-7). Bài báo ghi 600 exact-matching tests và alphabet sizes đến 320; claim KMP thắng Naive ở 3/600 cần được mô tả cùng các khác biệt môi trường/biểu diễn của bản tái lập.
 
 Bất nhất cần ghi nhãn: preprint arXiv của bài thứ hai có năm 2022, còn bản tạp chí là năm 2024. Dự kiến trích dẫn bản journal 2024 và ghi rõ nếu dùng số liệu/bản preprint để đọc. AI đã xác minh metadata/claim; sinh viên chưa đọc hai bài và chưa tái lập kết quả.
 
 ## 10. AI usage và xác minh
 
-AI Usage Log đã bắt đầu trong [AI_USAGE_LOG.md](../../../AI_USAGE_LOG.md). Phiên này dùng Codex desktop, GitHub connected tools, Computer Use qua GitHub UI và web search; runtime chỉ hiện model family GPT-6, không lộ build cụ thể. Prompt là toàn bộ brief đính kèm; AI đã soạn các tài liệu được liệt kê trong repo. Một lỗi tool thật: lần đầu gửi sai schema cho update_running_summary, công cụ từ chối và AI gọi lại đúng schema.
+AI Usage Log đã bắt đầu trong [AI_USAGE_LOG.md](../../../AI_USAGE_LOG.md). Phiên trước dùng Codex desktop, GitHub connected tools, Computer Use và web search; runtime chỉ hiện model family GPT-6, không lộ build cụ thể. Theo thông tin sinh viên cung cấp, lượt ChatGPT review trước đã đọc 14 tệp Markdown, 8 commit và 16 internal links tại HEAD `d58be7a`, rồi nêu ba vấn đề được sửa trong phiên này: chi phí xác minh Rabin-Karp, so sánh KMP bị đếm lặp và giới hạn alphabet 320. Codex tra lại claim alphabet 320 trên trang nhà xuất bản Springer. AI review là kiểm tra của AI; chưa có human verification của sinh viên.
 
-AI đã đọc trực quan đủ 12 trang rubric PDF và tra SIAM/Springer để kiểm tra thư mục. AI chưa chạy compiler/test/benchmark, chưa có sinh viên xác minh, và chưa có sửa đổi do sinh viên thực hiện.
+AI đã đọc trực quan đủ 12 trang rubric PDF và tra SIAM/Springer để kiểm tra thư mục. Ở lần kiểm tra hiện tại, script đã quét 19 internal Markdown links và không phát hiện target/anchor hỏng; kiểm tra XML của báo cáo Word xác nhận 199/199 run văn bản dùng Times New Roman màu đen và tài liệu có 9 bảng. `style_lint.py` hoàn tất với exit code 0; heuristic nhận diện một số tiêu đề bìa/nhãn bảng là heading-like dù lưu bằng Normal và định dạng trực tiếp. AI đã xem đủ 7 trang trong Microsoft Word Print Layout; không thấy tràn/cắt chữ. Chưa xuất được PDF/PNG vì máy thiếu LibreOffice `soffice.exe`. AI chưa chạy compiler/test/benchmark, chưa có sinh viên xác minh, và chưa có sửa đổi do sinh viên thực hiện.
 
 ### Các trường khai báo AI trên portal
 
 - **AI tool:** Codex desktop; GitHub connected tools; web search.
 - **Model/version:** GPT-6 (tên triển khai chi tiết không được runtime hiển thị).
-- **Prompt used:** Brief Final Project đầy đủ do sinh viên đính kèm; chỉ thị thực thi chính là hoàn thành hồ sơ Tuần 1, xác minh và commit/push khi khả thi.
-- **AI-generated output:** Bản nháp requirements, thuật toán, test/benchmark plan, mapping, roadmap, worksheet trống, trace tham khảo, report, checklist và AI log.
-- **Revised/completed version:** Chưa có sinh viên sửa/duyệt. Tệp này và các tài liệu được liên kết vẫn là bản nháp; sinh viên cần viết lại phần teach-back, làm trace thật, xác nhận giả định và cập nhật kết quả.
+- **Prompt used:** Brief Final Project đính kèm và yêu cầu hiện tại sửa ba phát hiện từ review ChatGPT, hoàn thiện báo cáo Word/nội dung portal, kiểm tra link/diff, commit và push nếu PASS.
+- **AI-generated output:** Bản nháp requirements, thuật toán, test/benchmark plan, mapping, roadmap, worksheet trống, trace tham khảo, report, checklist, AI log và các sửa đổi phân tích/benchmark/report trong phiên này.
+- **Revised/completed version:** AI đã cập nhật tài liệu và soạn báo cáo Word cùng nội dung portal. Không có sinh viên sửa/duyệt được ghi nhận; sinh viên vẫn cần viết lại teach-back, tự làm trace thật, xác nhận syllabus/giả định và bổ sung kết quả thực nghiệm sau này.
 
 ## 11. Commit history có thể xác minh
 
-Bảy commit cục bộ đã được xác nhận bằng `git log` và push ban đầu lên repository private. Trước commit sync report, `git ls-remote --symref origin HEAD refs/heads/main` xác nhận remote HEAD trỏ `refs/heads/main` với SHA trùng local HEAD `0a1e750b00983c6d0a0d27958d8b3a1641536d7f`. GitHub metadata báo `visibility=private`, `default_branch=main`. Lần `git add` đầu tiên bị sandbox chặn ở `.git/index`; sau đó thao tác Git được cho phép ở mức nâng cao.
+Tám commit nền đã có tại review HEAD `d58be7adfa9aed03c0ee79843417f5d8925f16d8`; remote HEAD ở mốc đó đã được xác minh trỏ `refs/heads/main`. GitHub metadata trước đây báo `visibility=private`, `default_branch=main`. Các commit sửa tài liệu/report của phiên này sẽ được liệt kê sau khi tạo và push.
 
 | SHA | Commit message | Permalink GitHub |
 |---|---|---|
@@ -118,12 +122,13 @@ Bảy commit cục bộ đã được xác nhận bằng `git log` và push ban 
 | 1ac5455 | docs: record design decisions and AI usage | [1ac5455](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/1ac54558a30b797fc6746258399d02582075a979) |
 | 5604352 | docs: draft week one progress report | [5604352](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/5604352c237652fbc4b2eab7dc4879015a020e2a) |
 | 0a1e750 | docs: correct report commit reference | [0a1e750](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/0a1e750b00983c6d0a0d27958d8b3a1641536d7f) |
+| d58be7a | docs: sync week one report with GitHub | [d58be7a](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/d58be7adfa9aed03c0ee79843417f5d8925f16d8) |
 
-Bản đồng bộ report/AI log với trạng thái remote được đẩy ở commit tiếp theo sau danh sách trên; remote HEAD được xác minh lại sau lần push đó.
+Các commit sửa report, AI log và tài liệu sẽ được thêm vào bằng các commit riêng trong phiên này.
 
 ## 12. Vấn đề còn mở và giới hạn
 
-- Hướng dẫn chính thức, weekly template, syllabus Appendix A và chính sách liêm chính riêng chưa tìm thấy trong D:\School\DSA.
+- Syllabus Appendix A và chính sách liêm chính riêng chưa tìm thấy. Có mẫu OOP `OOP_Week3_ProgressReport_Elearning.docx` ngoài thư mục DSA; báo cáo Word này dùng bố cục và logo của mẫu làm tham khảo, không lấy dữ kiện OOP. Chưa có weekly template riêng của DSA.
 - C++17, byte indexing và empty-pattern behavior đang là quyết định đề xuất.
 - Giảng viên chưa xác nhận baseline vòng trước; không dùng tài sản của nhóm khác.
 - Git 2.51.1 và Python 3.13 có sẵn; GitHub CLI `gh` và compiler C++ chưa có trong PATH nên chưa build/test. Repo private đã tạo và push; chưa biết username GitHub của giảng viên để mời.
