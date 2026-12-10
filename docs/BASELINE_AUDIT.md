@@ -1,66 +1,84 @@
 # Kiểm toán baseline kế thừa - Tuần 1
 
-**Ngày cập nhật:** 10/12/2026<br>
+**Ngày kiểm tra:** 10/12/2026<br>
 **Sinh viên tiếp nhận:** Trần Tuấn Kha - 23110028<br>
 **Đề tài:** Knuth-Morris-Pratt String Matching
 
-## Chỉ đạo của giảng viên
+## Repository và nguồn xác minh
 
-Theo nội dung email ngày 10/12/2026 do sinh viên cung cấp, thầy Huỳnh Xuân Phụng phản hồi: “Em tạo repo mới, clone bài 2 bạn kia về làm tiếp.” Chỉ đạo này xác nhận hướng kế thừa project của nhóm trước. AI chưa truy xuất được email gốc qua Gmail kết nối nên câu trích dẫn được ghi theo thông tin sinh viên cung cấp, chưa được kiểm tra độc lập.
+Giảng viên đã gửi URL chính xác `https://github.com/tobyasteria/KMP-String-Matching`. GitHub metadata xác nhận repository `tobyasteria/KMP-String-Matching` là public, nhánh mặc định `main`; tài khoản kết nối chỉ có quyền `pull`, không có `push`. README của repository ghi hai thành viên: Lương Anh Hào (25110017, `tobyasteria`) và Nguyễn Quốc Hào (25110018, `haonguyen457`). Source được lấy từ repository này, không dùng dự án KMP tương tự.
 
-## Kết quả tìm repository nguồn
-
-Chưa tìm được repository có thể xác minh là đúng project KMP của hai sinh viên MSSV 25110018 và 25110017. Đã tìm trong tài liệu môn học cục bộ và Google Drive kết nối theo hai MSSV, KMP, Knuth-Morris-Pratt, prefix function và Final Project; tìm trong GitHub theo tên thuật toán và MSSV; kiểm tra các repository GitHub mà tài khoản kết nối có quyền truy cập; đồng thời tìm email theo câu chỉ đạo và MSSV. Không kết quả nào cung cấp URL nguồn có thể đối chiếu đúng thành viên.
-
-Repository đích `TuanKhaUTE/dsa-kmp-string-matching` là repo riêng của sinh viên 23110028, không phải baseline. Tại thời điểm bắt đầu kiểm toán, `main`, `origin/main` và remote HEAD cùng ở `62f37961d51e243397b21a171cc94395de44d863`, với 12 commit đã có. Nhánh backup local `backup/pre-baseline-audit-2026-12-10` được tạo tại SHA này trước các thay đổi hiện tại.
-
-**Kết luận:** Không clone hay nhập một repository KMP khác thay thế. Cần URL chính xác hoặc quyền truy cập repository nguồn trước khi tiếp nhận.
-
-## Thông tin baseline có thể xác nhận
-
-| Trường | Kết quả |
+| Hạng mục | Kết quả đã kiểm chứng |
 |---|---|
-| Thành viên theo brief | MSSV 25110018 và 25110017; chưa đối chiếu với README/roster của repo nguồn |
-| Đề tài theo brief | Knuth-Morris-Pratt String Matching; chưa xác minh trực tiếp trong repo nguồn |
-| Repository URL | Chưa tìm thấy |
-| Baseline commit SHA | Chưa xác định |
-| Số commit nguồn | Chưa kiểm chứng; con số 39 trong brief chưa được xác nhận |
-| Số test nguồn | Chưa kiểm chứng; con số 17 trong brief chưa được xác nhận |
-| Ngôn ngữ, cấu trúc source, build instructions | Chưa xác định |
-| Chức năng thực tế | Chưa thể kiểm tra source; không suy diễn từ tên đề tài |
+| URL nguồn | [tobyasteria/KMP-String-Matching](https://github.com/tobyasteria/KMP-String-Matching) |
+| Nhánh / HEAD nguồn | `main` / `faea3a8c09ba217b797a2b40d97567538329c371` |
+| Số commit reachable trên main | 39 (30 commit trên first-parent chain; phần còn lại đi qua merge ancestry) |
+| Ngôn ngữ / chuẩn | C++17 theo README và source |
+| Thành viên trong README | Lương Anh Hào — 25110017; Nguyễn Quốc Hào — 25110018 |
+| License file | Không thấy tệp `LICENSE` trong 50 tệp được track ở HEAD; attribution và lịch sử được giữ nguyên. Việc repo nguồn public và chỉ đạo tiếp tục bài là bằng chứng bối cảnh, không phải license file. |
 
-## Test output thực tế
+## Tiếp nhận vào repository cá nhân
 
-Không chạy test của baseline vì chưa có repository hoặc source code. Do đó không có lệnh test, stdout/stderr, số test pass/fail hay test output để lưu. Đây là trạng thái **chưa chạy**, không phải pass hoặc fail. Không tạo test output giả.
+Source snapshot được lưu dưới `baseline/`, gồm 50 tệp được track. Commit merge `36299ed78615083eb04dc0d26c37bc7760e66ba0` có parent thứ nhất `5bbb739cc0e0df78e5a84be01e336a883738b5e5` (lịch sử cá nhân trước tích hợp) và parent thứ hai là baseline SHA `faea3a8c09ba217b797a2b40d97567538329c371`. Như vậy 39 commit nguồn còn reachable, không bị squash hoặc đổi author/timestamp. Trước tích hợp đã có 19 commit cá nhân; không rewrite hoặc force-push. Không có thao tác ghi nào vào repository nguồn.
 
-## Source tree và chức năng
+## Cây source và API đã đọc
 
-Chưa có cây thư mục, README, mã nguồn, bộ kiểm thử, lịch sử commit hoặc build instructions của baseline để khảo sát. Không thể xác nhận prefix function, API, xử lý overlap, xử lý pattern rỗng, so sánh byte/ký tự, Rabin-Karp, benchmark hay bất kỳ chức năng nào khác.
+| Thành phần | Chức năng quan sát được |
+|---|---|
+| `baseline/include/search.h` | Khai báo `std::vector<int> buildLPS(const std::string&)`, `KMPSearch(const std::string&, const std::string&)`, `NaiveSearch(const std::string&, const std::string&)`. |
+| `baseline/src/kmp.cpp` | Tạo LPS và quét KMP. Sau match đặt `j = lps[j - 1]`, nhờ đó không bỏ các match chồng lấn. |
+| `baseline/src/naive.cpp` | Thử lần lượt các start position; làm oracle đơn giản độc lập. |
+| `baseline/tests/test_cases.cpp` | 12 search cases và 5 LPS cases, tổng 17 case cố định. Có empty pattern và overlap. |
+| `baseline/tests/benchmark_validation.cpp` | 5 input/output validation cases; đây không phải timing benchmark. |
+| `baseline/src/benchmark.cpp`, `comparison_count.cpp`, các tệp week 3 | Có chương trình benchmark/counter và tài liệu lịch sử của nhóm trước; chưa chạy lại các timing benchmark trong lần audit này. |
 
-## Đối chiếu với sáu yêu cầu Final Project
+Các vị trí trả về là `int`, zero-based theo chỉ số `std::string` (byte/code unit), theo thứ tự tăng dần do scan trái sang phải. Với UTF-8, đây không phải chỉ số ký tự Unicode hiển thị. `KMPSearch`, `NaiveSearch` và `buildLPS` xử lý pattern rỗng bằng vector rỗng; search cũng trả vector rỗng khi pattern dài hơn text. Đây là quy ước API baseline, khác với giả định cũ `[0..n]`.
 
-| Yêu cầu | Cần xác minh sau khi có nguồn | Kết quả baseline hiện tại |
+README không nêu Rabin-Karp và trong source tree không có triển khai Rabin-Karp. KMP/Naive/LPS đều có. Không kết luận về độ đúng cho mọi input chỉ từ số test.
+
+## Build và kết quả chạy thực tế
+
+Compiler được chuẩn bị tạm trong `tmp/msys2-toolchain` từ archive MSYS2 phát hành ngày 20/11/2026; SHA-256 archive `bd267f65e3656706d5e3b27d4f7d6c498e8ee3a54fcc3be200b7079bfc01f74a` khớp file checksum đính kèm release. Toolchain: G++ 16.2.0, UCRT64. Build dùng `-std=c++17 -O2 -Wall -Wextra -Iinclude`.
+
+| Chạy | Kết quả |
+|---|---|
+| Original tests: `tests/test_cases.cpp src/naive.cpp src/kmp.cpp` | Build thành công; 17/17 PASS (12 search + 5 LPS). |
+| Benchmark validation: `tests/benchmark_validation.cpp src/naive.cpp src/kmp.cpp` | Build thành công; 5/5 PASS. Không đo thời gian. |
+| Kha-provided hand-trace input chạy qua hai API baseline | KMP và Naive cùng trả `[0, 9]`; ví dụ `aaaaa` / `aaa` cùng trả `[0, 1, 2]`; verifier tạm PASS. Đây là phép kiểm tra AI thực hiện trên input của sinh viên, không phải human verification. |
+
+Command, phiên bản compiler và stdout thực tế: [baseline-validation-2026-12-10.txt](evidence/week-1/baseline-validation-2026-12-10.txt). Các test deterministic nên seed không áp dụng. Không chạy chương trình timing benchmark, không tạo hoặc ghi đè CSV lịch sử trong `baseline/results/`. `17/17` và `5/5` là lần chạy mới này, tách biệt với output lịch sử của nhóm.
+
+## Đối chiếu yêu cầu R1-R6
+
+| Yêu cầu | Tình trạng baseline thực tế | Phần cần làm của Kha sau khi mở Week 2 |
 |---|---|---|
-| R1 - KMP và mọi match | Prefix function, trả mọi vị trí/overlap, complexity, oracle độc lập, số test | Chưa đánh giá; source/test chưa truy cập được |
-| R2 - So sánh KMP với Naive | Input thường và adversarial, phép so sánh hoặc timing, phân tích | Chưa đánh giá; chưa có benchmark evidence |
-| R3 - Rabin-Karp | Hash 64-bit/double hash, xác minh ký tự thật, va chạm, median >=5 lượt | Chưa đánh giá; chưa xem source hoặc dữ liệu |
-| R4 - Prefix property tests | Mẫu tối đa 200, failure links giảm đến 0, seed/số case | Chưa đánh giá; không có bộ test để chạy |
-| R5 - Nghiên cứu và tái lập | Hai nguồn, ghi chú đọc, protocol và kết quả định lượng | Chưa đánh giá; chưa có ghi chú sinh viên hay thực nghiệm baseline |
-| R6 - Corpus thực tế/DNA | Khoảng 1 MB, ít nhất 5 độ dài mẫu, thời gian thực tế | Chưa đánh giá; không có chương trình hoặc số đo |
+| R1 — KMP mọi vị trí, overlap, oracle và random differential | KMP/LPS/Naive có trong source; fixed tests cover empty/overlap; lần chạy mới 17/17; hand-trace input đối chiếu đúng. Chưa thấy 10.000 random oracle cases hoặc log mismatch trong test gốc. | Thêm differential tests có seed và thống kê thực chạy; hoàn thiện chứng minh/output complexity; chỉ sửa core nếu test chỉ ra lỗi. |
+| R2 — KMP với Naive trên natural/adversarial | Cả hai thuật toán, comparison-count/benchmark source, CSV và báo cáo lịch sử tồn tại. Chưa chạy lại timing trong audit; historical numbers không được ghi là kết quả mới của Kha. | Trong Week 2 hoàn tất core counter/test nếu rubric cần; benchmark mới và median raw runs ở Week 3. |
+| R3 — Rabin-Karp và collision verification | Không thấy implementation/API/test Rabin-Karp trong main baseline. | Week 2 implement theo API `std::string`/`vector<int>` phù hợp, xác minh mọi hash candidate; test true matches và forced false collisions. Tính cả O(m*occ) lẫn O(m*c). |
+| R4 — Prefix property tests | `buildLPS` và 5 fixed LPS tests có; chưa thấy property/failure-chain tests ngẫu nhiên đến độ dài 200. | Week 2 thêm property + brute-force border oracle, ghi seed và số pattern thật. |
+| R5 — Đọc và tái lập nghiên cứu | Có report/methodology/citations lịch sử của nhóm trước. Không có bằng chứng Kha đã tự đọc nguồn hoặc tái lập claim. | Week 3: ghi chú do Kha tự viết, protocol và kết quả riêng; tách khỏi tài liệu kế thừa. |
+| R6 — Corpus ~1 MB/DNA, ít nhất 5 pattern | Baseline có natural-text benchmark và dữ liệu lịch sử; chưa xác minh bằng lần chạy audit này rằng điều kiện hiện tại 1 MiB / 5 độ dài đã được đáp ứng. | Week 3/4: tạo/chọn corpus được phép, chạy tối thiểu 5 pattern và lưu command/output/timing thật. |
 
-## Công việc kế thừa và công việc mới
+## Phân tích KMP và các thiết kế còn lại
 
-- **Được kế thừa:** chỉ đạo của giảng viên về tiếp tục project nhóm trước, theo email được sinh viên trích dẫn.
-- **Chưa kế thừa:** chưa nhập source, tests, commit, build script hay kết quả nào từ nhóm trước. 12 commit hiện có trên `main` là lịch sử tài liệu của project riêng của Trần Tuấn Kha, không phải commit của nhóm trước.
-- **Công việc mới trong project cá nhân:** tìm và ghi nhận nguồn, lập audit này, cập nhật kế hoạch/report để phản ánh đúng blocker. Không sửa hay push vào repository gốc của nhóm trước.
-- Khi có repo đúng: clone vào thư mục con riêng, lưu SHA gốc, giữ attribution và author/timestamp; tạo backup branch trước khi tích hợp; ưu tiên merge lịch sử gốc nếu cấu trúc phù hợp; không force-push và không đổi visibility.
+KMP baseline giữ nguyên con trỏ text, giảm trạng thái theo LPS khi mismatch và sau match để giữ overlap; tổng thời gian tuyến tính trước output, O(n+m+occ) khi trả mọi vị trí. Tuy nhiên source `KMPSearch` kiểm tra cặp ký tự một lần bằng `==` rồi có thể kiểm tra lại bằng `!=` trong nhánh `else if`; sau một match còn có thể xét ký tự text kế tiếp trong cùng vòng lặp. Vì vậy không áp dụng nguyên xi cận **2n operator evaluations** của pseudocode chỉ có một test cho mỗi nhánh. Với pseudocode/source hiện tại, mỗi vòng lặp có tối đa hai phép so sánh ký tự và số vòng lặp không quá 2n (mỗi vòng hoặc tăng i, hoặc giảm j; tổng lần giảm j không quá tổng lần tăng, tối đa n), nên cận bảo thủ là **4n phép so sánh ký tự ở cấp toán tử**. Đây là upper bound, không phải số đo; phép phân tích và wording cần dùng nhất quán với source. Độ phức tạp vẫn O(n).
 
-## Kế hoạch Tuần 2-4
+Nếu Rabin-Karp có `occ` true matches và `c` false hash-collision candidates, xác minh tốn O(m*occ) cho true matches và O(m*c) cho false candidates. Rolling/hash scan tốn O(n+m); tổng `O(n + m + m*occ + m*c)` = `O(n + m + m(occ+c))`, worst-case O(nm) nếu nhiều false collisions. Fixed-base `uint64_t` wraparound không tự tạo expected-linear guarantee.
 
-| Tuần | Phạm vi dự kiến, chỉ bắt đầu sau cổng kiểm tra |
-|---|---|
-| Week 2 | Nhận URL/quyền truy cập chính xác; clone baseline riêng; đọc README/source/tests/history/build; chạy lại test gốc và lưu output; lập ma trận chức năng R1-R6. Chưa bắt đầu triển khai tính năng mới. |
-| Week 3 | Chỉ sau audit và xác nhận rubric: chọn phần thiếu, bổ sung test và hiện thực nhỏ theo ngôn ngữ/cấu trúc của baseline; giữ riêng commit kế thừa và commit của Kha. |
-| Week 4 | Hoàn thiện benchmark/research/report, xác minh test/output và chuẩn bị bảo vệ theo mã thực tế. |
+Research paper dùng alphabet size 320; API byte-based chỉ có tối đa 256 giá trị symbol. Suite đó cần kernel theo symbol dùng `std::vector<std::uint16_t>` codes 0..319 hoặc phải ghi rõ kết quả là tái lập một phần; UTF-8 nhiều byte không giữ một-symbol-per-element.
 
-**Week 2 chưa bắt đầu.** Repository nguồn và khả năng chạy baseline tests là blocker hiện tại.
+## Kế hoạch theo tuần
+
+- **Week 1 hiện tại:** baseline audit, artifact trace, source tests và hồ sơ. Phần này không bổ sung tính năng cho source của Kha. Hand trace có hướng dẫn ChatGPT; independent teach-back/oral defense vẫn chờ. Syllabus chính thức chưa được đối chiếu.
+- **Week 2 (chưa bắt đầu):** core implementation/tests theo rubric: random oracle cho KMP/Naive/RK; thêm Rabin-Karp và collision tests; property tests cho `buildLPS`; kiểm tra empty pattern theo hợp đồng baseline; hoàn thiện proof/complexity. Week 2 không chỉ audit và không dời toàn bộ core sang Week 3.
+- **Week 3:** benchmark timing raw/median, counter, research reproduction (tách riêng alphabet 320 kernel hoặc ghi rõ giới hạn), đọc và ghi chú nghiên cứu do Kha tự làm.
+- **Week 4:** corpus ~1 MiB với ít nhất 5 pattern, tổng hợp kết quả, kiểm thử cuối và tự chuẩn bị defense.
+
+**Week 2 chưa bắt đầu.** Mọi dữ liệu historical trong `baseline/results/` vẫn giữ nguyên.
+
+## Còn giới hạn / việc cần xác nhận
+
+1. Chưa thấy `LICENSE` trong baseline main; giữ nguyên attribution/history. Chỉ đạo tiếp tục project được sinh viên cung cấp, nhưng không có tệp license độc lập trong source.
+2. Syllabus Appendix A và mẫu báo cáo tuần chính thức chưa có trong workspace.
+3. Hand trace là AI-guided/AI-reviewed; Kha chưa được ghi nhận đã hoàn thành independent teach-back/oral defense.
+4. Repository cá nhân vẫn private sau khi rà soát vì reachable history có email cá nhân trong Git author metadata; giữ nguyên lịch sử khiến metadata này không thể bỏ bằng sửa file hiện tại. Baseline cũng không có LICENSE file. Xem phạm vi và kết quả ở [privacy review](evidence/week-1/privacy-review-2026-12-10.txt). Cần quyết định riêng về việc công khai metadata và làm rõ quyền chia sẻ baseline trước khi đổi visibility.

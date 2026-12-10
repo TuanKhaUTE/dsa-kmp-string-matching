@@ -1,32 +1,30 @@
 # Đối chiếu syllabus - Project 17
 
 **Ngày:** 10/12/2026<br>
-**Trạng thái:** Tạm theo rubric tìm thấy; cần so khớp syllabus chính thức
+**Trạng thái:** Tạm theo rubric cục bộ; cần so khớp Appendix A chính thức
 
-Mapping này mô tả yêu cầu môn học, không phải kết quả kiểm kê source baseline. Repository của nhóm vòng trước chưa tìm thấy nên chưa thể gắn các chủ đề với file/hàm cụ thể. Cập nhật code locations sau khi audit, không suy đoán chức năng đã có.
+Rubric PDF trong `D:\School\DSA\rubric.pdf` liệt kê Project 17 “KMP matching” và các chủ đề dưới đây. Ghi chú trong PDF yêu cầu kiểm tra cột syllabus với syllabus chính thức; tệp chính thức chưa tìm thấy. Code locations dưới đây là baseline kế thừa, không phải code do Kha viết.
 
-Rubric cục bộ liệt kê Project 17 “KMP matching” với các chủ đề: String algorithms; prefix function; KMP O(n+m); naive worst case. Ghi chú trong chính PDF yêu cầu kiểm tra và chỉnh cột syllabus theo syllabus chính thức trước khi dùng. Vì vậy mapping dưới đây là tạm thời.
-
-| Chủ đề được liệt kê cho Project 17 | Phần dự kiến trong đồ án | Bằng chứng dự kiến |
+| Chủ đề | Code/evidence baseline | Liên hệ và phần cần bổ sung |
 |---|---|---|
-| String algorithms | Định nghĩa text/pattern, mọi lần xuất hiện chính xác, chỉ số và overlap. | API search, test biên, ví dụ và report. |
-| Prefix function | Bảng pi và quan hệ border/failure-link. | Code prefix function, property tests trên mẫu <=200 byte, trace mẫu abacab. |
-| KMP O(n+m) | Preprocess O(m); scan có tối đa 2n phép so sánh ký tự với pseudocode tránh so sánh lặp. Khi xuất toàn bộ kết quả, tổng là O(n+m+occ). | Chứng minh thế năng/charging, test oracle, phần phân tích report. |
-| Naive worst case | So sánh từng vị trí; worst-case O(nm). | Họ lặp tiền tố, số đo/thời gian nếu có instrumentation, benchmark CSV và giải thích. |
+| String algorithms | `baseline/include/search.h`, `baseline/src/kmp.cpp`, `baseline/src/naive.cpp`; 0-based `std::string` positions, overlap, empty pattern -> `[]`. | Định nghĩa exact matching; giữ API baseline và test mọi match. |
+| Prefix function | `buildLPS` trong `baseline/src/kmp.cpp`; 5 fixed LPS tests trong `baseline/tests/test_cases.cpp`. | Pi là longest proper border; Week 2 thêm random property/failure-link checks tới độ dài 200. |
+| KMP O(n+m) | `KMPSearch` trong `baseline/src/kmp.cpp`; output cần thêm O(occ). | Source là O(n) scan nhưng có nhánh `==`/`!=` có thể đếm lặp; cận bảo thủ 4n operator evaluations theo pseudocode/source, không dùng 2n khi không khớp cách đếm. |
+| Naive worst case | `NaiveSearch` trong `baseline/src/naive.cpp`; benchmark/counter source và historical CSV có trong baseline. | Tối đa O(nm) worst case; timing mới và median còn cần thực hiện. |
 
-Rabin-Karp là yêu cầu bổ sung của brief, không được tự gắn vào Project 17 nếu syllabus chính thức không liệt kê. Có thể dùng phần hash collision để mở rộng thảo luận nếu giảng viên đồng ý, nhưng nội dung được chấm theo mapping chính thức.
+Rabin-Karp là yêu cầu bổ sung trong brief, không được tự gắn vào Project 17 nếu syllabus chính thức không liệt kê. Audit baseline không tìm thấy implementation; Week 2 plan của Kha có core implementation và collision tests. Tính xác minh phải bao gồm O(m*occ) cho true matches và O(m*c) cho false collisions.
 
-## Self-Explanation prompts cho từng yêu cầu
+## Self-Explanation prompts
 
-- R1: Giải thích vì sao reset j = pi[m-1] sau khi báo match giữ được kết quả chồng lấn và vì sao output làm tổng thời gian có thêm occ.
-- R2: Tự chỉ ra mẫu nào làm Naive Search lặp lại nhiều ký tự và mẫu ngẫu nhiên nào khiến nó có thể tránh được phần lớn so sánh.
-- R3: Giải thích vì sao hash bằng nhau chưa chứng minh hai chuỗi bằng nhau; mô tả vai trò bước xác minh.
-- R4: Giải thích vì sao pi[j-1] phải nhỏ hơn j và vì sao chuỗi failure-link phải dừng ở 0.
-- R5: Nêu bài gốc, bài thực nghiệm, cách chọn claim và những điểm khác nhau giữa protocol gốc với máy/benchmark của mình.
-- R6: Nêu cách sinh hoặc nguồn corpus, cách chọn năm pattern và cách phân biệt thời gian đọc/generating với wall-clock search.
+- R1: Vì sao `j = lps[m-1]` sau match vẫn tìm được overlap? Vì sao output cần O(occ)?
+- R2: Dùng mẫu nào để làm Naive lặp nhiều phép so sánh? Khi nào Naive có thể nhanh hơn?
+- R3: Vì sao hash bằng nhau chưa chứng minh symbol sequence bằng nhau? Tách chi phí true match và false collision.
+- R4: Vì sao mỗi failure link giảm nghiêm ngặt và chuỗi dừng ở 0?
+- R5: Nêu nguồn đã tự đọc, claim tái lập và khác biệt protocol.
+- R6: Nêu corpus/seed, 5 pattern, cách đo search và giới hạn.
 
 ## Việc cần đối chiếu
 
-1. Lấy syllabus/Appendix A chính thức và ghi lesson/chapter theo đúng tên môn dùng.
-2. So sánh với Project 17 trong rubric, sửa mapping nếu thứ tự/chương khác.
-3. Lưu tên tệp hoặc URL tài liệu đã đối chiếu trong report; không dựa riêng vào PDF rubric.
+1. Lấy syllabus/Appendix A chính thức, ghi đúng tên lesson/chapter.
+2. So với Project 17 và sửa mapping nếu thứ tự/chủ đề khác.
+3. Lưu nguồn tài liệu đã đối chiếu; không coi rubric PDF hoặc AI search là xác minh syllabus chính thức.

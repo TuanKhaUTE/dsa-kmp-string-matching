@@ -1,163 +1,80 @@
 # Thiết kế thuật toán và cấu trúc dữ liệu
 
 **Ngày:** 10/12/2026<br>
-**Trạng thái:** Đề xuất cho Tuần 1; chưa cài đặt
+**Cơ sở thiết kế:** API/source đã đọc trực tiếp trong baseline `faea3a8c09ba217b797a2b40d97567538329c371`<br>
+**Phạm vi:** Mô tả code kế thừa và thiết kế phần còn thiếu; Week 2 chưa bắt đầu
 
-> **Phạm vi:** Chưa đối chiếu với baseline vì chưa tìm được repository nguồn đúng. C++17, `std::string_view`, byte offsets và API bên dưới là phương án thiết kế ban đầu, không khẳng định source kế thừa dùng ngôn ngữ hay giao diện này. Sau audit sẽ giữ phần phù hợp và thay phần không khớp.
+## Bài toán và baseline contract
 
-## Mô hình bài toán
+Cho text T có n byte và pattern P có m byte, trả về mọi vị trí khớp chính xác theo thứ tự tăng dần, kể cả overlap. Với ASCII, byte offsets trùng với ký tự; với UTF-8, chúng không phải chỉ số Unicode code point.
 
-Mô hình khái niệm là văn bản T dài n symbol và mẫu P dài m symbol. Trả về mọi vị trí bắt đầu mà P khớp chính xác, theo thứ tự tăng dần; hai lần khớp có thể chồng lấn. Ví dụ T = aaaaa và P = aaa cho kết quả [0, 1, 2]. Đơn vị symbol/byte và quy ước chỉ số sẽ được điều chỉnh theo baseline sau khi có source.
-
-Lựa chọn byte offset giúp API nhất quán với std::string_view. Với Unicode UTF-8, chỉ số này là vị trí byte, không phải vị trí ký tự hiển thị. Corpus và ví dụ ban đầu dùng ASCII/DNA.
-
-## Cấu trúc dữ liệu và giao diện dự kiến
+Baseline dùng C++17 và `std::string`. Trong `baseline/include/search.h` khai báo:
 
 ~~~cpp
-std::vector<std::size_t> prefix_function(std::string_view pattern);
-std::vector<std::size_t> kmp_search(std::string_view text, std::string_view pattern);
-std::vector<std::size_t> naive_search(std::string_view text, std::string_view pattern);
-std::vector<std::size_t> rabin_karp_search(
-    std::string_view text,
-    std::string_view pattern,
-    std::uint64_t base
-);
+std::vector<int> buildLPS(const std::string& pattern);
+std::vector<int> KMPSearch(const std::string& text, const std::string& pattern);
+std::vector<int> NaiveSearch(const std::string& text, const std::string& pattern);
 ~~~
 
-Đầu vào dạng string_view; kết quả dạng vector<size_t>. Base của Rabin-Karp được truyền vào để benchmark có thể tái lập.
+Search trả vector rỗng khi pattern rỗng hoặc dài hơn text. Vị trí 0-based; match overlap được giữ. Thiết kế mới phải giữ API/contract này nếu giảng viên không yêu cầu khác.
 
-vector phù hợp vì bảng pi cần truy cập ngẫu nhiên theo chỉ số, còn vector kết quả giữ các vị trí theo thứ tự và biểu diễn được occ lần xuất hiện. Không cần cây, hash table hay lớp tự quản lý bộ nhớ cho phần KMP.
+## Prefix function và KMP
 
-## Prefix function và failure links
+`pi[i]` là độ dài border proper dài nhất của `P[0..i]`. Khi đã khớp j byte nhưng có mismatch, fallback tới `pi[j-1]`. Failure link luôn giảm j nên dừng. Sau khi ghi match, baseline đặt `j = lps[m-1]` để tiếp tục giữ suffix có thể mở đầu cho match overlap.
 
-Với mỗi i, pi[i] là độ dài tiền tố riêng dài nhất của P[0..i] đồng thời là hậu tố của P[0..i]. Vì là tiền tố riêng nên pi[i] <= i. Nếu đã khớp j byte nhưng byte tiếp theo không khớp, trạng thái mới là pi[j-1]. Đây là failure link: nó chọn một tiền tố ngắn hơn có thể vẫn khớp với phần cuối đã đọc.
-
-Lặp failure link luôn kết thúc vì mỗi bước thay j bằng một giá trị nhỏ hơn j. Tại j = 0, thử so sánh byte hiện tại với P[0]; nếu không khớp thì chuyển sang byte văn bản kế tiếp.
-
-## KMP: vì sao không so sánh lại phần đã biết
-
-Khi có mismatch sau j byte khớp, ta biết chính xác một số hậu tố của phần đã so sánh cũng là tiền tố của mẫu. Prefix function cho độ dài tiền tố dài nhất trong số đó. Những vị trí bắt đầu nằm giữa không thể tạo match vì cấu trúc tiền tố/hậu tố không khớp, nên có thể bỏ qua an toàn mà không quay lùi con trỏ văn bản.
-
-Khi khớp hết mẫu, ghi i + 1 - m rồi đặt j = pi[m-1], không đặt j = 0. Prefix còn lại có thể mở đầu cho một match chồng lấn tiếp theo.
-
-## Pseudocode
-
-### Tạo prefix function
+### Pseudocode tham chiếu theo baseline
 
 ~~~text
-prefix_function(P):
-    if m == 0:
-        return []
-    pi[0..m-1] = 0
-    for i = 1 .. m-1:
-        j = pi[i-1]
-        matched = false
-        while j > 0:
-            if P[i] == P[j]:
-                j = j + 1
-                matched = true
-                break
-            j = pi[j-1]
-        if not matched and P[i] == P[j]:
-            j = j + 1
-        pi[i] = j
-    return pi
-~~~
-
-### Tìm tất cả match bằng KMP
-
-~~~text
-kmp_search(T, P):
-    if m == 0:
-        return [0, 1, ..., n]
-    pi = prefix_function(P)
+KMP(T, P):
+    if m == 0 or m > n: return []
+    lps = buildLPS(P)
     result = []
-    j = 0
-    for i = 0 .. n-1:
-        matched = false
-        while j > 0:
-            if T[i] == P[j]:
-                j = j + 1
-                matched = true
-                break
-            j = pi[j-1]
-        if not matched and T[i] == P[j]:
-            j = j + 1
+    i = 0; j = 0
+    while i < n:
+        if P[j] == T[i]:
+            i++; j++
         if j == m:
-            result.push(i + 1 - m)
-            j = pi[m-1]
+            result.push(i - j)
+            j = lps[j - 1]
+        else if i < n and P[j] != T[i]:
+            if j != 0:
+                j = lps[j - 1]
+            else:
+                i++
     return result
 ~~~
 
-### Tìm kiếm ngây thơ
+Baseline code ở `baseline/src/kmp.cpp` có cùng cấu trúc nhánh. Phần `==` đầu và `!=` trong `else if` có thể xét lại cùng cặp ký tự sau mismatch; nếu match vừa làm tăng i, nhánh sau còn có thể kiểm tra ký tự text kế tiếp trong cùng vòng lặp. Vì thế không dùng nguyên lời chứng minh 2n operator evaluations của một pseudocode được tối ưu để chỉ so sánh từng cặp một lần.
 
-~~~text
-naive_search(T, P):
-    if m == 0:
-        return [0, 1, ..., n]
-    if m > n:
-        return []
-    result = []
-    for start = 0 .. n-m:
-        j = 0
-        while j < m and T[start+j] == P[j]:
-            j = j + 1
-        if j == m:
-            result.push(start)
-    return result
-~~~
+### Cận tuyến tính nhất quán với source
 
-Naive Search cố ý giữ cách duyệt đơn giản, độc lập với bảng pi để làm oracle. Worst case có thể so sánh m byte ở hầu hết mỗi cửa sổ: O((n-m+1)m), thường viết gọn O(nm) khi n >= m. Chi phí ghi kết quả vẫn tỉ lệ với occ.
+Gọi q là số vòng của `while (i<n)`. Mỗi vòng hoặc tăng i, hoặc (khi không tăng i) giảm j ít nhất 1 qua failure link. i tăng nhiều nhất n lần. j chỉ tăng khi i tăng; tổng số lần tăng j không quá n. Vì j luôn không âm, tổng lượng giảm j không quá tổng lượng tăng, nên có nhiều nhất n vòng không tăng i. Do đó `q <= 2n`. Mỗi vòng có nhiều nhất hai phép toán so sánh ký tự: điều kiện `==` đầu và tối đa một điều kiện `!=` của nhánh `else if`. Cận bảo thủ của source là **4n operator evaluations**. Đây là upper bound, không phải số đo; cận chính vẫn O(n). Prefix construction O(m), scan O(n), xuất occ kết quả O(occ), tổng O(n+m+occ); auxiliary space O(m), output space O(occ).
 
-### Rabin-Karp
+Lập luận này tránh bỏ sót phép so sánh lặp. Một bản KMP khác có thể chứng minh chặt hơn, nhưng phải khớp chính xác với các điều kiện và cách đếm của pseudocode/code được nêu.
 
-Tính hash đa thức cho mẫu và cửa sổ đầu tiên; sau mỗi vị trí, loại đóng góp byte cũ, dịch hash và thêm byte mới bằng số học uint64_t, tức phép toán wrap-around modulo 2^64. Chỉ khi fingerprint bằng nhau mới so sánh đủ m byte. Do đó va chạm không làm xuất hiện false positive trong kết quả.
+## Naive Search
 
-Hash không được coi là bằng chứng match. Đặt `c` là số cửa sổ có fingerprint bằng hash mẫu nhưng nội dung khác (false hash collisions), và `occ` là số match thật. Tạo hash ban đầu cùng các lần rolling update tốn O(n + m). Mỗi ứng viên hash đều được xác minh bằng tối đa m phép so sánh symbol, nên phần xác minh tốn O(m * occ) cho match thật và O(m * c) cho collision giả. Tổng thời gian là O(n + m + m(occ + c)); chi phí ghi kết quả O(occ) đã được chặn bởi biểu thức này khi m >= 1. Nếu collision giả hiếm, có thể mô tả work thực tế gần O(n + m + m * occ), nhưng các match thật dày vẫn chịu chi phí xác minh O(m * occ). Với hash uint64_t modulo 2^64 và một base cố định, không khẳng định bảo đảm expected-time tổng quát nếu chưa nêu và chứng minh giả định về họ hash. Nếu có nhiều collision giả, trường hợp xấu là O(nm) (khi n >= m). Thí nghiệm sẽ có test seam trả fingerprint cố định để buộc xác minh cả candidate sai và đúng.
+`baseline/src/naive.cpp` thử lần lượt từng vị trí start và so sánh từ đầu pattern; vì không dùng LPS, đây là oracle dễ kiểm tra độc lập. Worst case có thể là `O((n-m+1)m)`, thường ghi gọn `O(nm)` khi n >= m. Việc trả kết quả vẫn có chi phí O(occ).
 
-~~~text
-rabin_karp_search(T, P, base):
-    if m == 0:
-        return [0, 1, ..., n]
-    if m > n:
-        return []
-    pattern_hash = polynomial_hash(P)
-    window_hash = polynomial_hash(T[0..m-1])
-    high_power = base^(m-1) modulo 2^64
-    result = []
-    for start = 0 .. n-m:
-        if window_hash == pattern_hash and T[start..start+m-1] == P:
-            result.push(start)
-        if start < n-m:
-            window_hash = (window_hash - value(T[start]) * high_power) modulo 2^64
-            window_hash = (window_hash * base + value(T[start+m])) modulo 2^64
-    return result
-~~~
+## Rabin-Karp — chưa có trong baseline
 
-Hash được định nghĩa theo đa thức từ trái sang phải: byte đầu tiên có trọng số base^(m-1), byte cuối có trọng số 1; value(byte) = unsigned byte + 1. Phép cập nhật loại byte đầu, nhân base rồi cộng byte mới.
+Đây là phần dự kiến bổ sung sau khi Week 2 được mở. Hash bằng nhau chỉ tạo candidate, không chứng minh chuỗi bằng nhau. Mỗi candidate phải được xác minh symbol-by-symbol.
 
-## Lập luận thế năng cho KMP
+Gọi `occ` là số match thật, `c` là số false hash-collision candidates. Khởi tạo hash và rolling qua cửa sổ tốn O(n+m). Xác minh match thật tốn tối đa O(m*occ); xác minh collision giả tối đa O(m*c). Tổng thời gian `O(n+m+m*occ+m*c)` = `O(n+m+m(occ+c))`. Chi phí ghi kết quả O(occ) đã bị chặn trong biểu thức khi m>=1. Nếu có nhiều false collisions, worst case O(nm). Nếu true matches dày, chi phí O(m*occ) vẫn có thật dù c=0. Fixed-base `uint64_t` polynomial hash modulo 2^64 không tự bảo đảm expected-linear time.
 
-Phân tích scan T bằng potential Phi = j, số byte đầu mẫu hiện đang khớp. Pseudocode dùng cờ `matched`: mỗi byte văn bản có đúng một phép so sánh cuối — phép so sánh thành công trong vòng lặp khi `j > 0`, hoặc phép so sánh sau vòng lặp ở trạng thái `j = 0`. Nhờ vậy không so sánh lặp lại cặp byte làm điều kiện vòng lặp vừa xác nhận bằng nhau.
+Nếu dùng modulo 2^64, quy ước hash là polynomial từ trái sang phải; convert mỗi `char` sang unsigned byte trước khi cộng 1, để giá trị ổn định với byte >=128. Collision tests cần ép candidate sai để chứng minh bước xác minh hoạt động.
 
-- Mỗi byte văn bản được tiêu thụ một lần. Mỗi so sánh khớp làm Phi tăng 1; tổng số lần tăng không vượt n.
-- Mỗi so sánh mismatch trong vòng lặp ở `j > 0` đi theo failure link và làm Phi giảm ít nhất 1. Vì Phi không âm, tổng số lần fallback mismatch không vượt tổng số lần tăng, nên không vượt n. Reset sau khi tìm một match chỉ làm Phi giảm thêm.
-- Ngoài các mismatch fallback, mỗi byte văn bản có nhiều nhất một so sánh: so sánh khớp trong vòng lặp hoặc phép kiểm tra cuối ở `j = 0`. Phần này có nhiều nhất n so sánh.
-- Vậy scan có nhiều nhất `n + n = 2n` phép so sánh ký tự với pseudocode trên. Nếu dùng pseudocode dạng `while j > 0 and T[i] != P[j]` rồi tiếp tục `if T[i] == P[j]`, phép so sánh thành công tại `j > 0` sẽ bị thực hiện hai lần; không được dùng chứng minh 2n cho dạng đó mà không đổi pseudocode hoặc đếm thêm. Ghi kết quả tốn O(occ), nên tổng KMP là O(m + n + occ). Prefix function có cách đếm tương tự trên P và tốn O(m).
+## Research alphabet size 320
 
-Tổng thời gian KMP là O(m + n + occ). Bộ nhớ phụ cho pi là O(m); vector kết quả tốn O(occ).
+Core API dùng `std::string`, chỉ có 256 giá trị one-byte symbol. Bài nghiên cứu có cell alphabet size 320 nên cần suite riêng dùng `std::vector<std::uint16_t>` với codes 0..319 và search kernel indexable/generic. Không mã hóa symbol thành UTF-8 nhiều byte vì như vậy đổi độ dài và semantics. Nếu chưa có kernel riêng, ghi đây là tái lập một phần và nêu cell 320 đã bỏ qua; không gọi là đủ 600 tests.
 
-## Mẫu rỗng
+## Kiểm chứng Week 1
 
-Quy ước đề xuất: mẫu rỗng khớp tại mọi ranh giới byte trong văn bản, trả [0, 1, ..., n]. Cả ba API phải dùng cùng quy ước. Đây là quyết định thiết kế chờ xác nhận nếu hướng dẫn môn có quy ước khác.
+Ảnh trace thật: `P=abacab`, `pi=[0,0,1,0,1,2]`, `T=abacababcabacab`, matches `[0,9]`; overlap `aaaaa` / `aaa` cho `[0,1,2]`. Baseline KMP và Naive cùng trả đúng hai vectors trong verifier; original tests 17/17 và benchmark-validation 5/5 PASS. Raw log: [baseline-validation-2026-12-10.txt](evidence/week-1/baseline-validation-2026-12-10.txt). Các kết quả do chương trình/AI kiểm tra; teach-back và human verification vẫn chờ.
 
-## Ví dụ thiết kế
+## Nguồn kỹ thuật
 
-Với P = abacab, prefix function kỳ vọng là [0, 0, 1, 0, 1, 2]. Nếu T = abacababcabacab thì các vị trí khớp kỳ vọng là [0, 9]. Trace tham khảo và worksheet trống nằm riêng trong thư mục evidence/week-1; worksheet chưa phải bằng chứng viết tay của sinh viên.
+- Knuth, Morris, Pratt, “Fast Pattern Matching in Strings,” SIAM Journal on Computing 6(2), 323–350 (1977), [DOI 10.1137/0206024](https://doi.org/10.1137/0206024).
+- Amir et al., “On the Practical Power of Automata in Pattern Matching,” SN Computer Science 5, Article 400 (2024), [DOI 10.1007/s42979-024-02679-7](https://doi.org/10.1007/s42979-024-02679-7). Claim của bài về alphabet size 320 cần biểu diễn symbol-level riêng.
 
-## Nguồn kỹ thuật đã xác minh ở bước lập kế hoạch
-
-- Knuth, Donald E., James H. Morris Jr., and Vaughan R. Pratt. “Fast Pattern Matching in Strings.” SIAM Journal on Computing, 6(2), 323-350, 1977. [DOI 10.1137/0206024](https://doi.org/10.1137/0206024). Bản ghi SIAM xác nhận tác giả, số tập, số kỳ và trang. Sinh viên chưa ghi nhận đã đọc bài.
-- Amir, Ora, Amihood Amir, Aviezri Fraenkel, and David Sarne. “On the Practical Power of Automata in Pattern Matching.” SN Computer Science, 5, Article 400, 2024. [DOI 10.1007/s42979-024-02679-7](https://doi.org/10.1007/s42979-024-02679-7). Bản xuất bản 2024 có claim về 3 trên 600 test exact matching; bản preprint arXiv được đăng năm 2022. Hai mốc là phiên bản preprint và bản journal, không phải hai ấn phẩm khác nhau. Sinh viên chưa ghi nhận đã đọc hay tái lập claim.
-
-Nội dung đọc, ghi chú và số liệu tái lập của sinh viên sẽ được bổ sung trong Tuần 3; việc tra cứu nguồn của AI không được tính là sinh viên đã đọc.
+AI đã tra cứu metadata/claim; em chưa ghi nhận đã tự đọc hoặc tái lập. Xem [AI_USAGE_LOG.md](../AI_USAGE_LOG.md).

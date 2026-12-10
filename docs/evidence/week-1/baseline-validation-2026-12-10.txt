@@ -1,0 +1,60 @@
+DSA Week 1 baseline verification
+Date: 2026-12-10 (Asia/Jakarta)
+Source: https://github.com/tobyasteria/KMP-String-Matching
+Source ref: main at faea3a8c09ba217b797a2b40d97567538329c371 (39 reachable commits)
+Toolchain: MSYS2 UCRT64, G++ 16.2.0
+Build flags: -std=c++17 -O2 -Wall -Wextra -Iinclude
+Random seed: N/A — original suites and the two trace inputs are deterministic.
+Benchmark scope: five benchmark-validation cases only; no timing run and no CSV was overwritten.
+The final section is a temporary, non-baseline verifier for the student-provided trace inputs.
+
+Captured compiler/test stdout follows:
+Inherited baseline verification — 2026-12-10
+Compiler:
+g++.exe (Rev7, Built by MSYS2 project) 16.2.0
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+Command: g++ -std=c++17 -O2 -Wall -Wextra -Iinclude tests/test_cases.cpp src/naive.cpp src/kmp.cpp
+Run: inherited automated tests
+[PASS] Basic match
+[PASS] Overlapping matches
+[PASS] No match
+[PASS] Pattern longer than text
+[PASS] Exact match
+[PASS] Empty text
+[PASS] Empty pattern
+[PASS] Single character pattern
+[PASS] Multiple matches
+[PASS] Overlapping pattern
+[PASS] Both empty
+[PASS] Single character not found
+
+--- LPS Tests ---
+[PASS] LPS: ABABAC
+[PASS] LPS: AAAA
+[PASS] LPS: ABCDE
+[PASS] LPS: AABAACAABAA
+[PASS] LPS: 
+
+Tests passed: 17/17
+
+Command: g++ -std=c++17 -O2 -Wall -Wextra -Iinclude tests/benchmark_validation.cpp src/naive.cpp src/kmp.cpp
+Run: inherited benchmark validation
+[PASS] Natural small
+[PASS] Natural repeated
+[PASS] Adversarial no match
+[PASS] Adversarial overlap
+[PASS] Pattern absent
+
+Validation passed: 5/5
+
+Command: g++ -std=c++17 -O2 -Wall -Wextra -Iinclude <temporary hand-trace verifier> src/naive.cpp src/kmp.cpp
+Run: student-provided hand-trace input against inherited KMP and Naive APIs
+KMP abacab/abacababcabacab: [0, 9]
+Naive abacab/abacababcabacab: [0, 9]
+KMP overlap aaaaa/aaa: [0, 1, 2]
+Naive overlap aaaaa/aaa: [0, 1, 2]
+Hand-trace comparison: PASS

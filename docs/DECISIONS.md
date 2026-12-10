@@ -2,31 +2,30 @@
 
 **Ngày cập nhật:** 10/12/2026
 
-## Quyết định đề xuất
+## Các quyết định dựa trên source đã xác minh
 
-| ID | Quyết định | Lý do | Trạng thái |
+| ID | Quyết định / quan sát | Cơ sở | Trạng thái |
 |---|---|---|---|
-| D1 | Dự kiến C++17 và chỉ dùng thư viện chuẩn. | Phù hợp bài DSA, dễ build và giải thích; chưa thấy quy định ngôn ngữ chính thức. | Đề xuất, chờ kiểm tra. |
-| D2 | API nhận string_view và trả vector<size_t>. | Truy cập theo chỉ số rõ ràng, không sao chép input; bảng pi cần random access. | Đề xuất. |
-| D3 | Chỉ số trả về là byte offset zero-based. | Dễ ánh xạ vào std::string_view và nhất quán với test ASCII/DNA. | Đề xuất, ghi rõ giới hạn UTF-8. |
-| D4 | Mẫu rỗng trả các ranh giới [0..n]. | Quy ước hữu hạn, dễ kiểm thử và tương ứng cách hiểu “mọi vị trí”. | Chờ giảng viên nếu có quy ước chính thức khác. |
-| D5 | KMP sau match đặt j = pi[m-1]. | Giữ tiền tố có thể mở đầu cho match chồng lấn. | Cần chứng minh/test trong Tuần 2. |
-| D6 | Rabin-Karp dùng uint64_t polynomial hash modulo 2^64 và so sánh bytes khi hash bằng nhau. | Candidate verification có thể tốn O(m * occ) cho match thật và O(m * c) cho c false collisions; fixed-base wraparound hash không tự bảo đảm expected-linear time. | Đề xuất; kiểm thử va chạm ở Tuần 3. |
-| D7 | Test ngẫu nhiên correctness mục tiêu 10.000 cặp; property test 10.000 mẫu <=200 byte. | Mục tiêu đủ cụ thể và dễ ghi số lượng case thực chạy. | Kế hoạch, chưa chạy. |
-| D8 | Benchmark 9 lượt đo sau một warm-up, median là giá trị thứ 5. | Lượt lẻ cho median đơn giản; vượt yêu cầu tối thiểu 5. | Kế hoạch, chưa đo. |
-| D9 | Nếu chưa có corpus được phép dùng, sinh DNA 1 MiB bằng seed cố định. | Đạt điều kiện DNA-style và tránh chia sẻ dữ liệu không rõ quyền. | Kế hoạch, chưa sinh. |
-| D10 | Repository mới phải private trừ khi môn học cho phép public; sau đó mời giảng viên. | Theo brief và tránh đưa tài liệu môn học ra công khai. | Đã tạo repo private rỗng và push `main`; chờ username GitHub của giảng viên để cấp quyền. |
-| D11 | Research suite tái lập alphabet 320 bằng `std::vector<std::uint16_t>` symbol codes 0..319 và kernel indexable riêng; core API tiếp tục byte-based. | Một byte chỉ có 256 giá trị; UTF-8 encoding không giữ nguyên một symbol = một phần tử. | Đề xuất cho suite riêng; chưa cài đặt hay đo. |
-| D12 | Tiếp tục project từ repo bài 2 của nhóm MSSV 25110018 và 25110017 theo chỉ đạo của giảng viên ngày 10/12/2026. Chỉ nhập khi xác minh được đúng repo; nếu không tìm thấy thì dừng, không thay bằng repo tương tự. | Giữ đúng chỉ đạo, attribution và nguồn gốc history; tránh nhận nhầm code. | Hướng kế thừa đã được sinh viên trích dẫn; repo nguồn chưa tìm thấy. Xem `BASELINE_AUDIT.md`. |
+| D1 | Dùng C++17 và standard library cho code tiếp nối. | README/source baseline. | Xác nhận bởi baseline. |
+| D2 | Giữ API `buildLPS`, `KMPSearch`, `NaiveSearch` nhận `std::string`, trả `std::vector<int>`. | `baseline/include/search.h`. | Xác nhận bởi baseline. |
+| D3 | Index là zero-based byte/code-unit offset. | `std::string` và output `vector<int>`. | Xác nhận cho baseline; UTF-8 code-point indexing không có. |
+| D4 | Empty pattern trả vector rỗng; `m>n` cũng trả vector rỗng. | Guards trong baseline source. | Xác nhận bởi baseline; hỏi giảng viên nếu rubric môn đòi khác. |
+| D5 | Sau match, đặt `j=lps[m-1]`. | `baseline/src/kmp.cpp`; giữ overlap. | Xác nhận bởi source và test overlap. |
+| D6 | Baseline không có Rabin-Karp. | README/source/tests tại main SHA. | Week 2 bổ sung nếu scope rubric giữ nguyên. |
+| D7 | Differential test 10.000 cases và LPS property test 10.000 patterns <=200 là mục tiêu. | Test plan cá nhân. | Chưa triển khai/chạy; không phải kết quả. |
+| D8 | Benchmark mỗi cell có warm-up và 9 lượt raw; median phần tử thứ 5. | Benchmark plan. | Kế hoạch, chưa timing. |
+| D9 | Nếu không có corpus được phép, dùng DNA-style 1 MiB seed cố định và ít nhất 5 pattern. | R6. | Kế hoạch, chưa chạy. |
+| D10 | Tích hợp source dưới `baseline/` và giữ ancestry nguyên gốc. | Merge commit `36299ed78615083eb04dc0d26c37bc7760e66ba0`, parent 2 là baseline SHA. | Đã làm local; push chờ kiểm tra cuối. |
+| D11 | Research alphabet 320 dùng `vector<uint16_t>` symbol codes 0..319 với kernel riêng. | `std::string` chỉ biểu diễn tối đa 256 one-byte values. | Phương án, chưa triển khai. |
+| D12 | Public visibility chỉ sau privacy/right-to-share review; không thay source repo visibility. | Yêu cầu hiện tại và lịch sử author metadata; upstream không có LICENSE file. | Repo cá nhân hiện private; review/decision còn chờ. |
 
-## Vấn đề chưa được quyết định
+## Việc cần xác nhận
 
-- Ngôn ngữ và cách build có bắt buộc không?
-- Mẫu rỗng được định nghĩa ra sao trong đề chính thức?
-- Syllabus Appendix A và WEEKLY_REPORT_TEMPLATE.md nằm ở đâu?
-- Có chính sách liêm chính học thuật riêng cần liên kết không?
-- Giảng viên có username GitHub nào để cấp quyền vào repo private?
-- URL/quyền truy cập repo nguồn của nhóm MSSV 25110018 và 25110017 là gì?
-- Máy nào sẽ dùng cho benchmark và compiler nào đã được môn chấp thuận?
+- Syllabus Appendix A, weekly template và policy môn ở đâu?
+- Giảng viên có yêu cầu empty-pattern convention khác baseline không?
+- Có xác nhận/license riêng nào của tác giả baseline ngoài repo public và chỉ đạo tiếp tục mà em cung cấp không?
+- Public repo có làm lộ thông tin author metadata trong 19 commit cá nhân trước tích hợp không? Cần giữ nguyên history theo yêu cầu.
+- Username GitHub của giảng viên để cấp quyền nếu repo vẫn private.
+- Máy/compiler được dùng cho timing benchmark và corpus nào được phép chia sẻ?
 
-Không coi câu trả lời cho các mục trên là đã có cho tới khi có tài liệu hoặc xác nhận thực tế.
+Không coi AI review là câu trả lời/confirmation của sinh viên hoặc giảng viên.

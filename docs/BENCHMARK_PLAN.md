@@ -1,11 +1,13 @@
 # Kế hoạch benchmark
 
 **Ngày:** 10/12/2026<br>
-**Trạng thái:** Protocol đề xuất; chưa đo thời gian nào
+**Trạng thái:** Protocol đề xuất; benchmark validation 5/5 đã chạy, timing benchmark chưa chạy
 
 ## Quan hệ với baseline kế thừa
 
-Ngôn ngữ, API và cách build của baseline chưa xác định vì chưa tìm được repo đúng. Các cell bên dưới là protocol đề xuất của project cá nhân; chưa chạy và chưa xác nhận tương thích với chương trình vòng trước. Không ghi kết quả benchmark trước khi audit source và test gốc. Xem [BASELINE_AUDIT.md](BASELINE_AUDIT.md).
+Baseline đã xác minh dùng C++17, `std::string`/`std::vector<int>`, vị trí byte 0-based; `KMPSearch`, `NaiveSearch` và các benchmark/counter đã có. Audit này chỉ chạy 5 benchmark-validation cases, không chạy timing benchmark. Historical CSV trong `baseline/results/` được giữ nguyên. Kha chưa chạy timing cell nào. Xem [BASELINE_AUDIT.md](BASELINE_AUDIT.md).
+
+Core benchmark dùng byte symbols và không vượt alphabet size 256. Suite nghiên cứu có alphabet size 320 phải tách riêng sang symbol-level `std::vector<std::uint16_t>`/kernel hoặc được báo là tái lập một phần.
 
 ## Câu hỏi thực nghiệm
 
@@ -41,7 +43,7 @@ Nguồn claim: Amir et al., SN Computer Science 5, Article 400 (2024), DOI 10.10
 
 ### Biểu diễn alphabet size 320
 
-Bài báo mô tả các symbol trong một alphabet, không yêu cầu chúng là byte. Core API dự kiến của project nhận `std::string_view`, nên tối đa biểu diễn được 256 giá trị byte khác nhau; không thể tái lập cell `|Sigma| = 320` bằng một byte/symbol. Kế hoạch cho research-reproduction suite là sinh `std::vector<std::uint16_t>` với symbol code đồng đều trong `[0, 319]` và chạy ba thuật toán trên cùng dãy symbol qua kernel indexable/generic riêng của suite. Bộ benchmark core vẫn giữ API byte-based và các alphabet size <= 256. Không mã hóa 320 symbol thành UTF-8/chuỗi nhiều byte vì điều đó đổi độ dài và ngữ nghĩa input. Nếu chưa có kernel symbol-level khi bắt đầu đo, đánh dấu suite là tái lập một phần, nêu rõ đã bỏ cell 320 và không gọi đó là bản tái lập đủ 600 tests. Đây mới là phương án thiết kế; chưa triển khai hay đo.
+Bài báo mô tả symbol trong một alphabet; `std::string` của baseline truy cập byte, nên chỉ biểu diễn tối đa 256 giá trị one-byte symbol. Không thể chạy cell `|Sigma|=320` bằng một byte/symbol. Phương án research suite là tạo `std::vector<std::uint16_t>` với mã 0..319 và chạy ba thuật toán trên kernel symbol-level riêng, cùng semantics và input. Không mã hóa thành UTF-8 nhiều byte vì sẽ đổi độ dài và nghĩa dữ liệu. Nếu kernel chưa được viết và kiểm tra, báo kết quả tái lập một phần, nêu rõ bỏ cell 320 và không gọi là đủ 600 tests. Chưa triển khai hay đo phương án này.
 
 ## Protocol đo công bằng
 
