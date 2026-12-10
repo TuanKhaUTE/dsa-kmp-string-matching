@@ -8,7 +8,7 @@ Rubric nêu báo cáo tuần có phần chung và phần teach-back cá nhân. T
 
 | Tiêu chí | Bằng chứng hiện có | Trạng thái |
 |---|---|---|
-| A1. Tiến độ thật, artifact tuần và lịch sử có thể kiểm tra (2.0) | Tài liệu đã có 3 local commits; chưa có trace viết tay hoặc remote commit/permalink. | Chưa đủ. |
+| A1. Tiến độ thật, artifact tuần và lịch sử có thể kiểm tra (2.0) | Tài liệu có local commit history; chưa có trace viết tay hoặc remote permalink. | Chưa đủ. |
 | A2. Hiểu bằng lời riêng và teach-back cá nhân (2.5) | Có bản giải thích kỹ thuật và câu hỏi tự luyện do AI hỗ trợ. Sinh viên chưa rà soát, viết lại hay trả lời probe. | Chờ sinh viên. |
 | A3. AI có log và xác minh cụ thể (1.5) | AI_USAGE_LOG.md ghi prompt, đầu ra, lỗi tool thật, kiểm tra và thay đổi. Chưa có xác minh của sinh viên. | Có log nháp; cần sinh viên xác minh. |
 | A4. Nối với chủ đề syllabus (1.0) | Có mapping Project 17 theo rubric PDF. PDF yêu cầu kiểm tra lại với syllabus chính thức. | Tạm thời. |
