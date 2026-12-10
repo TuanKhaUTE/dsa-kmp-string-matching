@@ -1,22 +1,25 @@
 # DSA Final Project: KMP String Matching
 
-**Giai đoạn:** Tuần 1 - tìm hiểu và lập kế hoạch<br>
 **Sinh viên:** Trần Tuấn Kha (23110028)<br>
 **Giảng viên:** Huỳnh Xuân Phụng<br>
 **Ngày cập nhật:** 10/12/2026
 
-Theo chỉ đạo của giảng viên ngày 10/12/2026 (email được sinh viên trích dẫn), đồ án sẽ tiếp tục từ source code của nhóm vòng trước. Chưa tìm được đúng repository của nhóm MSSV 25110018 và 25110017, nên chưa clone, kiểm tra source hoặc xác định ngôn ngữ/API. Không dùng repository tương tự thay thế. Chi tiết nằm trong [baseline audit](docs/BASELINE_AUDIT.md).
+Theo chỉ đạo của giảng viên được em cung cấp, project kế thừa bài của hai sinh viên vòng trước. Baseline đã xác minh là [tobyasteria/KMP-String-Matching](https://github.com/tobyasteria/KMP-String-Matching), `main` tại `faea3a8c09ba217b797a2b40d97567538329c371`, 39 commit reachable, C++17. Snapshot nằm trong [`baseline/`](baseline/). Merge commit tích hợp giữ baseline SHA làm parent thứ hai; source gốc không bị sửa hoặc push.
 
-## Trạng thái
+## Trạng thái Week 1
 
-Tại thời điểm tiếp nhận, `main` có 12 commit tài liệu của project riêng này và được giữ nguyên; nhánh backup local `backup/pre-baseline-audit-2026-12-10` trỏ về commit `62f3796`. Chưa có source baseline được xác minh, nên không biết số commit/test gốc và chưa chạy test baseline. Benchmark chưa chạy. Sinh viên đã cung cấp hai ảnh hand trace viết tay theo hướng dẫn ChatGPT; ChatGPT đã review kết quả. Việc này chưa thay cho independent teach-back hoặc oral defense.
+Phần cá nhân hiện gồm hồ sơ, audit source kế thừa và hai ảnh trace thật do em cung cấp. Ảnh ghi `P = abacab`, `pi = [0,0,1,0,1,2]`, `T = abacababcabacab`, matches `[0,9]`; ví dụ overlap `aaaaa` / `aaa` cho `[0,1,2]`. Em làm trace theo hướng dẫn ChatGPT; ChatGPT đã review. Đây chưa phải xác nhận độc lập, oral defense hay independent teach-back.
 
-Ảnh gốc được giữ nguyên: [Hand trace page 1](docs/evidence/week-1/hand_trace_page_1.webp) và [Hand trace page 2](docs/evidence/week-1/hand_trace_page_2.webp). Trước khi đổi visibility, quét 16 commit lịch sử không thấy mẫu credentials, nhưng history có student IDs của nhóm vòng trước. Repository vẫn private cho tới khi việc công khai các định danh đó được cho phép hoặc có kế hoạch xử lý history được duyệt.
+Baseline được build bằng G++ 16.2.0 (C++17): original tests **17/17 PASS**, benchmark-validation **5/5 PASS**, và một verifier tạm đối chiếu cả hai ví dụ trace với KMP/Naive trả đúng. Raw output ở [baseline validation evidence](docs/evidence/week-1/baseline-validation-2026-12-10.txt). Không chạy timing benchmark và không ghi đè CSV lịch sử.
 
-## Tài liệu
+Baseline có `buildLPS`, `KMPSearch`, `NaiveSearch`; dùng `std::string` và `std::vector<int>`, chỉ số byte 0-based, có overlap; pattern rỗng trả vector rỗng. Không có Rabin-Karp. Source/history 39 commit được giữ riêng trong `baseline/`, không gán thành code của Kha.
 
-- [Yêu cầu dự án](docs/PROJECT_REQUIREMENTS.md)
+Repository cá nhân [TuanKhaUTE/dsa-kmp-string-matching](https://github.com/TuanKhaUTE/dsa-kmp-string-matching) hiện **private**. Rà soát đã phát hiện email cá nhân trong author metadata lịch sử và baseline nguồn không có tệp LICENSE; giữ nguyên history nên chưa thể loại metadata khỏi các commit. Chưa chuyển Public. Chi tiết phạm vi/kết quả: [privacy review](docs/evidence/week-1/privacy-review-2026-12-10.txt). Không push vào source repo và không rewrite history.
+
+## Tài liệu Week 1
+
 - [Kiểm toán baseline kế thừa](docs/BASELINE_AUDIT.md)
+- [Yêu cầu dự án](docs/PROJECT_REQUIREMENTS.md)
 - [Kế hoạch bốn tuần](docs/PROJECT_PLAN.md)
 - [Thiết kế thuật toán](docs/ALGORITHM_DESIGN.md)
 - [Kế hoạch kiểm thử](docs/TEST_PLAN.md)
@@ -24,18 +27,21 @@ Tại thời điểm tiếp nhận, `main` có 12 commit tài liệu của proje
 - [Đối chiếu syllabus](docs/SYLLABUS_MAPPING.md)
 - [Checklist rubric](docs/RUBRIC_CHECKLIST.md)
 - [Quyết định thiết kế](docs/DECISIONS.md)
-- [Báo cáo Tuần 1 dạng Markdown để nhập portal](docs/reports/week-1/REPORT.md)
-- [Báo cáo Tuần 1 dạng Word](DSA_Week1_ProgressReport_KMP.docx)
-- [Worksheet trace trống](docs/evidence/week-1/TRACE_WORKSHEET.md)
-- [Hand trace page 1](docs/evidence/week-1/hand_trace_page_1.webp)
-- [Hand trace page 2](docs/evidence/week-1/hand_trace_page_2.webp)
+- [Báo cáo đầy đủ để nhập portal](docs/reports/week-1/REPORT.md)
+- [Báo cáo Word](DSA_Week1_ProgressReport_KMP.docx)
+- [Validation output gốc](docs/evidence/week-1/baseline-validation-2026-12-10.txt)
+- [Hand trace trang 1](docs/evidence/week-1/hand_trace_page_1.webp)
+- [Hand trace trang 2](docs/evidence/week-1/hand_trace_page_2.webp)
 
-Repository GitHub riêng tư: [TuanKhaUTE/dsa-kmp-string-matching](https://github.com/TuanKhaUTE/dsa-kmp-string-matching). `origin` đã cấu hình, nhánh `main` đã push và remote HEAD được xác minh khớp local sau mỗi lần push. Tài khoản GitHub là `TuanKhaUTE`.
+## Build baseline
 
-## Công nghệ dự kiến
+Các lệnh gốc chạy trong thư mục `baseline/`:
 
-Ngôn ngữ, compiler, thư viện và cấu trúc sẽ theo baseline sau khi tìm đúng repo. C++17 và thư viện chuẩn trong bản thiết kế hiện là giả định, chưa được xác nhận từ code vòng trước.
+```powershell
+g++ -std=c++17 -O2 -Wall -Wextra -Iinclude tests/test_cases.cpp src/naive.cpp src/kmp.cpp -o tests.exe
+.\tests.exe
+g++ -std=c++17 -O2 -Wall -Wextra -Iinclude tests/benchmark_validation.cpp src/naive.cpp src/kmp.cpp -o validation.exe
+.\validation.exe
+```
 
-## Build/run
-
-Chưa có source baseline, lệnh build/run hay test command nào được kiểm chứng. Không bắt đầu triển khai Week 2 cho tới khi nhận và audit đúng repo nguồn.
+`baseline/results/` chứa dữ liệu lịch sử của nhóm trước; lần audit này không ghi đè các tệp đó. Week 2 chưa bắt đầu. Theo kế hoạch, Week 2 sẽ có phần core implementation và tests, đặc biệt Rabin-Karp/collision validation nếu baseline chưa có, random differential tests và prefix properties.

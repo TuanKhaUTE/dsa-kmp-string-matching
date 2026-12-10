@@ -1,0 +1,19 @@
+DSA Week 1 privacy review
+Date: 2026-12-10 (Asia/Jakarta)
+Purpose: pre-publication scan of the personal repository and preserved history.
+
+Scope
+- Reachable Git history: 142 blobs, including 3 historical DOCX packages. Git metadata was checked separately.
+- Current worktree: 70 files. `.git`, `.baseline-staging`, and `tmp` were excluded from the current-file scan; `.git` history was inspected through reachable objects. Toolchain/download artifacts in ignored `tmp` are not staged for publication.
+- The scan checked common GitHub/token, private-key, cloud-key, Slack-token, and credential-URL patterns, plus email-like strings and a known private teacher-email quote.
+
+Observed results
+- Known credential-pattern matches: 0 in reachable history; 0 in the scanned current worktree.
+- The known private teacher-email quote: not found in reachable history.
+- Distinct email-like addresses: 3 in Git author metadata and 6 in reachable content. The author metadata includes the account owner's identifying personal email address. Values are intentionally omitted from this evidence file.
+- No history rewrite was performed. The 39 inherited upstream commits and 19 personal commits before the baseline merge remain reachable.
+- The upstream repository is public but contains no LICENSE file at the audited baseline SHA. Attribution and preserved history do not themselves establish a standalone license.
+
+Decision and limitation
+- Keep the personal repository private pending an explicit decision about exposing the existing author email metadata and the missing upstream license. Do not rewrite history or push to the upstream repository.
+- This is a pattern-based scan, not proof that every possible secret or personal-data format is absent. The baseline source's public visibility was verified separately; no new private credential was copied into the worktree.
