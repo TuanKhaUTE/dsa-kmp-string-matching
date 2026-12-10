@@ -1,6 +1,6 @@
 # Worksheet trace viết tay - Tuần 1
 
-**Đây là worksheet trống. Chưa có thao tác viết tay hay bằng chứng do sinh viên hoàn thành.**
+**Đây vẫn là worksheet trống để luyện tập thêm.** Sinh viên đã cung cấp hai trang trace viết tay riêng: [trang 1](hand_trace_page_1.webp) và [trang 2](hand_trace_page_2.webp). Hai trang đó được làm theo hướng dẫn ChatGPT và được AI review; chúng không xác nhận oral defense hay independent teach-back.
 
 Sinh viên tự điền bằng bút trên giấy hoặc in trang này để viết tay, sau đó chụp/scan bản thật vào thư mục này. Không dùng bảng đã điền trong tài liệu tham khảo làm bằng chứng cá nhân.
 
@@ -50,4 +50,4 @@ Sinh viên tự điền bằng bút trên giấy hoặc in trang này để vi�
 3. Sau khi tìm xong một pattern, vì sao j không được đặt về 0?
 4. Các vị trí bắt đầu nào khớp?
 
-**Ảnh/scan do sinh viên cung cấp:** chưa có.
+**Ảnh/scan do sinh viên cung cấp:** xem hai liên kết ở đầu tài liệu. Worksheet này vẫn để trống và không phải bản chụp evidence.

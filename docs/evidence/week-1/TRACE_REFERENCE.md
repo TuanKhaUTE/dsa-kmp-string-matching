@@ -45,4 +45,4 @@ Output tham khảo: [0, 9]. Sau match tại 0, KMP giữ j=pi[5]=2; tại i=7, t
 - P = aaa
 - Kết quả tham khảo: [0, 1, 2]
 
-Tài liệu này do AI soạn để đối chiếu thuật toán. Sinh viên vẫn phải tự làm trace bằng tay và nộp bằng chứng thật.
+Tài liệu này do AI soạn để đối chiếu thuật toán, không phải bằng chứng viết tay. Sinh viên đã cung cấp ảnh trace riêng trong [hand_trace_page_1.webp](hand_trace_page_1.webp) và [hand_trace_page_2.webp](hand_trace_page_2.webp); các ảnh được làm theo hướng dẫn ChatGPT và AI review. Oral defense và independent teach-back vẫn chờ.
