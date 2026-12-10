@@ -33,7 +33,11 @@ Amir và cộng sự báo rằng trong 600 exact-matching tests của họ, KMP 
 
 Kế hoạch của dự án là tạo 600 input cases theo 60 cặp m/alphabet size x 10 seed; n = 1.000.000 và chèn 100 match tại vị trí hợp lệ đã sinh. Với mỗi cặp tham số, seed case thứ r là 0x4B4D505F50415045 + 10 x combo_index + r, trong đó r thuộc 0..9. Vị trí chèn được lấy từ PRNG cùng seed; nếu các match chồng lấn hoặc trùng vị trí thì ghi nhận số match thực tế của input. Mỗi algorithm/input case được đo 9 lần. Tính median cho từng input case rồi đếm bao nhiêu trong 600 case KMP nhanh hơn Naive. So sánh số đếm với 3/600, nhưng ghi rõ compiler, CPU, cách tạo text/pattern, phiên bản bài báo và mọi khác biệt. Đây là tái lập gần đúng trên máy khác, không kỳ vọng bằng tuyệt đối.
 
-Nguồn claim: Amir et al., SN Computer Science 5, Article 400 (2024), DOI 10.1007/s42979-024-02679-7. Bản preprint xuất hiện năm 2022; trích dẫn chính sẽ dùng bản journal 2024.
+Nguồn claim: Amir et al., SN Computer Science 5, Article 400 (2024), DOI 10.1007/s42979-024-02679-7. Bài báo ghi alphabet sizes 2, 4, 6, 8, 10, 20, 40, 80, 160 và 320, với 10 tests cho mỗi cặp pattern length/alphabet size. Bản preprint xuất hiện năm 2022; trích dẫn chính sẽ dùng bản journal 2024.
+
+### Biểu diễn alphabet size 320
+
+Bài báo mô tả các symbol trong một alphabet, không yêu cầu chúng là byte. Core API dự kiến của project nhận `std::string_view`, nên tối đa biểu diễn được 256 giá trị byte khác nhau; không thể tái lập cell `|Sigma| = 320` bằng một byte/symbol. Kế hoạch cho research-reproduction suite là sinh `std::vector<std::uint16_t>` với symbol code đồng đều trong `[0, 319]` và chạy ba thuật toán trên cùng dãy symbol qua kernel indexable/generic riêng của suite. Bộ benchmark core vẫn giữ API byte-based và các alphabet size <= 256. Không mã hóa 320 symbol thành UTF-8/chuỗi nhiều byte vì điều đó đổi độ dài và ngữ nghĩa input. Nếu chưa có kernel symbol-level khi bắt đầu đo, đánh dấu suite là tái lập một phần, nêu rõ đã bỏ cell 320 và không gọi đó là bản tái lập đủ 600 tests. Đây mới là phương án thiết kế; chưa triển khai hay đo.
 
 ## Protocol đo công bằng
 
@@ -45,6 +49,8 @@ Nguồn claim: Amir et al., SN Computer Science 5, Article 400 (2024), DOI 10.10
 - Ba thuật toán nhận đúng cùng bytes và trả toàn bộ vị trí. Xác minh output giống nhau trước khi giữ timing.
 - Ghi trạng thái nguồn điện, OS, CPU, compiler/version, flags, seed và commit SHA. Tạm dừng ứng dụng nền nặng nếu có thể; không sửa máy giữa các lượt.
 - Với hash, lưu base/seed dùng cho lượt. Collision vẫn phải được xác minh bằng so sánh bytes.
+- Rabin-Karp timed run vẫn thực hiện đầy đủ bước xác minh candidate. Thu thập chẩn đoán candidate/verification ở lượt riêng không tính thời gian để instrumentation không làm thay đổi timing.
+- Trong lượt chẩn đoán Rabin-Karp, đếm `hash_candidate_count`, `false_collision_count` (candidate hash bằng nhau nhưng bytes/symbol khác) và `verification_symbol_comparisons` thực tế. Kiểm tra `hash_candidate_count = match_count + false_collision_count` khi không có lỗi. Các bộ đếm được lưu trong file diagnostics riêng, không điền vào các dòng timing của KMP/Naive.
 - Tổng hợp median từ 9 số đã sắp xếp: phần tử thứ 5 (index 4). Không bỏ outlier âm thầm; nếu loại lượt lỗi thì ghi lý do và giữ dòng raw.
 
 ## CSV dữ liệu thô
@@ -52,7 +58,13 @@ Nguồn claim: Amir et al., SN Computer Science 5, Article 400 (2024), DOI 10.10
 Một dòng cho mỗi algorithm và mỗi lượt đo:
 
 ~~~text
-suite,cell_id,input_case_id,family,algorithm,seed,text_length_bytes,pattern_length_bytes,alphabet_size,hash_base,run_index,elapsed_ns,match_count,compiler,build_flags,commit_sha
+suite,cell_id,input_case_id,family,algorithm,seed,length_unit,text_length,pattern_length,alphabet_size,hash_base,run_index,elapsed_ns,match_count,compiler,build_flags,commit_sha
+~~~
+
+`length_unit` là `byte` cho core byte-based suite và `symbol` cho research suite có alphabet 320. Rabin-Karp counters được lưu riêng, một dòng cho mỗi input case:
+
+~~~text
+suite,input_case_id,hash_candidate_count,false_collision_count,verification_symbol_comparisons,match_count
 ~~~
 
 CSV chỉ ghi sau khi có số đo thật. Lưu kết quả tổng hợp riêng hoặc dựng lại từ raw CSV; không ghi median giả vào raw data.

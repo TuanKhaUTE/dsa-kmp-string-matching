@@ -45,7 +45,9 @@ Chỉ số là byte offset zero-based; kết quả sắp tăng dần; match ch�
 - Dùng test seam nội bộ để ép fingerprint của hai cửa sổ khác nội dung thành cùng một giá trị.
 - Khẳng định ứng viên có cùng hash nhưng khác byte không được đưa vào output.
 - Khẳng định cửa sổ cùng hash và cùng nội dung vẫn được đưa vào output.
-- So sánh toàn bộ output sau test với Naive Search. Không cần chờ xác suất tạo va chạm 64-bit ngẫu nhiên.
+- Khẳng định hash candidate bằng số match thật cộng số false collision; đếm symbol comparisons riêng cho bước xác minh.
+- Kiểm tra case có một true match và case có nhiều true matches để không bỏ sót chi phí xác minh O(m * occ); case cố định false collision để xác nhận candidate đó cũng trả tối đa m symbol comparisons và không xuất kết quả giả.
+- So sánh toàn bộ output sau test với Naive Search. Không cần chờ xác suất tạo va chạm 64-bit ngẫu nhiên. Các bộ đếm là chẩn đoán riêng, không dùng timing có instrumentation làm số đo benchmark.
 
 ## Họ adversarial và quy mô lớn
 

@@ -9,7 +9,7 @@ Rubric cục bộ liệt kê Project 17 “KMP matching” với các chủ đ�
 |---|---|---|
 | String algorithms | Định nghĩa text/pattern, mọi lần xuất hiện chính xác, chỉ số và overlap. | API search, test biên, ví dụ và report. |
 | Prefix function | Bảng pi và quan hệ border/failure-link. | Code prefix function, property tests trên mẫu <=200 byte, trace mẫu abacab. |
-| KMP O(n+m) | Preprocess O(m), scan tuyến tính; khi xuất toàn bộ kết quả ghi thêm O(occ). | Chứng minh thế năng/charging, test oracle, phần phân tích report. |
+| KMP O(n+m) | Preprocess O(m); scan có tối đa 2n phép so sánh ký tự với pseudocode tránh so sánh lặp. Khi xuất toàn bộ kết quả, tổng là O(n+m+occ). | Chứng minh thế năng/charging, test oracle, phần phân tích report. |
 | Naive worst case | So sánh từng vị trí; worst-case O(nm). | Họ lặp tiền tố, số đo/thời gian nếu có instrumentation, benchmark CSV và giải thích. |
 
 Rabin-Karp là yêu cầu bổ sung của brief, không được tự gắn vào Project 17 nếu syllabus chính thức không liệt kê. Có thể dùng phần hash collision để mở rộng thảo luận nếu giảng viên đồng ý, nhưng nội dung được chấm theo mapping chính thức.

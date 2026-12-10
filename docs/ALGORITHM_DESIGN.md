@@ -49,9 +49,14 @@ prefix_function(P):
     pi[0..m-1] = 0
     for i = 1 .. m-1:
         j = pi[i-1]
-        while j > 0 and P[i] != P[j]:
+        matched = false
+        while j > 0:
+            if P[i] == P[j]:
+                j = j + 1
+                matched = true
+                break
             j = pi[j-1]
-        if P[i] == P[j]:
+        if not matched and P[i] == P[j]:
             j = j + 1
         pi[i] = j
     return pi
@@ -67,9 +72,14 @@ kmp_search(T, P):
     result = []
     j = 0
     for i = 0 .. n-1:
-        while j > 0 and T[i] != P[j]:
+        matched = false
+        while j > 0:
+            if T[i] == P[j]:
+                j = j + 1
+                matched = true
+                break
             j = pi[j-1]
-        if T[i] == P[j]:
+        if not matched and T[i] == P[j]:
             j = j + 1
         if j == m:
             result.push(i + 1 - m)
@@ -101,7 +111,7 @@ Naive Search cố ý giữ cách duyệt đơn giản, độc lập với bảng
 
 Tính hash đa thức cho mẫu và cửa sổ đầu tiên; sau mỗi vị trí, loại đóng góp byte cũ, dịch hash và thêm byte mới bằng số học uint64_t, tức phép toán wrap-around modulo 2^64. Chỉ khi fingerprint bằng nhau mới so sánh đủ m byte. Do đó va chạm không làm xuất hiện false positive trong kết quả.
 
-Hash không được coi là bằng chứng match. Với base được chọn ngẫu nhiên có seed, expected work là O(n + m + occ) dưới giả định xác suất va chạm thấp; một cửa sổ va chạm giả cần thêm O(m) để xác minh. Trường hợp xấu có nhiều cửa sổ collision vẫn có thể đạt O(nm). Thí nghiệm sẽ có test seam trả fingerprint cố định để bắt buộc đi qua bước xác minh.
+Hash không được coi là bằng chứng match. Đặt `c` là số cửa sổ có fingerprint bằng hash mẫu nhưng nội dung khác (false hash collisions), và `occ` là số match thật. Tạo hash ban đầu cùng các lần rolling update tốn O(n + m). Mỗi ứng viên hash đều được xác minh bằng tối đa m phép so sánh symbol, nên phần xác minh tốn O(m * occ) cho match thật và O(m * c) cho collision giả. Tổng thời gian là O(n + m + m(occ + c)); chi phí ghi kết quả O(occ) đã được chặn bởi biểu thức này khi m >= 1. Nếu collision giả hiếm, có thể mô tả work thực tế gần O(n + m + m * occ), nhưng các match thật dày vẫn chịu chi phí xác minh O(m * occ). Với hash uint64_t modulo 2^64 và một base cố định, không khẳng định bảo đảm expected-time tổng quát nếu chưa nêu và chứng minh giả định về họ hash. Nếu có nhiều collision giả, trường hợp xấu là O(nm) (khi n >= m). Thí nghiệm sẽ có test seam trả fingerprint cố định để buộc xác minh cả candidate sai và đúng.
 
 ~~~text
 rabin_karp_search(T, P, base):
@@ -126,12 +136,12 @@ Hash được định nghĩa theo đa thức từ trái sang phải: byte đầu
 
 ## Lập luận thế năng cho KMP
 
-Phân tích scan T bằng potential Phi = j, số byte đầu mẫu hiện đang khớp.
+Phân tích scan T bằng potential Phi = j, số byte đầu mẫu hiện đang khớp. Pseudocode dùng cờ `matched`: mỗi byte văn bản có đúng một phép so sánh cuối — phép so sánh thành công trong vòng lặp khi `j > 0`, hoặc phép so sánh sau vòng lặp ở trạng thái `j = 0`. Nhờ vậy không so sánh lặp lại cặp byte làm điều kiện vòng lặp vừa xác nhận bằng nhau.
 
-- Mỗi byte văn bản chỉ được tiêu thụ một lần. So sánh thành công làm Phi tăng 1; tổng số lần tăng không vượt quá n.
-- Mỗi mismatch ở j > 0 đi theo failure link và làm Phi giảm ít nhất 1. Vì Phi không âm, tổng lượng giảm không thể lớn hơn tổng lượng tăng; do đó tổng số lần đi failure link không vượt n.
-- Với mỗi byte văn bản, sau chuỗi failure link có nhiều nhất một phép so sánh cuối cùng ở trạng thái 0 hoặc một phép so sánh thành công. Có nhiều nhất n phép so sánh kiểu này.
-- Vì vậy có nhiều nhất 2n phép so sánh trong scan, ngoài O(n) thao tác điều khiển và O(occ) lần ghi kết quả. Prefix function có lập luận tương tự trên P và tốn O(m).
+- Mỗi byte văn bản được tiêu thụ một lần. Mỗi so sánh khớp làm Phi tăng 1; tổng số lần tăng không vượt n.
+- Mỗi so sánh mismatch trong vòng lặp ở `j > 0` đi theo failure link và làm Phi giảm ít nhất 1. Vì Phi không âm, tổng số lần fallback mismatch không vượt tổng số lần tăng, nên không vượt n. Reset sau khi tìm một match chỉ làm Phi giảm thêm.
+- Ngoài các mismatch fallback, mỗi byte văn bản có nhiều nhất một so sánh: so sánh khớp trong vòng lặp hoặc phép kiểm tra cuối ở `j = 0`. Phần này có nhiều nhất n so sánh.
+- Vậy scan có nhiều nhất `n + n = 2n` phép so sánh ký tự với pseudocode trên. Nếu dùng pseudocode dạng `while j > 0 and T[i] != P[j]` rồi tiếp tục `if T[i] == P[j]`, phép so sánh thành công tại `j > 0` sẽ bị thực hiện hai lần; không được dùng chứng minh 2n cho dạng đó mà không đổi pseudocode hoặc đếm thêm. Ghi kết quả tốn O(occ), nên tổng KMP là O(m + n + occ). Prefix function có cách đếm tương tự trên P và tốn O(m).
 
 Tổng thời gian KMP là O(m + n + occ). Bộ nhớ phụ cho pi là O(m); vector kết quả tốn O(occ).
 

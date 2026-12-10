@@ -11,11 +11,12 @@
 | D3 | Chỉ số trả về là byte offset zero-based. | Dễ ánh xạ vào std::string_view và nhất quán với test ASCII/DNA. | Đề xuất, ghi rõ giới hạn UTF-8. |
 | D4 | Mẫu rỗng trả các ranh giới [0..n]. | Quy ước hữu hạn, dễ kiểm thử và tương ứng cách hiểu “mọi vị trí”. | Chờ giảng viên nếu có quy ước chính thức khác. |
 | D5 | KMP sau match đặt j = pi[m-1]. | Giữ tiền tố có thể mở đầu cho match chồng lấn. | Cần chứng minh/test trong Tuần 2. |
-| D6 | Rabin-Karp dùng uint64_t polynomial hash modulo 2^64 và so sánh bytes khi hash bằng nhau. | Triển khai gọn; xác minh nội dung bảo đảm không trả false positive do collision. | Đề xuất; kiểm thử va chạm ở Tuần 3. |
+| D6 | Rabin-Karp dùng uint64_t polynomial hash modulo 2^64 và so sánh bytes khi hash bằng nhau. | Candidate verification có thể tốn O(m * occ) cho match thật và O(m * c) cho c false collisions; fixed-base wraparound hash không tự bảo đảm expected-linear time. | Đề xuất; kiểm thử va chạm ở Tuần 3. |
 | D7 | Test ngẫu nhiên correctness mục tiêu 10.000 cặp; property test 10.000 mẫu <=200 byte. | Mục tiêu đủ cụ thể và dễ ghi số lượng case thực chạy. | Kế hoạch, chưa chạy. |
 | D8 | Benchmark 9 lượt đo sau một warm-up, median là giá trị thứ 5. | Lượt lẻ cho median đơn giản; vượt yêu cầu tối thiểu 5. | Kế hoạch, chưa đo. |
 | D9 | Nếu chưa có corpus được phép dùng, sinh DNA 1 MiB bằng seed cố định. | Đạt điều kiện DNA-style và tránh chia sẻ dữ liệu không rõ quyền. | Kế hoạch, chưa sinh. |
 | D10 | Repository mới phải private trừ khi môn học cho phép public; sau đó mời giảng viên. | Theo brief và tránh đưa tài liệu môn học ra công khai. | Đã tạo repo private rỗng và push `main`; chờ username GitHub của giảng viên để cấp quyền. |
+| D11 | Research suite tái lập alphabet 320 bằng `std::vector<std::uint16_t>` symbol codes 0..319 và kernel indexable riêng; core API tiếp tục byte-based. | Một byte chỉ có 256 giá trị; UTF-8 encoding không giữ nguyên một symbol = một phần tử. | Đề xuất cho suite riêng; chưa cài đặt hay đo. |
 
 ## Vấn đề chưa được quyết định
 
