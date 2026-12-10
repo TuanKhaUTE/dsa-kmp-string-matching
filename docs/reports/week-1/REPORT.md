@@ -1,6 +1,6 @@
 # Báo cáo tiến độ Final Project - Tuần 1
 
-> **TRẠNG THÁI: BẢN NHÁP ĐỂ SINH VIÊN RÀ SOÁT.** Phần hand trace, teach-back và xác minh syllabus còn chờ sinh viên. Báo cáo ghi rõ repository baseline chưa tìm thấy; không tự nhận đã clone hoặc chạy test gốc.
+> **TRẠNG THÁI: BẢN NHÁP ĐỂ SINH VIÊN RÀ SOÁT.** Hai ảnh hand trace viết tay đã được sinh viên cung cấp sau khi làm theo hướng dẫn ChatGPT; kết quả được AI review. Independent teach-back, oral defense và xác minh syllabus còn chờ. Repository baseline chưa tìm thấy; không tự nhận đã clone hoặc chạy test gốc.
 
 Tệp Markdown này là bản nội dung đầy đủ để nhập portal; báo cáo Word được cung cấp riêng dưới tên `DSA_Week1_ProgressReport_KMP.docx`. Nội dung portal gồm cả các trường khai báo AI ở mục 10.
 
@@ -25,11 +25,11 @@ Theo email ngày 10/12/2026 do em cung cấp, thầy Huỳnh Xuân Phụng chỉ
 
 ## 2. Mục tiêu Tuần 1 và trạng thái thực tế
 
-Trong tuần này, em tập trung tìm hiểu bài toán KMP và tiếp nhận chỉ đạo kế thừa source code vòng trước. Em cũng cập nhật kế hoạch kiểm thử, benchmark, syllabus mapping và báo cáo. Repository nguồn chưa tìm thấy nên phần kiểm kê code/test vẫn để mở.
+Trong tuần này, em tập trung tìm hiểu bài toán KMP và tiếp nhận chỉ đạo kế thừa source code vòng trước. Em đã làm hai trang hand trace theo hướng dẫn của ChatGPT, ghi prefix function, scan KMP, ví dụ overlap và độ phức tạp. ChatGPT đã kiểm tra kết quả; điều này chưa xác nhận em có thể giải thích độc lập trong teach-back hoặc oral defense. Em cũng cập nhật kế hoạch kiểm thử, benchmark, syllabus mapping và báo cáo. Repository nguồn chưa tìm thấy nên phần kiểm kê code/test vẫn để mở.
 
-AI đã soạn tài liệu yêu cầu, thiết kế, kế hoạch kiểm tra/đo, syllabus mapping tạm, roadmap, worksheet trống và trace tham khảo. AI đã đọc rubric cục bộ và kiểm chứng thư mục hai nguồn nghiên cứu dự kiến. Các tài liệu này chưa được sinh viên xác nhận.
+AI đã soạn tài liệu yêu cầu, thiết kế, kế hoạch kiểm tra/đo, syllabus mapping tạm, roadmap, worksheet trống và trace tham khảo. AI đã đọc rubric cục bộ và kiểm chứng thư mục hai nguồn nghiên cứu dự kiến. Sinh viên đã gửi hai ảnh viết tay; trợ lý AI đối chiếu kết quả với thuật toán. Phần giải thích độc lập của sinh viên chưa được kiểm tra.
 
-Chưa hoàn thành: tìm đúng repository baseline; chạy test gốc; hand trace viết tay; teach-back; đối chiếu syllabus/mẫu chính thức; và mời giảng viên vào repo (chưa có GitHub username). Chưa có source baseline, test output, benchmark, corpus hay kết quả nghiên cứu do sinh viên tự tái lập.
+Chưa hoàn thành: tìm đúng repository baseline; chạy test gốc; teach-back/oral defense; đối chiếu syllabus/mẫu chính thức; và mời giảng viên vào repo (chưa có GitHub username). Chưa có source baseline, test output, benchmark, corpus hay kết quả nghiên cứu do sinh viên tự tái lập.
 
 ### Kết quả tiếp nhận baseline
 
@@ -69,13 +69,15 @@ Trong pseudocode KMP, mỗi mismatch ở vòng fallback làm j giảm ít nhất
 
 Byte offset zero-based và quy ước mẫu rỗng `[0..n]` là các đề xuất cũ, chưa đối chiếu với baseline hoặc hướng dẫn chính thức. Xem [thiết kế chi tiết](../../ALGORITHM_DESIGN.md).
 
-## 5. Trace ngắn và trạng thái bằng chứng
+## 5. Hand trace viết tay và giải thích
 
-Ví dụ dự kiến dùng P = abacab, có 6 ký tự. Prefix function tham khảo là [0, 0, 1, 0, 1, 2]. Với T = abacababcabacab, các match tham khảo là [0, 9]. Khi mismatch tại i=7 ở trạng thái j=3, KMP theo pi[2]=1 rồi so sánh lại cùng byte b với P[1]; không quay lại vị trí cũ trong text. Ví dụ overlap riêng: T = aaaaa, P = aaa -> [0,1,2].
+Trong ảnh, em dùng pattern `abacab` và ghi prefix function `[0, 0, 1, 0, 1, 2]`. Với text `abacababcabacab`, các vị trí match là `[0, 9]`. Ở `i = 7`, trạng thái `j = 3` gặp `T[7] = b` khác `P[3] = c`; KMP lùi theo `pi[2] = 1`, so sánh lại cùng ký tự `b` với `P[1]`, rồi tiếp tục ở `j = 2`. Con trỏ text không quay về đầu cửa sổ.
 
-Worksheet trống: [TRACE_WORKSHEET.md](../../evidence/week-1/TRACE_WORKSHEET.md). Bảng tham khảo riêng: [TRACE_REFERENCE.md](../../evidence/week-1/TRACE_REFERENCE.md).
+Ví dụ overlap riêng trong ảnh là `T = aaaaa`, `P = aaa`, với kết quả `[0, 1, 2]`. Với KMP, prefix function tốn `O(m)`, scan text tốn `O(n)` và ghi kết quả tốn `O(occ)`, nên tổng thời gian là `O(n + m + occ)`. Auxiliary space là `O(m)`; output space là `O(occ)`.
 
-**Bằng chứng viết tay thật:** chưa có. Sinh viên phải tự viết tay và lưu ảnh/scan; bảng tham khảo do AI soạn không thể dùng làm bằng chứng cá nhân.
+Em đã làm hand trace theo hướng dẫn của ChatGPT. ChatGPT đã kiểm tra các giá trị và kết quả; trong phiên này AI cũng đối chiếu bảng với thuật toán tham chiếu. Đây là AI review, không phải xác nhận độc lập của con người, oral defense hay independent teach-back.
+
+Ảnh gốc: [hand_trace_page_1.webp](../../evidence/week-1/hand_trace_page_1.webp) và [hand_trace_page_2.webp](../../evidence/week-1/hand_trace_page_2.webp). [Worksheet](../../evidence/week-1/TRACE_WORKSHEET.md) vẫn là mẫu trống để luyện thêm; [trace tham khảo](../../evidence/week-1/TRACE_REFERENCE.md) là tài liệu AI riêng.
 
 ## 6. Kế hoạch kiểm thử
 
@@ -110,17 +112,17 @@ Bất nhất cần ghi nhãn: preprint arXiv của bài thứ hai có năm 2022,
 
 ## 10. AI usage và xác minh
 
-AI Usage Log ở [AI_USAGE_LOG.md](../../../AI_USAGE_LOG.md) ghi các tương tác đáng kể. Theo thông tin sinh viên cung cấp, ChatGPT từng review 14 tệp Markdown, 8 commit và 16 internal links tại HEAD `d58be7a`; sau đó ba phát hiện về độ phức tạp Rabin-Karp, đếm so sánh KMP và alphabet 320 được sửa. Ở phiên này, AI tìm baseline trong GitHub, Drive và email nhưng chưa tìm được nguồn đúng. AI review và search không thay cho human verification; sinh viên chưa xác nhận độc lập source hoặc nội dung báo cáo.
+AI Usage Log ở [AI_USAGE_LOG.md](../../../AI_USAGE_LOG.md) ghi các tương tác đáng kể. Theo thông tin sinh viên cung cấp, ChatGPT từng review 14 tệp Markdown, 8 commit và 16 internal links tại HEAD `d58be7a`; sau đó ba phát hiện về độ phức tạp Rabin-Karp, đếm so sánh KMP và alphabet 320 được sửa. Trong phiên này, AI tìm baseline trong GitHub, Drive và email nhưng chưa tìm được nguồn đúng; ChatGPT hướng dẫn và review hand trace. AI review và search không thay cho human verification; teach-back/oral defense chưa được xác nhận.
 
-AI đã đọc rubric PDF và tra SIAM/Springer ở phiên trước. Trong phiên này, GitHub API xác nhận repo đích private, default branch `main`, remote HEAD `62f37961d51e243397b21a171cc94395de44d863`, khớp local lúc bắt đầu; nhánh backup trỏ cùng SHA. Tìm kiếm Drive, Gmail và GitHub không tìm được source baseline. Chưa chạy compiler, test baseline, benchmark hoặc triển khai Week 2. Sinh viên chưa xác minh độc lập báo cáo.
+AI đã đọc rubric PDF và tra SIAM/Springer ở phiên trước. Trong phiên trước, GitHub API xác nhận repo đích private và lịch sử ban đầu. Trước lần xét public này, kiểm tra 16 commit cho thấy không có mẫu credentials, nhưng student IDs của nhóm vòng trước còn trong history. Visibility được giữ private; không rewrite history. Baseline chưa tìm thấy, test gốc và benchmark chưa chạy, Week 2 chưa bắt đầu. Sinh viên chưa xác nhận độc lập thuật toán hoặc báo cáo.
 
 ### Các trường khai báo AI trên portal
 
 - **AI tool:** Codex desktop; GitHub connected tools; web search.
 - **Model/version:** GPT-6 (tên triển khai chi tiết không được runtime hiển thị).
-- **Prompt used:** Brief Final Project đính kèm; yêu cầu tiếp tục từ chỉ đạo email của giảng viên, tìm/xác minh repo của MSSV 25110018 và 25110017, audit R1-R6, chỉ tích hợp đúng baseline, cập nhật báo cáo Word/portal, và commit/push khi validation PASS.
-- **AI-generated output:** Bản nháp requirements, thuật toán, test/benchmark plan, mapping, roadmap, worksheet trống, trace tham khảo, report, checklist, AI log và các sửa đổi phân tích/benchmark/report trong phiên này.
-- **Revised/completed version:** AI đã cập nhật tài liệu và soạn báo cáo Word cùng nội dung portal. Không có sinh viên sửa/duyệt được ghi nhận; sinh viên vẫn cần viết lại teach-back, tự làm trace thật, xác nhận syllabus/giả định và bổ sung kết quả thực nghiệm sau này.
+- **Prompt used:** Các brief Final Project đính kèm; yêu cầu tiếp nhận baseline đúng, làm hand trace theo hướng dẫn ChatGPT, cập nhật report/Word/log, quét bảo mật lịch sử trước khi đổi repo sang public, và commit/push khi validation PASS.
+- **AI-generated output:** Bản nháp requirements, thuật toán, test/benchmark plan, mapping, roadmap, worksheet, trace tham khảo, report, checklist, AI log và các sửa đổi phân tích/benchmark/report. Hai ảnh hand trace là do sinh viên cung cấp, không do AI tạo.
+- **Revised/completed version:** AI đã kiểm tra giá trị trên hai ảnh và tích hợp chúng vào hồ sơ. Đây là trace có hướng dẫn AI; em chưa được ghi nhận hoàn thành oral defense hoặc independent teach-back. Baseline tests và benchmark chưa chạy.
 
 ## 11. Commit history có thể xác minh
 
@@ -150,8 +152,9 @@ Các commit trong bảng dưới đây là lịch sử project cá nhân của T
 | eda9de3 | Ghi nhận tìm kiếm và blocker baseline; cập nhật hướng dẫn, yêu cầu, kế hoạch, thiết kế, test/benchmark plan, rubric và syllabus mapping. | [eda9de3](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/eda9de3) |
 | f7eaa2d | Cập nhật báo cáo portal và AI_USAGE_LOG.md với kết quả audit, giới hạn và kiểm tra tài liệu. | [f7eaa2d](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/f7eaa2d) |
 | d843709 | Cập nhật báo cáo Word Week 1 về tiếp nhận baseline và bằng chứng cá nhân hiện có. | [d843709](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/d843709) |
+| f75c017 | Ghi nhận bằng chứng và trạng thái bàn giao Week 1 trước khi nhận ảnh hand trace. | [f75c017](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/f75c017449225134355144c6dc86d5f1528c8ddf) |
 
-Ba commit được push lên `origin/main`; ngay sau push, `git ls-remote --symref origin HEAD refs/heads/main` và GitHub API cùng trả về `d84370913c72f1e155a77e3aa500a21423605a31`, khớp local HEAD tại thời điểm kiểm tra. Repository vẫn private; không đổi visibility hoặc push vào repo nguồn.
+Bốn commit sau 12 commit cá nhân ban đầu được push lên `origin/main`; trước khi bổ sung ảnh trace, Git xác nhận local `main` và `origin/main` tại `f75c017449225134355144c6dc86d5f1528c8ddf` (16 commit trên nhánh). Lần quét lịch sử tìm thấy student IDs của nhóm trước; vì vậy repo vẫn private, không rewrite history và chưa đổi visibility.
 
 ## 12. Vấn đề còn mở và giới hạn
 
@@ -159,22 +162,22 @@ Ba commit được push lên `origin/main`; ngay sau push, `git ls-remote --symr
 - C++17, byte indexing và empty-pattern behavior đang là quyết định đề xuất.
 - Giảng viên đã chỉ đạo kế thừa; repository nguồn chưa tìm thấy. Không có baseline SHA, commit/test count, source tree, language, build command hoặc test result để báo.
 - C++17, byte indexing, API và empty-pattern behavior chỉ là giả định cũ. Repo đích private; chưa biết username GitHub của giảng viên để mời.
-- Chưa có nghiên cứu sinh viên đọc, thí nghiệm, dữ liệu corpus, benchmark hay ảnh trace.
+- Chưa có nghiên cứu sinh viên đọc, thí nghiệm, dữ liệu corpus hay benchmark.
 - Bản report do AI soạn chưa phải lời văn sinh viên, và không được nộp nguyên dạng.
 
 ## 13. Cam kết Tuần 2
 
-Trước khi bắt đầu Week 2, em cần nhận URL/quyền truy cập repository đúng, clone baseline riêng, đọc toàn bộ source/tests/history/build instructions, chạy test gốc và lập bảng đối chiếu R1-R6. Chỉ sau audit mới chốt môi trường và phần cần bổ sung. Hand trace và teach-back vẫn do em tự hoàn thành; Week 2 chưa bắt đầu.
+Trước khi bắt đầu Week 2, em cần nhận URL/quyền truy cập repository đúng, clone baseline riêng, đọc toàn bộ source/tests/history/build instructions, chạy test gốc và lập bảng đối chiếu R1-R6. Chỉ sau audit mới chốt môi trường và phần cần bổ sung. Hand trace đã nộp dưới dạng ảnh, có hướng dẫn và AI review; teach-back/oral defense vẫn chờ. Week 2 chưa bắt đầu.
 
 ## 14. Rubric Tuần 1 - checklist trạng thái
 
 | Tiêu chí tuần | Trạng thái tại 10/12/2026 |
 |---|---|
-| A1 - Tiến độ có artifact và lịch sử xác minh được | Có audit tìm nguồn và history của repo cá nhân; baseline source/test chưa xác minh, trace viết tay chưa có. Chưa đủ. |
+| A1 - Tiến độ có artifact và lịch sử xác minh được | Có hai ảnh hand trace viết tay do sinh viên cung cấp và đã AI review; baseline source/test chưa xác minh. Một phần, chưa đủ. |
 | A2 - Hiểu bằng lời riêng/teach-back | Có bản nháp AI và câu hỏi ôn; sinh viên chưa viết lại/trả lời. Chờ sinh viên. |
 | A3 - AI log và xác minh cụ thể | Log đã ghi đầu ra/lỗi thật; sinh viên chưa tự xác minh. Một phần, chưa đủ. |
 | A4 - Liên hệ syllabus | Mapping theo Project 17 trong PDF; chưa đối chiếu syllabus chính thức. Tạm thời. |
-| A5 - Đủ nội dung và đúng hạn | Draft có link private repo/commit; cần bằng chứng trace, rà soát của sinh viên và cấp quyền cho giảng viên trước hạn 11/12/2026. Chưa sẵn sàng nộp. |
+| A5 - Đủ nội dung và đúng hạn | Draft có trace ảnh và commit evidence; còn teach-back, xác minh syllabus, xử lý visibility gate và cấp quyền cho giảng viên trước hạn 11/12/2026. Chưa sẵn sàng nộp. |
 
 ## 15. Teach-back draft cá nhân - cần sinh viên tự viết lại
 
