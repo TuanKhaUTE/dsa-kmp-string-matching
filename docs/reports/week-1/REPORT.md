@@ -148,6 +148,10 @@ Các commit trong bảng dưới đây là lịch sử project cá nhân của T
 | SHA | Nội dung | Link |
 |---|---|---|
 | eda9de3 | Ghi nhận tìm kiếm và blocker baseline; cập nhật hướng dẫn, yêu cầu, kế hoạch, thiết kế, test/benchmark plan, rubric và syllabus mapping. | [eda9de3](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/eda9de3) |
+| f7eaa2d | Cập nhật báo cáo portal và AI_USAGE_LOG.md với kết quả audit, giới hạn và kiểm tra tài liệu. | [f7eaa2d](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/f7eaa2d) |
+| d843709 | Cập nhật báo cáo Word Week 1 về tiếp nhận baseline và bằng chứng cá nhân hiện có. | [d843709](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/d843709) |
+
+Ba commit được push lên `origin/main`; ngay sau push, `git ls-remote --symref origin HEAD refs/heads/main` và GitHub API cùng trả về `d84370913c72f1e155a77e3aa500a21423605a31`, khớp local HEAD tại thời điểm kiểm tra. Repository vẫn private; không đổi visibility hoặc push vào repo nguồn.
 
 ## 12. Vấn đề còn mở và giới hạn
 
