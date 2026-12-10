@@ -14,6 +14,10 @@ Observed results
 - No history rewrite was performed. The 39 inherited upstream commits and 19 personal commits before the baseline merge remain reachable.
 - The upstream repository is public but contains no LICENSE file at the audited baseline SHA. Attribution and preserved history do not themselves establish a standalone license.
 
+Final pre-push re-scan: 2026-12-11
+- Scope after the baseline, AI/privacy, portal, and Word commits: 159 reachable blobs, including 4 historical DOCX packages; 71 current worktree files. The AI log closeout and this final evidence update were still uncommitted during this scan.
+- Known credential-pattern matches remained 0 in history and 0 in the scanned worktree. The known private teacher-email quote remained absent. The same 3 distinct author emails and 6 email-like content addresses remained; no values are copied here.
+
 Decision and limitation
 - Keep the personal repository private pending an explicit decision about exposing the existing author email metadata and the missing upstream license. Do not rewrite history or push to the upstream repository.
 - This is a pattern-based scan, not proof that every possible secret or personal-data format is absent. The baseline source's public visibility was verified separately; no new private credential was copied into the worktree.
