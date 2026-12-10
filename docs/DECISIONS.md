@@ -15,7 +15,7 @@
 | D7 | Test ngẫu nhiên correctness mục tiêu 10.000 cặp; property test 10.000 mẫu <=200 byte. | Mục tiêu đủ cụ thể và dễ ghi số lượng case thực chạy. | Kế hoạch, chưa chạy. |
 | D8 | Benchmark 9 lượt đo sau một warm-up, median là giá trị thứ 5. | Lượt lẻ cho median đơn giản; vượt yêu cầu tối thiểu 5. | Kế hoạch, chưa đo. |
 | D9 | Nếu chưa có corpus được phép dùng, sinh DNA 1 MiB bằng seed cố định. | Đạt điều kiện DNA-style và tránh chia sẻ dữ liệu không rõ quyền. | Kế hoạch, chưa sinh. |
-| D10 | Repository mới phải private trừ khi môn học cho phép public; sau đó mời giảng viên. | Theo brief và tránh đưa tài liệu môn học ra công khai. | Chưa tạo repo; cần xác nhận/cấp quyền trước khi chia sẻ. |
+| D10 | Repository mới phải private trừ khi môn học cho phép public; sau đó mời giảng viên. | Theo brief và tránh đưa tài liệu môn học ra công khai. | Đã tạo repo private rỗng và push `main`; chờ username GitHub của giảng viên để cấp quyền. |
 
 ## Vấn đề chưa được quyết định
 

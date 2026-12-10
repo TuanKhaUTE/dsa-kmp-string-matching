@@ -33,7 +33,7 @@ Hoàn thành một chương trình C++17 nhỏ, dễ giải thích, tìm tất c
 - Sinh viên viết trace bằng tay, chụp/scan và tự giải thích lại bằng lời của mình.
 - Xác nhận Appendix A với syllabus chính thức; tìm WEEKLY_REPORT_TEMPLATE.md và chính sách liêm chính nếu có.
 - Giảng viên xác nhận baseline vòng trước có áp dụng hay không và cách cấp quyền xem repo.
-- Repository GitHub riêng và liên kết commit chưa có; cần hoàn tất bước tạo repo/push.
+- Repository private đã tạo dưới owner `TuanKhaUTE`; `origin/main` đã push và remote HEAD được xác minh khớp local. Cần biết username GitHub của giảng viên để cấp quyền xem.
 - C++ compiler chưa có trong PATH nên chưa thể bắt đầu build.
 
 ### Điều kiện kết thúc tuần
@@ -41,7 +41,7 @@ Hoàn thành một chương trình C++17 nhỏ, dễ giải thích, tìm tất c
 1. Sinh viên rà lại và viết lại báo cáo bằng lời của mình.
 2. Trace viết tay có output khớp trace mẫu nhưng là công việc thật của sinh viên.
 3. Rubric checklist và syllabus mapping đã được đối chiếu với tài liệu chính thức.
-4. Repository link/commit chỉ điền sau khi tồn tại và được xác minh.
+4. Repository link và commit permalink đã được điền sau khi xác minh repo/remote; kiểm tra lại sau mỗi lần push.
 5. Báo cáo ghi rõ mọi việc chưa xong; không tự nhận đã nộp hay được giảng viên duyệt.
 
 ## Tuần 2 - Cài đặt phần lõi
@@ -76,7 +76,7 @@ Hoàn thành một chương trình C++17 nhỏ, dễ giải thích, tìm tất c
 |---|---|
 | Không tìm thấy hướng dẫn chính thức cho ngôn ngữ hoặc syllabus | Giữ giả định được đánh dấu; hỏi giảng viên trước khi chốt. |
 | Compiler chưa được cài | Tuần 2 cài đúng công cụ, ghi phiên bản và command; không báo test trước đó. |
-| Repository riêng chưa được tạo hoặc giảng viên chưa được cấp quyền | Giữ trạng thái pending; xác nhận username/email giảng viên trước khi chia sẻ. |
+| Giảng viên chưa được cấp quyền vào repository private | Giữ trạng thái pending; xác nhận username GitHub của giảng viên trước khi mời. |
 | Benchmark ngẫu nhiên không giống bài báo | Báo cả điều kiện khác nhau; chỉ gọi là tái lập gần đúng khi protocol không giống nguyên bản. |
 | Hash collision hiếm trong test thường | Dùng test seam có fingerprint cố định để tạo va chạm có chủ ý; vẫn so sánh ký tự. |
 | Báo cáo viết quá trau chuốt nhưng sinh viên chưa nắm | Sinh viên diễn đạt lại, trả lời probe không dùng AI và lưu lỗi/điểm yếu thật của AI. |

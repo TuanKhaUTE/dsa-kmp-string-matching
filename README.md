@@ -23,7 +23,7 @@ Hiện chỉ có tài liệu lập kế hoạch Tuần 1. Chưa có mã thuật 
 - [Quyết định thiết kế](docs/DECISIONS.md)
 - [Báo cáo Tuần 1 - bản nháp](docs/reports/week-1/REPORT.md)
 
-Đường dẫn repository GitHub sẽ được thêm sau khi repository riêng được tạo. Tài khoản GitHub kết nối hiện là TuanKhaUTE.
+Repository GitHub riêng tư: [TuanKhaUTE/dsa-kmp-string-matching](https://github.com/TuanKhaUTE/dsa-kmp-string-matching). `origin` đã cấu hình, nhánh `main` đã push và remote HEAD được xác minh khớp local sau mỗi lần push. Tài khoản GitHub là `TuanKhaUTE`.
 
 ## Công nghệ dự kiến
 

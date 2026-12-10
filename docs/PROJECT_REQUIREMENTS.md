@@ -57,7 +57,7 @@ R1-R6, các yêu cầu bổ sung ở trên, cấu trúc tài liệu gợi ý, c�
 
 ## Baseline vòng trước
 
-Đề bài nhắc một nhóm vòng trước có mã số sinh viên khác, 17 bài test tự động và 39 commit. Portal theo thông tin sinh viên cấp cho dự án cá nhân 23110028; sinh viên chưa có repository. Không sử dụng các test, commit hay mã của nhóm kia. Cần hỏi giảng viên xem có baseline chính thức nào áp dụng cho cá nhân hay không.
+Đề bài nhắc một nhóm vòng trước có mã số sinh viên khác, 17 bài test tự động và 39 commit. Brief tại thời điểm nhận cho biết sinh viên 23110028 chưa có repository. Repo cá nhân riêng được tạo sau đó; không sử dụng test, commit hay mã của nhóm kia. Cần hỏi giảng viên xem có baseline chính thức nào áp dụng cho cá nhân hay không.
 
 ## Việc cần xác nhận
 

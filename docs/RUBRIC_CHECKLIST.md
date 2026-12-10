@@ -8,17 +8,17 @@ Rubric nêu báo cáo tuần có phần chung và phần teach-back cá nhân. T
 
 | Tiêu chí | Bằng chứng hiện có | Trạng thái |
 |---|---|---|
-| A1. Tiến độ thật, artifact tuần và lịch sử có thể kiểm tra (2.0) | Tài liệu có local commit history; chưa có trace viết tay hoặc remote permalink. | Chưa đủ. |
+| A1. Tiến độ thật, artifact tuần và lịch sử có thể kiểm tra (2.0) | Tài liệu và lịch sử commit đã push lên repo private; remote HEAD và commit permalink đã xác minh. Trace viết tay của sinh viên chưa có. | Chưa đủ. |
 | A2. Hiểu bằng lời riêng và teach-back cá nhân (2.5) | Có bản giải thích kỹ thuật và câu hỏi tự luyện do AI hỗ trợ. Sinh viên chưa rà soát, viết lại hay trả lời probe. | Chờ sinh viên. |
 | A3. AI có log và xác minh cụ thể (1.5) | AI_USAGE_LOG.md ghi prompt, đầu ra, lỗi tool thật, kiểm tra và thay đổi. Chưa có xác minh của sinh viên. | Có log nháp; cần sinh viên xác minh. |
 | A4. Nối với chủ đề syllabus (1.0) | Có mapping Project 17 theo rubric PDF. PDF yêu cầu kiểm tra lại với syllabus chính thức. | Tạm thời. |
-| A5. Đủ mục và đúng hạn (0.5) | Đã soạn report Tuần 1 đầy đủ mục; repo link, chữ viết/trace của sinh viên và kiểm tra cuối còn chờ. Deadline theo brief là 11/12/2026. | Bản nháp, chưa sẵn sàng nộp. |
+| A5. Đủ mục và đúng hạn (0.5) | Report có repo link và permalink; trace/teach-back do sinh viên viết, quyền xem cho giảng viên và kiểm tra cuối còn chờ. Deadline theo brief là 11/12/2026. | Bản nháp, chưa sẵn sàng nộp. |
 
 ## Điều kiện trước khi đổi trạng thái sang “sẵn sàng nộp”
 
 - Sinh viên tự đọc lại và viết lại phần giải thích/teach-back bằng lời của mình.
 - Có trace viết tay thật; ảnh/scan được đặt trong evidence sau khi sinh viên cung cấp.
-- Repository link và commit permalink đã mở được; nếu repo private, giảng viên đã được cấp quyền phù hợp.
+- Repository link và commit permalink đã mở được; repo đã private nhưng giảng viên chưa được mời vì chưa có GitHub username.
 - Đã kiểm tra syllabus chính thức, mẫu báo cáo tuần và quy định nộp bài.
 - Sinh viên xác nhận nội dung AI log đúng với các tương tác và phần họ đã tự xác minh.
 - Không có câu nào biến kế hoạch thành kết quả đã hoàn thành.

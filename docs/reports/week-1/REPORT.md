@@ -15,9 +15,9 @@
 | Hạn báo cáo Tuần 1 | 11/12/2026 (theo định dạng ngày/tháng/năm trong brief) |
 | Thư mục local | D:\School\DSA\dsa-kmp-string-matching |
 | Tài khoản GitHub đã xác nhận qua kết nối | TuanKhaUTE |
-| Repository URL | **Chưa có.** Tên dự kiến là dsa-kmp-string-matching; chưa tạo repository remote và chưa push. |
+| Repository URL | [TuanKhaUTE/dsa-kmp-string-matching](https://github.com/TuanKhaUTE/dsa-kmp-string-matching) — private, nhánh `main`. Bảy commit nền đã push; bản sync report này được thêm tiếp theo. |
 
-Repository local đã được khởi tạo trên nhánh main. Trước khi tạo báo cáo này, đã có 5 commit cục bộ cho các nhóm tài liệu. Chưa có remote GitHub, URL hay commit permalink.
+Repository local đang ở nhánh `main`. Ngay trước commit sync report, remote HEAD và `origin/main` đã được xác minh khớp local HEAD `0a1e750b00983c6d0a0d27958d8b3a1641536d7f`; GitHub metadata xác nhận visibility `private`, default branch `main`. Các liên kết commit có trong mục 11.
 
 ## 2. Mục tiêu Tuần 1 và trạng thái thực tế
 
@@ -25,7 +25,7 @@ Tuần 1 cần làm rõ bài toán, chọn thuật toán/cấu trúc dữ liệu
 
 AI đã soạn tài liệu yêu cầu, thiết kế, kế hoạch kiểm tra/đo, syllabus mapping tạm, roadmap, worksheet trống và trace tham khảo. AI đã đọc rubric cục bộ và kiểm chứng thư mục hai nguồn nghiên cứu dự kiến. Các tài liệu này chưa được sinh viên xác nhận.
 
-Chưa hoàn thành: trace viết tay thật, sinh viên teach-back, xác nhận syllabus/mẫu báo cáo/chính sách, xác nhận baseline vòng trước, repository riêng và commit permalink. Chưa có mã nguồn, test chạy, benchmark, corpus hay kết quả đọc/tái lập nghiên cứu.
+Chưa hoàn thành: trace viết tay thật, sinh viên teach-back, xác nhận syllabus/mẫu báo cáo/chính sách, xác nhận baseline vòng trước và mời giảng viên vào repo (chưa có GitHub username). Repository riêng, push `main` và permalink commit đã xác minh. Chưa có mã nguồn, test chạy, benchmark, corpus hay kết quả đọc/tái lập nghiên cứu.
 
 ## 3. Hiểu bài toán
 
@@ -93,7 +93,7 @@ Bất nhất cần ghi nhãn: preprint arXiv của bài thứ hai có năm 2022,
 
 ## 10. AI usage và xác minh
 
-AI Usage Log đã bắt đầu trong [AI_USAGE_LOG.md](../../../AI_USAGE_LOG.md). Phiên này dùng Codex desktop, GitHub connected tools và web search; runtime chỉ hiện model family GPT-6, không lộ build cụ thể. Prompt là toàn bộ brief đính kèm; AI đã soạn các tài liệu được liệt kê trong repo. Một lỗi tool thật: lần đầu gửi sai schema cho update_running_summary, công cụ từ chối và AI gọi lại đúng schema.
+AI Usage Log đã bắt đầu trong [AI_USAGE_LOG.md](../../../AI_USAGE_LOG.md). Phiên này dùng Codex desktop, GitHub connected tools, Computer Use qua GitHub UI và web search; runtime chỉ hiện model family GPT-6, không lộ build cụ thể. Prompt là toàn bộ brief đính kèm; AI đã soạn các tài liệu được liệt kê trong repo. Một lỗi tool thật: lần đầu gửi sai schema cho update_running_summary, công cụ từ chối và AI gọi lại đúng schema.
 
 AI đã đọc trực quan đủ 12 trang rubric PDF và tra SIAM/Springer để kiểm tra thư mục. AI chưa chạy compiler/test/benchmark, chưa có sinh viên xác minh, và chưa có sửa đổi do sinh viên thực hiện.
 
@@ -107,40 +107,42 @@ AI đã đọc trực quan đủ 12 trang rubric PDF và tra SIAM/Springer để
 
 ## 11. Commit history có thể xác minh
 
-Năm commit cục bộ đã được xác nhận bằng git log. Chưa có remote để tạo permalink hoặc kiểm tra remote HEAD. Lần git add đầu tiên bị chặn ở .git/index; sau đó thao tác Git được cho phép ở mức nâng cao và các nhóm tài liệu được commit cục bộ.
+Bảy commit cục bộ đã được xác nhận bằng `git log` và push ban đầu lên repository private. Trước commit sync report, `git ls-remote --symref origin HEAD refs/heads/main` xác nhận remote HEAD trỏ `refs/heads/main` với SHA trùng local HEAD `0a1e750b00983c6d0a0d27958d8b3a1641536d7f`. GitHub metadata báo `visibility=private`, `default_branch=main`. Lần `git add` đầu tiên bị sandbox chặn ở `.git/index`; sau đó thao tác Git được cho phép ở mức nâng cao.
 
-| SHA cục bộ | Commit message | Permalink GitHub |
+| SHA | Commit message | Permalink GitHub |
 |---|---|---|
-| f85f9d1 | docs: define project scope and weekly roadmap | Chưa có; remote chưa tạo. |
-| aa7c8c3 | docs: design string matching algorithms and hand trace | Chưa có; remote chưa tạo. |
-| 5a6625c | docs: specify correctness and benchmark protocols | Chưa có; remote chưa tạo. |
-| f3297f1 | docs: map syllabus and week one rubric | Chưa có; remote chưa tạo. |
-| 1ac5455 | docs: record design decisions and AI usage | Chưa có; remote chưa tạo. |
+| f85f9d1 | docs: define project scope and weekly roadmap | [f85f9d1](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/f85f9d1dc9b9682791bb37eea2ddb0d0b71ae51e) |
+| aa7c8c3 | docs: design string matching algorithms and hand trace | [aa7c8c3](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/aa7c8c37058867004bca089de83cca855c055f96) |
+| 5a6625c | docs: specify correctness and benchmark protocols | [5a6625c](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/5a6625c309f5eda1f1098bb39c942030d8ea88a7) |
+| f3297f1 | docs: map syllabus and week one rubric | [f3297f1](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/f3297f17ee7ac4c34c8f17b61c58c2f6457858c2) |
+| 1ac5455 | docs: record design decisions and AI usage | [1ac5455](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/1ac54558a30b797fc6746258399d02582075a979) |
+| 5604352 | docs: draft week one progress report | [5604352](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/5604352c237652fbc4b2eab7dc4879015a020e2a) |
+| 0a1e750 | docs: correct report commit reference | [0a1e750](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/0a1e750b00983c6d0a0d27958d8b3a1641536d7f) |
 
-Commit chứa báo cáo này được tạo sau khi rà soát cuối: `5604352` (`docs: draft week one progress report`).
+Bản đồng bộ report/AI log với trạng thái remote được đẩy ở commit tiếp theo sau danh sách trên; remote HEAD được xác minh lại sau lần push đó.
 
 ## 12. Vấn đề còn mở và giới hạn
 
 - Hướng dẫn chính thức, weekly template, syllabus Appendix A và chính sách liêm chính riêng chưa tìm thấy trong D:\School\DSA.
 - C++17, byte indexing và empty-pattern behavior đang là quyết định đề xuất.
 - Giảng viên chưa xác nhận baseline vòng trước; không dùng tài sản của nhóm khác.
-- Git 2.51.1 và Python 3.13 có sẵn; GitHub CLI gh và compiler C++ chưa có trong PATH nên chưa build/test. Tài khoản GitHub đã xác nhận qua connected tool là TuanKhaUTE, nhưng repo private chưa tạo và chưa biết username của giảng viên để mời.
+- Git 2.51.1 và Python 3.13 có sẵn; GitHub CLI `gh` và compiler C++ chưa có trong PATH nên chưa build/test. Repo private đã tạo và push; chưa biết username GitHub của giảng viên để mời.
 - Chưa có nghiên cứu sinh viên đọc, thí nghiệm, dữ liệu corpus, benchmark hay ảnh trace.
 - Bản report do AI soạn chưa phải lời văn sinh viên, và không được nộp nguyên dạng.
 
 ## 13. Cam kết Tuần 2
 
-Sinh viên cần xác nhận tài liệu/ngôn ngữ/empty pattern với giảng viên, viết tay và nộp trace, hoàn tất private repo và quyền xem phù hợp, cài compiler, rồi bắt đầu KMP + Naive Search và test cố định/ngẫu nhiên. Mục tiêu là chạy 10.000 cặp oracle, lưu số thực tế, lập luận complexity bằng lời của sinh viên và cập nhật báo cáo bằng commit nhỏ, có kiểm chứng.
+Sinh viên cần xác nhận tài liệu/ngôn ngữ/empty pattern với giảng viên, viết tay và nộp trace, cung cấp username giảng viên để cấp quyền xem repo private, cài compiler, rồi bắt đầu KMP + Naive Search và test cố định/ngẫu nhiên. Mục tiêu là chạy 10.000 cặp oracle, lưu số thực tế, lập luận complexity bằng lời của sinh viên và cập nhật báo cáo bằng commit nhỏ, có kiểm chứng.
 
 ## 14. Rubric Tuần 1 - checklist trạng thái
 
 | Tiêu chí tuần | Trạng thái tại 10/12/2026 |
 |---|---|
-| A1 - Tiến độ có artifact và lịch sử xác minh được | Tài liệu có local commit history; trace viết tay và remote permalink chưa có. Chưa đủ. |
+| A1 - Tiến độ có artifact và lịch sử xác minh được | Lịch sử commit đã push; remote HEAD và permalink xác minh được. Trace viết tay của sinh viên chưa có. Chưa đủ. |
 | A2 - Hiểu bằng lời riêng/teach-back | Có bản nháp AI và câu hỏi ôn; sinh viên chưa viết lại/trả lời. Chờ sinh viên. |
 | A3 - AI log và xác minh cụ thể | Log đã ghi đầu ra/lỗi thật; sinh viên chưa tự xác minh. Một phần, chưa đủ. |
 | A4 - Liên hệ syllabus | Mapping theo Project 17 trong PDF; chưa đối chiếu syllabus chính thức. Tạm thời. |
-| A5 - Đủ nội dung và đúng hạn | Đã có draft đủ mục; cần bằng chứng, link và kiểm tra sinh viên trước hạn 11/12/2026. Chưa sẵn sàng nộp. |
+| A5 - Đủ nội dung và đúng hạn | Draft có link private repo/commit; cần bằng chứng trace, rà soát của sinh viên và cấp quyền cho giảng viên trước hạn 11/12/2026. Chưa sẵn sàng nộp. |
 
 ## 15. Teach-back draft cá nhân - cần sinh viên tự viết lại
 
