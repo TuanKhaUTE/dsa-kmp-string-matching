@@ -4,6 +4,8 @@
 **Sinh viên tiếp nhận:** Trần Tuấn Kha - 23110028<br>
 **Đề tài:** Knuth-Morris-Pratt String Matching
 
+Phần audit bên dưới là ảnh chụp trạng thái baseline tại ngày 10/12/2026. Các câu “Week 2 chưa bắt đầu” và “repo private” trong phần audit diễn tả đúng thời điểm đó; cập nhật trạng thái sau này được ghi thành addendum, không sửa ngược bằng chứng lịch sử.
+
 ## Repository và nguồn xác minh
 
 Giảng viên đã gửi URL chính xác `https://github.com/tobyasteria/KMP-String-Matching`. GitHub metadata xác nhận repository `tobyasteria/KMP-String-Matching` là public, nhánh mặc định `main`; tài khoản kết nối chỉ có quyền `pull`, không có `push`. README của repository ghi hai thành viên: Lương Anh Hào (25110017, `tobyasteria`) và Nguyễn Quốc Hào (25110018, `haonguyen457`). Source được lấy từ repository này, không dùng dự án KMP tương tự.
@@ -70,15 +72,23 @@ Research paper dùng alphabet size 320; API byte-based chỉ có tối đa 256 g
 ## Kế hoạch theo tuần
 
 - **Week 1 hiện tại:** baseline audit, artifact trace, source tests và hồ sơ. Phần này không bổ sung tính năng cho source của Kha. Hand trace có hướng dẫn ChatGPT; independent teach-back/oral defense vẫn chờ. Syllabus chính thức chưa được đối chiếu.
-- **Week 2 (chưa bắt đầu):** core implementation/tests theo rubric: random oracle cho KMP/Naive/RK; thêm Rabin-Karp và collision tests; property tests cho `buildLPS`; kiểm tra empty pattern theo hợp đồng baseline; hoàn thiện proof/complexity. Week 2 không chỉ audit và không dời toàn bộ core sang Week 3.
+- **Week 2 (chưa bắt đầu tại thời điểm audit 10/12):** core implementation/tests theo rubric: random oracle cho KMP/Naive/RK; thêm Rabin-Karp và collision tests; property tests cho `buildLPS`; kiểm tra empty pattern theo hợp đồng baseline; hoàn thiện proof/complexity. Week 2 không chỉ audit và không dời toàn bộ core sang Week 3.
 - **Week 3:** benchmark timing raw/median, counter, research reproduction (tách riêng alphabet 320 kernel hoặc ghi rõ giới hạn), đọc và ghi chú nghiên cứu do Kha tự làm.
 - **Week 4:** corpus ~1 MiB với ít nhất 5 pattern, tổng hợp kết quả, kiểm thử cuối và tự chuẩn bị defense.
 
-**Week 2 chưa bắt đầu.** Mọi dữ liệu historical trong `baseline/results/` vẫn giữ nguyên.
+**Tại thời điểm audit 10/12, Week 2 chưa bắt đầu.** Mọi dữ liệu historical trong `baseline/results/` vẫn giữ nguyên.
 
 ## Còn giới hạn / việc cần xác nhận
+
+Các trạng thái dưới đây được ghi tại ngày audit 10/12/2026. Visibility đã được cập nhật riêng ở addendum 12/12/2026; nội dung này được giữ để bảo toàn bối cảnh audit ban đầu.
 
 1. Chưa thấy `LICENSE` trong baseline main; giữ nguyên attribution/history. Chỉ đạo tiếp tục project được sinh viên cung cấp, nhưng không có tệp license độc lập trong source.
 2. Syllabus Appendix A và mẫu báo cáo tuần chính thức chưa có trong workspace.
 3. Hand trace là AI-guided/AI-reviewed; Kha chưa được ghi nhận đã hoàn thành independent teach-back/oral defense.
 4. Repository cá nhân vẫn private sau khi rà soát vì reachable history có email cá nhân trong Git author metadata; giữ nguyên lịch sử khiến metadata này không thể bỏ bằng sửa file hiện tại. Baseline cũng không có LICENSE file. Xem phạm vi và kết quả ở [privacy review](evidence/week-1/privacy-review-2026-12-10.txt). Cần quyết định riêng về việc công khai metadata và làm rõ quyền chia sẻ baseline trước khi đổi visibility.
+
+## Cập nhật trạng thái sau Week 1 — 12/12/2026
+
+- Theo phản hồi GVHD ngày 11/12/2026 do sinh viên cung cấp, Week 1 được duyệt; commit evidence được chấp nhận. Việc này không đồng nghĩa với xác minh independent teach-back, nên không ghi là sinh viên đã hoàn tất oral defense.
+- GitHub REST API read-only xác nhận repository cá nhân `TuanKhaUTE/dsa-kmp-string-matching` hiện `public`, default branch `main`. Trước khi Phase 1 bắt đầu, `git fetch origin main` xác nhận main local và remote cùng SHA `0b077ae7d95e2980b997846d1aac091a3756fd85` (0 ahead/0 behind). Không đổi visibility trong Phase 1.
+- Phase 1 được mở theo yêu cầu sinh viên: implementation mới nằm ngoài `baseline/`; snapshot và source/author/history kế thừa không bị sửa. Core implementation/tests được commit ở `64cd4a1`; kết quả build/test nằm riêng trong [Week 2 evidence](evidence/week-2/core-validation-2026-12-12.txt). Chưa chạy timing benchmark/research suite.

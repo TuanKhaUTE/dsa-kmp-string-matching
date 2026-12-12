@@ -2,7 +2,8 @@
 
 **Sinh viên:** Trần Tuấn Kha (23110028)<br>
 **Giảng viên:** Huỳnh Xuân Phụng<br>
-**Ngày cập nhật:** 11/12/2026
+**Ngày cập nhật:** 12/12/2026
+**Tiến độ:** Week 1 được GVHD duyệt theo phản hồi sinh viên cung cấp; Week 2 Phase 1 core code/tests hoàn thành trong phiên, student time và teach-back còn chờ xác nhận.
 
 Theo chỉ đạo của giảng viên được em cung cấp, project kế thừa bài của hai sinh viên vòng trước. Baseline đã xác minh là [tobyasteria/KMP-String-Matching](https://github.com/tobyasteria/KMP-String-Matching), `main` tại `faea3a8c09ba217b797a2b40d97567538329c371`, 39 commit reachable, C++17. Snapshot nằm trong [`baseline/`](baseline/). Merge commit tích hợp giữ baseline SHA làm parent thứ hai; source gốc không bị sửa hoặc push.
 
@@ -14,7 +15,7 @@ Baseline được build bằng G++ 16.2.0 (C++17): original tests **17/17 PASS**
 
 Baseline có `buildLPS`, `KMPSearch`, `NaiveSearch`; dùng `std::string` và `std::vector<int>`, chỉ số byte 0-based, có overlap; pattern rỗng trả vector rỗng. Không có Rabin-Karp. Source/history 39 commit được giữ riêng trong `baseline/`, không gán thành code của Kha.
 
-Repository cá nhân [TuanKhaUTE/dsa-kmp-string-matching](https://github.com/TuanKhaUTE/dsa-kmp-string-matching) hiện **private**. Rà soát đã phát hiện email cá nhân trong author metadata lịch sử và baseline nguồn không có tệp LICENSE; giữ nguyên history nên chưa thể loại metadata khỏi các commit. Chưa chuyển Public. Chi tiết phạm vi/kết quả: [privacy review](docs/evidence/week-1/privacy-review-2026-12-10.txt). Không push vào source repo và không rewrite history.
+Repository cá nhân [TuanKhaUTE/dsa-kmp-string-matching](https://github.com/TuanKhaUTE/dsa-kmp-string-matching) hiện **public**. GitHub REST API read-only xác nhận visibility và default branch `main` ngày 12/12/2026; `git fetch origin main` xác nhận remote trước Phase 1 bằng local tại `0b077ae7d95e2980b997846d1aac091a3756fd85`. Phản hồi GVHD ngày 11/12 do sinh viên cung cấp xác nhận commit evidence hợp lệ. Privacy review ngày 10/12 ghi lại trạng thái cũ khi repo còn private và được giữ làm lịch sử, không phải trạng thái hiện tại. Không push vào source repo, không rewrite history.
 
 ## Tài liệu Week 1
 
@@ -32,6 +33,10 @@ Repository cá nhân [TuanKhaUTE/dsa-kmp-string-matching](https://github.com/Tua
 - [AI declaration theo từng trường portal](WEEK1_AI_DECLARATION.txt)
 - [Báo cáo Word](DSA_Week1_ProgressReport_KMP.docx)
 - [Validation output gốc](docs/evidence/week-1/baseline-validation-2026-12-10.txt)
+- [Week 2 baseline pre-change output](docs/evidence/week-2/pre-change-validation-2026-12-12.txt)
+- [Week 2 core validation output](docs/evidence/week-2/core-validation-2026-12-12.txt)
+- [Week 2 work log](docs/reports/week-2/WORK_LOG.md)
+- [Week 2 complexity analysis](docs/reports/week-2/COMPLEXITY_ANALYSIS.md)
 - [Hand trace trang 1](docs/evidence/week-1/hand_trace_page_1.webp)
 - [Hand trace trang 2](docs/evidence/week-1/hand_trace_page_2.webp)
 
@@ -46,4 +51,22 @@ g++ -std=c++17 -O2 -Wall -Wextra -Iinclude tests/benchmark_validation.cpp src/na
 .\validation.exe
 ```
 
-`baseline/results/` chứa dữ liệu lịch sử của nhóm trước; lần audit này không ghi đè các tệp đó. Week 2 chưa bắt đầu. Theo kế hoạch, Week 2 sẽ có phần core implementation và tests, đặc biệt Rabin-Karp/collision validation nếu baseline chưa có, random differential tests và prefix properties.
+`baseline/results/` chứa dữ liệu lịch sử của nhóm trước; Phase 1 không ghi đè các tệp đó. Core implementation và correctness tests Phase 1 đã chạy; timing benchmark/research reproduction chưa chạy.
+
+## Week 2 Phase 1 development
+
+Code mới nằm ngoài snapshot ở `include/`, `src/`, `tests/` và `tools/`. KMP/Naive tiếp tục được link trực tiếp từ `baseline/src/`.
+
+Windows PowerShell, từ repository root:
+
+```powershell
+.\tools\week2\build.ps1
+```
+
+Nếu `g++` chưa nằm trong `PATH`, truyền compiler rõ ràng:
+
+```powershell
+.\tools\week2\build.ps1 -Compiler 'C:\path\to\g++.exe'
+```
+
+Script build riêng original baseline tests, benchmark-validation (không đo thời gian) và Week 2 core suite. Kết quả thực tế và giới hạn được lưu trong thư mục evidence Week 2. Timing benchmark 93 cells, research reproduction và DNA corpus chưa chạy trong Phase 1.

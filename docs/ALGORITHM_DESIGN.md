@@ -1,8 +1,8 @@
 # Thiết kế thuật toán và cấu trúc dữ liệu
 
-**Ngày:** 10/12/2026<br>
-**Cơ sở thiết kế:** API/source đã đọc trực tiếp trong baseline `faea3a8c09ba217b797a2b40d97567538329c371`<br>
-**Phạm vi:** Mô tả code kế thừa và thiết kế phần còn thiếu; Week 2 chưa bắt đầu
+**Ngày cập nhật:** 12/12/2026<br>
+**Cơ sở:** API/source baseline `faea3a8c09ba217b797a2b40d97567538329c371`; Rabin-Karp mới ở `src/rabin_karp.cpp`<br>
+**Phạm vi:** Baseline KMP/Naive và Week 2 Phase 1 Rabin-Karp core; chưa phải báo cáo cuối tuần
 
 ## Bài toán và baseline contract
 
@@ -56,13 +56,23 @@ Lập luận này tránh bỏ sót phép so sánh lặp. Một bản KMP khác c
 
 `baseline/src/naive.cpp` thử lần lượt từng vị trí start và so sánh từ đầu pattern; vì không dùng LPS, đây là oracle dễ kiểm tra độc lập. Worst case có thể là `O((n-m+1)m)`, thường ghi gọn `O(nm)` khi n >= m. Việc trả kết quả vẫn có chi phí O(occ).
 
-## Rabin-Karp — chưa có trong baseline
+## Rabin-Karp — Week 2 Phase 1 implementation
 
-Đây là phần dự kiến bổ sung sau khi Week 2 được mở. Hash bằng nhau chỉ tạo candidate, không chứng minh chuỗi bằng nhau. Mỗi candidate phải được xác minh symbol-by-symbol.
+Implementation mới ở `src/rabin_karp.cpp`; declaration/API ở `include/search.h`. Baseline chưa có Rabin-Karp và không bị sửa. Public `RabinKarpSearch` giữ contract `std::string` -> `std::vector<int>` của baseline, trả byte offsets 0-based tăng dần, giữ overlap, và trả vector rỗng khi pattern rỗng hoặc dài hơn text.
 
-Gọi `occ` là số match thật, `c` là số false hash-collision candidates. Khởi tạo hash và rolling qua cửa sổ tốn O(n+m). Xác minh match thật tốn tối đa O(m*occ); xác minh collision giả tối đa O(m*c). Tổng thời gian `O(n+m+m*occ+m*c)` = `O(n+m+m(occ+c))`. Chi phí ghi kết quả O(occ) đã bị chặn trong biểu thức khi m>=1. Nếu có nhiều false collisions, worst case O(nm). Nếu true matches dày, chi phí O(m*occ) vẫn có thật dù c=0. Fixed-base `uint64_t` polynomial hash modulo 2^64 không tự bảo đảm expected-linear time.
+Byte được đổi thành `code(x) = unsigned_byte(x) + 1`, nên ký tự NUL và byte `0x80..0xFF` được xử lý như giá trị byte không âm. Hash là polynomial trái sang phải với base `B=257` trong ring `uint64_t`, tức phép toán modulo `2^64`. Tràn unsigned là hành vi được định nghĩa của C++, không phải overflow signed. Hash ban đầu được tạo cho pattern và window đầu; `highestPower=B^(m-1) mod 2^64`. Khi trượt một byte:
 
-Nếu dùng modulo 2^64, quy ước hash là polynomial từ trái sang phải; convert mỗi `char` sang unsigned byte trước khi cộng 1, để giá trị ổn định với byte >=128. Collision tests cần ép candidate sai để chứng minh bước xác minh hoạt động.
+~~~text
+h_next = (h_current - code(outgoing) * highestPower) * B + code(incoming)  (mod 2^64)
+~~~
+
+Hash bằng nhau chỉ tạo candidate. Source so sánh unsigned bytes lần lượt; chỉ candidate so khớp đủ m byte mới được thêm vào kết quả. Sau cửa sổ candidate hoặc không candidate, rolling window vẫn tiến từng byte nên có thể trả match overlap.
+
+Internal test seam `rabin_karp_internal::searchWithBase` nhận base và thống kê candidate, false collision, số byte verification. Production gọi chính routine này với base 257; test base 1 tạo collision có chủ đích giữa `ab` và `ba` (cùng tổng byte-code), nên false candidate phải bị verifier loại. Đây là kiểm tra đường production chung, không phải hàm mock độc lập.
+
+Với `occ` match thật và `c` false hash-collision candidates, khởi tạo/rolling hash tốn O(n+m); xác minh true matches tốn O(m*occ), false collisions O(m*c). Tổng worst-case `O(n+m+m*occ+m*c)` = `O(n+m+m(occ+c))`; khi c lớn có worst-case O(nm). Nếu true matches dày, O(m*occ) vẫn phải trả. Auxiliary state ngoài output là O(1); output vector dùng O(occ). Vì base cố định và hash modulo 2^64, không khẳng định expected O(n+m) nếu không nêu giả định xác suất/randomization phù hợp.
+
+Code và complexity draft được AI soạn/đối chiếu source; sinh viên cần tự diễn đạt lại và bảo vệ invariant/cận trong teach-back. Test evidence ở [Week 2 core validation](evidence/week-2/core-validation-2026-12-12.txt).
 
 ## Research alphabet size 320
 

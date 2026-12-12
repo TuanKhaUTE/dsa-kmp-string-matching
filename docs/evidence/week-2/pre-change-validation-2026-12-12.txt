@@ -1,0 +1,52 @@
+Week 2 Phase 1 — baseline validation before source changes
+Date: 2026-12-12 (Asia/Jakarta)
+Repository HEAD at run: 0b077ae7d95e2980b997846d1aac091a3756fd85
+Reachable commits at run: 68
+Remote sync: git fetch origin main; local main and origin/main were identical (0 ahead / 0 behind).
+Compiler: MSYS2 UCRT64 g++.exe, GCC 16.2.0, target x86_64-w64-mingw32.
+Flags: -std=c++17 -O2 -Wall -Wextra
+Inputs are fixed/deterministic; seed not applicable.
+
+Original automated tests
+Build arguments:
+  -Ibaseline/include baseline/tests/test_cases.cpp baseline/src/naive.cpp baseline/src/kmp.cpp
+Run:
+  tmp/week2-original-tests.exe
+Output:
+[PASS] Basic match
+[PASS] Overlapping matches
+[PASS] No match
+[PASS] Pattern longer than text
+[PASS] Exact match
+[PASS] Empty text
+[PASS] Empty pattern
+[PASS] Single character pattern
+[PASS] Multiple matches
+[PASS] Overlapping pattern
+[PASS] Both empty
+[PASS] Single character not found
+
+--- LPS Tests ---
+[PASS] LPS: ABABAC
+[PASS] LPS: AAAA
+[PASS] LPS: ABCDE
+[PASS] LPS: AABAACAABAA
+[PASS] LPS:
+
+Tests passed: 17/17
+
+Benchmark validation (input/output validation only; no elapsed-time measurements)
+Build arguments:
+  -Ibaseline/include baseline/tests/benchmark_validation.cpp baseline/src/naive.cpp baseline/src/kmp.cpp
+Run:
+  tmp/week2-benchmark-validation.exe
+Output:
+[PASS] Natural small
+[PASS] Natural repeated
+[PASS] Adversarial no match
+[PASS] Adversarial overlap
+[PASS] Pattern absent
+
+Validation passed: 5/5
+
+No source had been changed when these commands were run. No timing benchmark or CSV generation was performed.

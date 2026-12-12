@@ -1,7 +1,7 @@
 # Kế hoạch benchmark
 
-**Ngày:** 10/12/2026<br>
-**Trạng thái:** Protocol đề xuất; benchmark validation 5/5 đã chạy, timing benchmark chưa chạy
+**Ngày cập nhật:** 12/12/2026<br>
+**Trạng thái:** Core implementation/correctness Phase 1 đã chạy; protocol 93 cells giữ nguyên; chưa có timing benchmark
 
 ## Quan hệ với baseline kế thừa
 
@@ -32,6 +32,8 @@ Mỗi cell là một tuple input family, n, m và alphabet size; generator có s
 | DNA | Chuỗi DNA sinh tái lập được dài 1 MiB với seed 0x444E415F32303236; m thuộc {8, 16, 32, 64, 128}; dùng offset mẫu theo m lần lượt {1.000, 100.000, 250.000, 500.000, 900.000}. Tổng cộng 5 cell. |
 
 Core suite có 93 cell. Thí nghiệm tái lập nghiên cứu bên dưới là suite riêng.
+
+Trước khi chuyển sang timing phase, correctness suites Phase 1 đã chạy: baseline tests 17/17, benchmark-validation 5/5 và core Week 2 suite 21/21 groups (10.000 differential cases + 10.000 LPS patterns). Chưa chạy bất kỳ timing cell nào; không có kết luận hiệu năng mới. Output tests: [core validation evidence](evidence/week-2/core-validation-2026-12-12.txt).
 
 ## Kế hoạch tái lập claim từ bài thực nghiệm
 

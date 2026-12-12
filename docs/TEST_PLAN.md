@@ -1,7 +1,24 @@
 # Kế hoạch kiểm thử
 
-**Ngày:** 10/12/2026<br>
-**Trạng thái:** Baseline đã chạy; test mở rộng của Kha chưa bắt đầu
+**Ngày cập nhật:** 12/12/2026<br>
+**Trạng thái:** Baseline và Week 2 Phase 1 correctness suites đã chạy; timing benchmark chưa chạy
+
+## Week 2 Phase 1 — kết quả đã chạy
+
+Toolchain MSYS2 UCRT64, GCC 16.2.0, target `x86_64-w64-mingw32`; flags `-std=c++17 -O2 -Wall -Wextra`. Chạy bằng `tools/week2/build.ps1` từ repository root; stdout đầy đủ tại [core validation evidence](evidence/week-2/core-validation-2026-12-12.txt).
+
+| Suite | Kết quả |
+|---|---|
+| Original baseline automated tests | 17/17 PASS. |
+| Baseline benchmark-validation | 5/5 PASS; đây là I/O validation, không phải timing. |
+| Week 2 fixed inputs | 17 cases PASS trên KMP/Naive/Rabin-Karp, gồm high-bit bytes, embedded NUL, empty-pattern, overlaps, Week 1 trace và hai adversarial inputs. |
+| Collision seam | True candidate được trả; forced false collision giữa `ab`/`ba` (base 1) được xác minh rồi loại. Stats: 1 candidate, 1 false collision, 1 byte comparison cho false candidate. |
+| Random differential | 10.000 cases PASS; seed `0x4B4D505F32303236`; text length 0..500, pattern 0..200, alphabet `{a,b,c,d}`; KMP và Rabin-Karp vectors đối chiếu với Naive. |
+| LPS properties | 10.000 patterns PASS; seed `0x50495F50524F5031`; length 0..200; so với brute-force border oracle, bounds và failure-link descent. |
+
+Tổng test program mới in `21/21 groups` (17 fixed, 2 collision assertions, 1 differential group, 1 LPS group). Inputs sinh ngẫu nhiên chỉ dùng trong các seeded suites. Không chạy timing cells.
+
+ASan/UBSan được thử bằng cùng GCC nhưng linker không tìm thấy `-lasan` và `-lubsan`; sanitizer binary không được tạo/chạy. Đây là giới hạn toolchain hiện tại, không phải PASS sanitizer.
 
 ## Kết quả baseline thực tế
 
@@ -19,7 +36,9 @@ Compiler banner, command và stdout nằm trong [baseline-validation-2026-12-10.
 
 `KMPSearch`/`NaiveSearch` nhận `std::string`, trả `std::vector<int>` chứa các byte offsets zero-based theo thứ tự tăng dần. Có match chồng lấn. Pattern rỗng trả `[]`; pattern dài hơn text cũng trả `[]`. Các test của Kha phải giữ contract này, trừ khi tài liệu môn/giảng viên yêu cầu khác.
 
-## Test mở rộng dự kiến của Kha — chưa chạy
+## Kế hoạch test mở rộng ghi từ Week 1
+
+Các tiêu chí dưới đây được đặt ra trước khi Week 2 mở. Tình trạng đã thực hiện của differential/LPS/collision/edge suites được ghi trong mục kết quả Phase 1 ở đầu tài liệu; phần benchmark lớn/corpus vẫn còn là kế hoạch.
 
 ### Differential oracle
 

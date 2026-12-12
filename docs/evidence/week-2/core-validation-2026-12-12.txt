@@ -1,0 +1,80 @@
+Week 2 Phase 1 — post-change validation
+Date: 2026-12-12 (Asia/Jakarta)
+Base HEAD before changes: 0b077ae7d95e2980b997846d1aac091a3756fd85
+Files under test: implementation/tests ran in the worktree before commit and were committed afterward as `64cd4a1b56ec8a8f91d26c555fc958e49f1d6b74`.
+Compiler: MSYS2 UCRT64 g++.exe, GCC 16.2.0, target x86_64-w64-mingw32.
+Flags: -std=c++17 -O2 -Wall -Wextra
+Build invocation: .\tools\week2\build.ps1 -Compiler <MSYS2 UCRT64 g++.exe path>
+Build script stopwatch: 7.937 seconds for compiling/running all three suites (PowerShell locale prints decimal separator as comma).
+Inputs: fixed cases plus seeded random generation; see seed values in output.
+
+Captured stdout:
+=== Build original baseline tests ===
+=== Run original baseline tests ===
+[PASS] Basic match
+[PASS] Overlapping matches
+[PASS] No match
+[PASS] Pattern longer than text
+[PASS] Exact match
+[PASS] Empty text
+[PASS] Empty pattern
+[PASS] Single character pattern
+[PASS] Multiple matches
+[PASS] Overlapping pattern
+[PASS] Both empty
+[PASS] Single character not found
+
+--- LPS Tests ---
+[PASS] LPS: ABABAC
+[PASS] LPS: AAAA
+[PASS] LPS: ABCDE
+[PASS] LPS: AABAACAABAA
+[PASS] LPS:
+
+Tests passed: 17/17
+=== Build baseline benchmark validation ===
+=== Run baseline benchmark validation (not timing) ===
+[PASS] Natural small
+[PASS] Natural repeated
+[PASS] Adversarial no match
+[PASS] Adversarial overlap
+[PASS] Pattern absent
+
+Validation passed: 5/5
+=== Build Week 2 core tests ===
+=== Run Week 2 core tests ===
+[PASS] Basic match
+[PASS] No match
+[PASS] Exact match
+[PASS] Multiple matches
+[PASS] Overlapping matches
+[PASS] Empty text
+[PASS] Empty pattern
+[PASS] Both empty
+[PASS] Pattern longer than text
+[PASS] Single-character pattern
+[PASS] Repeated-prefix input
+[PASS] High-bit byte values
+[PASS] Embedded null bytes
+[PASS] Week 1 hand trace
+[PASS] Week 1 overlap trace
+[PASS] Adversarial repeated-prefix mismatch
+[PASS] Adversarial dense output
+[PASS] True hash candidate is verified and returned
+[PASS] Forced false collision is rejected by production verifier
+[PASS] Random differential: 10000 cases seed=0x4b4d505f32303236
+[PASS] LPS properties: 10000 patterns, length 0..200, seed=0x50495f50524f5031
+
+Week 2 core checks passed: 21/21 groups; differential=10000 cases; LPS=10000 patterns
+All requested test suites passed. No timing benchmark was run.
+BUILD_SCRIPT_EXIT=0
+
+Sanitizer availability attempt:
+Command used GCC 16.2.0, -O1 -g -Wall -Wextra -fsanitize=address,undefined -fno-omit-frame-pointer and the same Week 2 core sources.
+Relevant linker messages:
+cannot find -lasan: No such file or directory
+cannot find -lubsan: No such file or directory
+SANITIZER_BUILD_EXIT=1
+The sanitizer binary was not created or run; ASan/UBSan result is unavailable, not PASS.
+
+No timing benchmark, 93-cell suite, research reproduction, or 1 MiB DNA corpus run was performed.

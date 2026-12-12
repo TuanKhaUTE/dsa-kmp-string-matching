@@ -2,51 +2,58 @@
 
 **Sinh viên:** Trần Tuấn Kha (23110028)<br>
 **Đề tài:** KMP String Matching<br>
-**Ngày cập nhật:** 10/12/2026<br>
-**Giai đoạn:** Hoàn tất hồ sơ Week 1; Week 2 chưa bắt đầu
+**Ngày cập nhật:** 12/12/2026<br>
+**Trạng thái:** Week 1 được GVHD duyệt theo phản hồi sinh viên cung cấp; Week 2 Phase 1 technical artifacts đã hoàn tất, student time/review/teach-back còn chờ.
 
 ## Mục tiêu
 
-Tiếp tục đúng baseline do giảng viên gửi, giữ riêng source/history nhóm trước với công việc của em, rồi bổ sung phần còn thiếu theo R1-R6. Repository đã xác minh là [tobyasteria/KMP-String-Matching](https://github.com/tobyasteria/KMP-String-Matching), SHA `faea3a8c09ba217b797a2b40d97567538329c371`, 39 commit reachable, C++17. Chi tiết nằm trong [BASELINE_AUDIT.md](BASELINE_AUDIT.md).
+Tiếp tục đúng baseline do giảng viên gửi, phân biệt source/history nhóm trước với phần mới của em, và hoàn thành yêu cầu rubric theo từng tuần. Baseline là `tobyasteria/KMP-String-Matching`, `main` tại `faea3a8c09ba217b797a2b40d97567538329c371`, 39 commit reachable, C++17. Snapshot nguyên trạng ở `baseline/`; audit chi tiết tại [BASELINE_AUDIT.md](BASELINE_AUDIT.md).
 
-## Week 1 — tìm hiểu, tiếp nhận và lập kế hoạch
+Theo phản hồi GVHD ngày 11/12/2026 do em cung cấp, Week 1 đã được duyệt. Nội dung và trạng thái repo trong hồ sơ Week 1 là bản ghi lịch sử tại thời điểm nộp; independent teach-back vẫn chưa được ghi nhận hoàn tất.
 
-- Tiếp nhận baseline dưới `baseline/`, đọc README, API, source và test; bảo toàn 39 commit bằng merge ancestry.
-- Build/test baseline với G++ 16.2.0: 17/17 original cases, 5/5 benchmark-validation cases. Dùng verifier tạm để so hand-trace inputs với KMP/Naive; raw output đã lưu.
-- Hai ảnh hand trace là ảnh thật em cung cấp. Em làm theo hướng dẫn ChatGPT; ChatGPT review. Independent teach-back/oral defense vẫn còn chờ.
-- Cập nhật thiết kế/API cho `std::string`, `vector<int>`, empty pattern -> empty vector, byte offset 0-based và overlap.
-- Không thêm thuật toán/tính năng của em trong Week 1. Không chạy timing benchmark.
-- Appendix A syllabus chính thức chưa tìm thấy; mapping còn tạm theo rubric PDF.
+## Week 1 — tiếp nhận baseline và hồ sơ (đã nộp)
 
-## Week 2 — core implementation và correctness tests (chưa bắt đầu)
+- Tiếp nhận source đúng, giữ 39 commit baseline qua merge ancestry và phân biệt attribution.
+- Build/test baseline đã chạy 17/17 original tests, 5/5 benchmark-validation; hai input hand trace được so với KMP/Naive.
+- Hand trace thật do em cung cấp, có ChatGPT hướng dẫn/review; không gán là independent teach-back.
+- Hồ sơ Week 1 và ảnh gốc được giữ nguyên; xem [báo cáo đã nộp](reports/week-1/REPORT.md).
 
-Week 2 phải có phần triển khai và kiểm thử core theo rubric, không chỉ audit và không dời toàn bộ implementation sang Week 3.
+## Week 2 — Phase 1: core implementation và correctness (technical artifacts hoàn tất)
 
-1. Giữ nguyên, build và rerun tests gốc trước mỗi thay đổi.
-2. Bổ sung differential oracle tests giữa `KMPSearch`, `NaiveSearch` và Rabin-Karp trên input cố định và tối thiểu mục tiêu 10.000 input sinh bằng seed đã ghi; lưu số case và mismatch thực tế.
-3. Implement `RabinKarpSearch` phù hợp API `std::string` / `vector<int>` vì audit không tìm thấy Rabin-Karp. Xác minh từng hash candidate bằng symbol thật; thêm test true matches và test seam tạo false collision.
-4. Bổ sung property tests cho `buildLPS` trên mẫu tối đa 200 symbol, kiểm tra bounds, border oracle và failure-link chain giảm nghiêm ngặt tới 0.
-5. Chốt chứng minh correctness/complexity theo source thật; giữ empty-pattern behavior của baseline là vector rỗng trừ khi có hướng dẫn chính thức khác.
-6. Chạy lại original tests và toàn bộ test mới; lưu command, compiler, output, seed và giới hạn. Không chạy timing benchmark trước khi output/correctness qua.
+Rubric 12 trang yêu cầu core algorithm chạy được, unit tests tái hiện Week 1 trace, complexity derivation draft, test output, AI reflection về một điểm AI output sai/thiếu có thật và phần teach-back cá nhân. Sinh viên mở Phase 1; các phase sau chưa được mở.
 
-## Week 3 — phân tích thực nghiệm và nghiên cứu
+Phạm vi đã thực hiện trong phiên:
 
-- Chạy benchmark KMP/Naive/Rabin-Karp trên random và adversarial inputs; lưu raw CSV, warm-up và ít nhất 5 lượt/cell (kế hoạch hiện dùng 9), báo median.
-- Chạy bộ kiểm tra tham chiếu nghiên cứu tách riêng. Alphabet 320 cần `std::vector<std::uint16_t>` với kernel symbol-level; core `std::string` không thể biểu diễn 320 giá trị one-byte symbols. Nếu không triển khai kernel, báo rõ là tái lập một phần.
-- Đọc bài KMP gốc và bài thực nghiệm; Kha tự ghi chú, tái lập một claim định lượng và nêu khác biệt protocol.
-- Kiểm tra counters riêng để instrumentation không làm thay đổi timing.
+1. Fetch/đối chiếu `main`; build và chạy lại bộ tests baseline trước thay đổi, lưu output.
+2. Giữ `baseline/` bất biến; tái sử dụng trực tiếp source KMP/Naive, thêm `RabinKarpSearch` theo C++17/API `std::string`/`std::vector<int>`.
+3. Kiểm tra empty pattern/overlap/byte offsets theo baseline; xác minh hash candidate thật bằng unsigned bytes. Có test seam collision đi qua cùng verifier production.
+4. Chạy edge/adversarial/Week 1 trace, 10.000 differential cases và 10.000 LPS property cases độ dài tối đa 200; lưu seed và output.
+5. Rerun original tests và benchmark-validation; thử ASan/UBSan nếu toolchain hỗ trợ.
+6. Viết complexity draft theo source thật, build script PowerShell, AI log và work log. Không tự điền student time hoặc teach-back.
+7. Chỉ chạy timing benchmark smoke nhỏ sau khi correctness pass nếu cần; không chạy 93-cell suite hoặc research reproduction trong Phase 1.
 
-## Week 4 — corpus, tổng hợp và bảo vệ
+Core source/tests/build script/evidence và complexity draft hiện có. Các lệnh được AI/tool chạy; sinh viên chưa xác nhận actual time, code review, complexity explanation hoặc teach-back.
 
-- Tạo/chọn corpus được phép dài khoảng 1 MiB hoặc DNA-style tái lập; chạy ít nhất 5 pattern độ dài khác nhau, lưu nguồn/seed/command/output/thời gian thật.
-- Rerun original + new tests từ trạng thái sạch; kiểm tra toàn bộ CSV, links và hướng dẫn build.
-- Hoàn thiện báo cáo/AI log, cập nhật rubric, chuẩn bị defense dựa trên source và tự tập giải thích/đổi mã.
+## Week 2 — các phase sau Phase 1 (chưa thực hiện)
 
-## Cổng hoàn tất Week 1 và các việc còn thiếu
+- Chuẩn bị benchmark 93 core cells KMP/Naive/Rabin-Karp, warm-up, 9 raw runs/cell, median và CSV; chạy timing thuộc phase benchmark riêng.
+- Research reproduction 600 cases giữ riêng; alphabet size 320 dùng symbol kernel `std::vector<std::uint16_t>` (codes 0..319), không mã hóa thành UTF-8 bytes.
+- DNA corpus 1 MiB và pattern lengths theo benchmark plan. Không ghi số liệu trước khi chạy.
 
-- Baseline audit/test: đã chạy; xem [output](evidence/week-1/baseline-validation-2026-12-10.txt).
-- Hand trace: có hai ảnh thật, có hướng dẫn và AI review; teach-back chưa xác minh.
-- Cần em tự rà lại và viết lại phần giải thích bằng lời mình; cần syllabus Appendix A và mẫu tuần chính thức.
-- Repository cá nhân hiện private trong lúc rà soát author metadata/quyền công khai; baseline root không có LICENSE file. Không push vào repo nguồn.
+## Week 3 — phân tích thực nghiệm và nghiên cứu (chưa bắt đầu)
 
-Không bắt đầu Week 2 cho tới khi em chủ động mở giai đoạn đó.
+- Chạy core benchmark, lưu raw CSV/seed/compiler/commit và so sánh lý thuyết với thực nghiệm.
+- Kha tự đọc nguồn, ghi chú và tái lập claim nghiên cứu; AI/tool lookup không được gán thành việc đọc của sinh viên.
+- Tách instrumentation counters khỏi timing.
+
+## Week 4 — corpus, tổng hợp và bảo vệ (chưa bắt đầu)
+
+- Rerun correctness suite từ trạng thái sạch; chạy corpus/DNA theo protocol được duyệt, lưu dữ liệu và kết quả thật.
+- Hoàn thiện báo cáo cuối, rubric, AI log và tự chuẩn bị defense/live modification.
+
+## Quy tắc thời gian và bằng chứng
+
+- Week 2 deadline theo brief sinh viên cung cấp: 18/12/2026; mốc tối thiểu 8 giờ/tuần do sinh viên tự ghi và xác nhận.
+- `docs/reports/week-2/WORK_LOG.md` phân biệt thời gian sinh viên với thời gian công cụ. Hiện chưa có xác nhận thời gian sinh viên; không tính thời gian agent chạy là giờ sinh viên.
+- Không commit compiler, executable, output tạm hoặc dữ liệu baseline bị sửa. Mọi output mới phải có command, version, seed (nếu có), commit SHA và giới hạn.
+- Repository cá nhân hiện Public theo phản hồi giảng viên được cung cấp và metadata GitHub REST API ngày 12/12/2026; không thay đổi visibility trong Phase 1.
