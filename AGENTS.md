@@ -9,13 +9,14 @@
 - Khi báo cáo, ghi cách chạy, compiler/tool, dữ liệu, seed nếu có và giới hạn quan sát. Các test baseline đã chạy được ghi trong `docs/evidence/week-1/baseline-validation-2026-12-10.txt`; kết quả này không phải benchmark thời gian.
 - Không commit credentials, thông tin liên lạc riêng tư không cần thiết hoặc tài liệu môn học hạn chế chia sẻ. Trước khi công khai repo, rà soát cả working tree và lịch sử Git; giữ attribution cần thiết của nhóm trước.
 
-## Trạng thái và phạm vi được mở ngày 12/12/2026
+## Trạng thái và phạm vi được mở đến ngày 13/12/2026
 
 - Theo phản hồi GVHD do sinh viên cung cấp, Week 1 được duyệt ngày 11/12/2026. Đây là thông tin do sinh viên báo lại; không thay thế email/portal gốc nếu cần kiểm tra độc lập.
-- Phase 1 Week 2 đã được sinh viên yêu cầu: build/test baseline trước, triển khai Rabin-Karp C++17, automated edge/collision/trace/random/property tests, complexity draft, build workflow và work log. Không tự mở Phase 2/3 hoặc làm final Week 2 report.
+- Phase 1 Week 2 đã hoàn tất và được commit/push trước đó. Ngày 13/12, sinh viên mở Phase 2: mở rộng automated tests, xây/test generator và benchmark harness ba thuật toán, chạy smoke 5 cells, cập nhật evidence/docs. Không chạy full 93 cells, không chạy research 600 cases, không mở Phase 3/Week 3 và không tạo final Week 2 report trong Phase 2.
 - Giữ nguyên `baseline/` và mọi commit/history. Code mới của Kha đặt ngoài `baseline/`; tiếp tục dùng KMP/Naive từ baseline thay vì sao chép hoặc viết lại.
 - Rabin-Karp trả byte offsets `int` theo API gốc, 0-based, tăng dần, overlap; empty pattern và pattern dài hơn text trả vector rỗng. Mọi hash candidate phải được xác minh byte-by-byte; dùng unsigned byte để xử lý byte >= 0x80.
 - Ghi riêng output tool thật với seed, command, compiler, commit và giới hạn. Không gán test AI/tool chạy thành human verification hoặc student time. `WORK_LOG.md` để student time “chưa được cung cấp” cho tới khi sinh viên xác nhận.
+- API kế thừa lưu offsets/LPS values bằng `int`; không thay contract trong Phase 2, nhưng ghi rõ giới hạn nếu độ dài/vị trí vượt `INT_MAX`. Bộ benchmark hiện tối đa 1 MiB.
 - Theo phản hồi GVHD do sinh viên cung cấp, repo cá nhân đã Public; GitHub API read-only xác nhận `visibility=public`, default branch `main` ngày 12/12/2026. Không đổi visibility trong các phase tiếp theo nếu chưa có chỉ đạo mới.
-- Không chạy timing benchmark/research reproduction trong Phase 1. Chuẩn bị đúng 93 core cells cho Phase 3, giữ nguyên `baseline/results/`.
+- Harness Phase 2 đã sinh/test 93-cell matrix; chỉ smoke 5 cells được chạy. Full timing matrix để dành cho phase benchmark tiếp theo, research reproduction 600 cases và kernel alphabet 320 cũng chưa chạy. Giữ nguyên `baseline/results/`.
 - Có `D:\School\DSA\rubric.pdf` (12 trang); yêu cầu rubric Week 2 gồm core routine, tests tái hiện Week 1 trace, complexity draft, AI reflection có một điểm sai/thiếu thực tế, và phần teach-back cá nhân. AI/tool không được ghi thay teach-back của sinh viên.

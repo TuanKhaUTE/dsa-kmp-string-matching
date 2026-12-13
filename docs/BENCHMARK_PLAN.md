@@ -1,11 +1,11 @@
 # Kế hoạch benchmark
 
-**Ngày cập nhật:** 12/12/2026<br>
-**Trạng thái:** Core implementation/correctness Phase 1 đã chạy; protocol 93 cells giữ nguyên; chưa có timing benchmark
+**Ngày cập nhật:** 13/12/2026<br>
+**Trạng thái:** Generator 93 cells và harness KMP/Naive/Rabin-Karp đã được test; smoke 5 cells đã chạy; chưa chạy toàn ma trận
 
 ## Quan hệ với baseline kế thừa
 
-Baseline đã xác minh dùng C++17, `std::string`/`std::vector<int>`, vị trí byte 0-based; `KMPSearch`, `NaiveSearch` và các benchmark/counter đã có. Audit này chỉ chạy 5 benchmark-validation cases, không chạy timing benchmark. Historical CSV trong `baseline/results/` được giữ nguyên. Kha chưa chạy timing cell nào. Xem [BASELINE_AUDIT.md](BASELINE_AUDIT.md).
+Baseline đã xác minh dùng C++17, `std::string`/`std::vector<int>`, vị trí byte 0-based; `KMPSearch`, `NaiveSearch` và các benchmark/counter đã có. Audit trước Phase 2 chỉ chạy 5 benchmark-validation cases, không đo timing. Historical CSV trong `baseline/results/` được giữ nguyên; smoke output mới nằm trong evidence Week 2 riêng. Xem [BASELINE_AUDIT.md](BASELINE_AUDIT.md).
 
 Core benchmark dùng byte symbols và không vượt alphabet size 256. Suite nghiên cứu có alphabet size 320 phải tách riêng sang symbol-level `std::vector<std::uint16_t>`/kernel hoặc được báo là tái lập một phần.
 
@@ -21,7 +21,7 @@ Core benchmark dùng byte symbols và không vượt alphabet size 256. Suite ng
 
 ## Các benchmark cell dự kiến
 
-Mỗi cell là một tuple input family, n, m và alphabet size; generator có seed cố định tạo đúng cùng một cặp T/P cho cả ba thuật toán. Với core suite, seed của cell bằng seed gốc 0x42454E43485F3236 cộng với số thứ tự cell bắt đầu từ 0. Thứ tự cell cố định theo thứ tự các hàng và giá trị tham số trong bảng dưới đây.
+Mỗi cell là một tuple input family, n, m và alphabet size; generator có seed cố định tạo đúng cùng một cặp T/P cho cả ba thuật toán. Với core suite, seed của cell bằng seed gốc 0x42454E43485F3236 cộng với số thứ tự cell bắt đầu từ 0. Thứ tự cell: random lặp theo n → m → alphabet; sau đó lần lượt near-worst, repeated-prefix/no-match, dense-output theo các thứ tự tham số trong bảng; cuối cùng DNA theo m/offset. DNA corpus dùng seed 0x444E415F32303236, base A/C/G/T; pattern của từng DNA cell dùng seed gốc cộng ordinal 0..4.
 
 | Họ | Tham số |
 |---|---|
@@ -31,9 +31,11 @@ Mỗi cell là một tuple input family, n, m và alphabet size; generator có s
 | Output dày | n thuộc {1.000, 16.000, 256.000, 1.000.000}; m thuộc {1, 8, 32, 128}; T = a^n, P = a^m. Tổng cộng 16 cell. |
 | DNA | Chuỗi DNA sinh tái lập được dài 1 MiB với seed 0x444E415F32303236; m thuộc {8, 16, 32, 64, 128}; dùng offset mẫu theo m lần lượt {1.000, 100.000, 250.000, 500.000, 900.000}. Tổng cộng 5 cell. |
 
-Core suite có 93 cell. Thí nghiệm tái lập nghiên cứu bên dưới là suite riêng.
+Core suite có 93 cell. Generator trong `src/week2_benchmark.cpp` tạo đúng 48/12/12/16/5 cells theo family. Thí nghiệm tái lập nghiên cứu bên dưới là suite riêng.
 
-Trước khi chuyển sang timing phase, correctness suites Phase 1 đã chạy: baseline tests 17/17, benchmark-validation 5/5 và core Week 2 suite 21/21 groups (10.000 differential cases + 10.000 LPS patterns). Chưa chạy bất kỳ timing cell nào; không có kết luận hiệu năng mới. Output tests: [core validation evidence](evidence/week-2/core-validation-2026-12-12.txt).
+Harness Phase 2 dùng `std::chrono::steady_clock`, một warm-up và chín measured runs cho mỗi thuật toán/cell; thứ tự thuật toán xoay vòng qua từng measured run. Search call hoàn chỉnh nằm trong timer, gồm preprocessing và tạo vector output; input, oracle, checksum, ghi CSV và console nằm ngoài. Kết quả được kiểm tra với oracle và tiêu thụ qua volatile sink sau khi dừng timer.
+
+Smoke suite đã chọn random, near-worst-case, repeated-prefix/no-match, dense-output và DNA (5 cells); đây chỉ là kiểm tra đại diện, không dùng để kết luận thuật toán nào nhanh hơn. Có 135 raw timing rows, 15 summary rows và 5 Rabin-Karp diagnostic rows. Kết quả thực tế ở [benchmark smoke evidence](evidence/week-2/benchmark-smoke/); toàn bộ 93 timing cells chưa chạy.
 
 ## Kế hoạch tái lập claim từ bài thực nghiệm
 
@@ -69,10 +71,10 @@ Một dòng cho mỗi algorithm và mỗi lượt đo:
 suite,cell_id,input_case_id,family,algorithm,seed,length_unit,text_length,pattern_length,alphabet_size,hash_base,run_index,elapsed_ns,match_count,compiler,build_flags,commit_sha
 ~~~
 
-`length_unit` là `byte` cho core byte-based suite và `symbol` cho research suite có alphabet 320. Rabin-Karp counters được lưu riêng, một dòng cho mỗi input case:
+`length_unit` là `byte` cho core byte-based suite và `symbol` cho research suite có alphabet 320. Rabin-Karp counters được lưu riêng, một dòng cho mỗi input case/cell:
 
 ~~~text
-suite,input_case_id,hash_candidate_count,false_collision_count,verification_symbol_comparisons,match_count
+suite,cell_id,input_case_id,hash_candidate_count,false_collision_count,verification_symbol_comparisons,match_count
 ~~~
 
 CSV chỉ ghi sau khi có số đo thật. Lưu kết quả tổng hợp riêng hoặc dựng lại từ raw CSV; không ghi median giả vào raw data.
@@ -82,5 +84,5 @@ CSV chỉ ghi sau khi có số đo thật. Lưu kết quả tổng hợp riêng 
 - Core suite dự kiến: 93 cell x 3 thuật toán x 9 lượt = 2.511 timing rows.
 - Tái lập nghiên cứu: 600 input cases x 3 thuật toán x 9 lượt = 16.200 timing rows.
 - Nếu cả hai suite chạy đủ, tổng raw rows dự kiến là 18.711, chưa tính warm-up.
-- Hiện đã đo: 0 cell, 0 lượt, 0 raw timing rows.
+- Smoke Phase 2: 5 cell, 135 measured runs tổng hợp trên ba thuật toán, 135 raw rows; full suite chưa chạy.
 - Báo median từng cell; dùng biểu đồ log-scale khi chênh lệch lớn. Diễn giải cả trường hợp KMP thắng và không thắng, cùng giới hạn phần cứng.

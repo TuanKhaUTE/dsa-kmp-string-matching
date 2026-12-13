@@ -2,8 +2,8 @@
 
 **Sinh viên:** Trần Tuấn Kha (23110028)<br>
 **Đề tài:** KMP String Matching<br>
-**Ngày cập nhật:** 12/12/2026<br>
-**Trạng thái:** Week 1 được GVHD duyệt theo phản hồi sinh viên cung cấp; Week 2 Phase 1 technical artifacts đã hoàn tất, student time/review/teach-back còn chờ.
+**Ngày cập nhật:** 13/12/2026<br>
+**Trạng thái:** Week 1 được duyệt theo phản hồi sinh viên cung cấp; Phase 1 và Phase 2 technical artifacts đã hoàn tất; student time/review/reflection/teach-back còn chờ.
 
 ## Mục tiêu
 
@@ -18,9 +18,9 @@ Theo phản hồi GVHD ngày 11/12/2026 do em cung cấp, Week 1 đã được d
 - Hand trace thật do em cung cấp, có ChatGPT hướng dẫn/review; không gán là independent teach-back.
 - Hồ sơ Week 1 và ảnh gốc được giữ nguyên; xem [báo cáo đã nộp](reports/week-1/REPORT.md).
 
-## Week 2 — Phase 1: core implementation và correctness (technical artifacts hoàn tất)
+## Week 2 — Phase 1: core implementation và correctness (đã hoàn tất)
 
-Rubric 12 trang yêu cầu core algorithm chạy được, unit tests tái hiện Week 1 trace, complexity derivation draft, test output, AI reflection về một điểm AI output sai/thiếu có thật và phần teach-back cá nhân. Sinh viên mở Phase 1; các phase sau chưa được mở.
+Rubric 12 trang yêu cầu core algorithm chạy được, unit tests tái hiện Week 1 trace, complexity derivation draft, test output, AI reflection về một điểm AI output sai/thiếu có thật và phần teach-back cá nhân. Phase 1 đã triển khai core Rabin-Karp và test nền.
 
 Phạm vi đã thực hiện trong phiên:
 
@@ -32,13 +32,20 @@ Phạm vi đã thực hiện trong phiên:
 6. Viết complexity draft theo source thật, build script PowerShell, AI log và work log. Không tự điền student time hoặc teach-back.
 7. Chỉ chạy timing benchmark smoke nhỏ sau khi correctness pass nếu cần; không chạy 93-cell suite hoặc research reproduction trong Phase 1.
 
-Core source/tests/build script/evidence và complexity draft hiện có. Các lệnh được AI/tool chạy; sinh viên chưa xác nhận actual time, code review, complexity explanation hoặc teach-back.
+Core source/tests/build script/evidence và complexity draft hiện có. Các lệnh do AI/tool chạy; sinh viên chưa xác nhận actual time, code review, complexity explanation hoặc teach-back.
 
-## Week 2 — các phase sau Phase 1 (chưa thực hiện)
+## Week 2 — Phase 2: test expansion và benchmark harness (đã hoàn tất kỹ thuật)
 
-- Chuẩn bị benchmark 93 core cells KMP/Naive/Rabin-Karp, warm-up, 9 raw runs/cell, median và CSV; chạy timing thuộc phase benchmark riêng.
-- Research reproduction 600 cases giữ riêng; alphabet size 320 dùng symbol kernel `std::vector<std::uint16_t>` (codes 0..319), không mã hóa thành UTF-8 bytes.
-- DNA corpus 1 MiB và pattern lengths theo benchmark plan. Không ghi số liệu trước khi chạy.
+- Thêm LPS hand-trace assertion, match-rich differential suite, rolling-collision assertions/counters và actual-case count.
+- Thêm generator 93 cells (48/12/12/16/5), runner KMP/Naive/Rabin-Karp, median/CSV tests, output validator và build workflow.
+- Smoke 5 cells đã chạy; lưu raw/summary/diagnostic CSV. Smoke không thay cho 93-cell experiment và không dùng rút kết luận performance.
+- Full 93-cell timing suite để dành cho Phase 3 trong Week 2; research reproduction 600 cases và alphabet 320 kernel chưa thực hiện. Sinh viên vẫn cần tự rà soát code, ghi giờ thật và làm phần teach-back/reflection cá nhân.
+
+## Week 2 — Phase 3: full timing run (chưa bắt đầu)
+
+- Chạy 93 cells với 9 runs/cell, raw/median CSV sau khi correctness và harness review được xác nhận.
+- Research reproduction 600 cases giữ riêng; alphabet size 320 cần symbol kernel `std::vector<std::uint16_t>` (codes 0..319), không mã hóa thành UTF-8 bytes.
+- Không thay đổi historical `baseline/results/`.
 
 ## Week 3 — phân tích thực nghiệm và nghiên cứu (chưa bắt đầu)
 
@@ -56,4 +63,4 @@ Core source/tests/build script/evidence và complexity draft hiện có. Các l�
 - Week 2 deadline theo brief sinh viên cung cấp: 18/12/2026; mốc tối thiểu 8 giờ/tuần do sinh viên tự ghi và xác nhận.
 - `docs/reports/week-2/WORK_LOG.md` phân biệt thời gian sinh viên với thời gian công cụ. Hiện chưa có xác nhận thời gian sinh viên; không tính thời gian agent chạy là giờ sinh viên.
 - Không commit compiler, executable, output tạm hoặc dữ liệu baseline bị sửa. Mọi output mới phải có command, version, seed (nếu có), commit SHA và giới hạn.
-- Repository cá nhân hiện Public theo phản hồi giảng viên được cung cấp và metadata GitHub REST API ngày 12/12/2026; không thay đổi visibility trong Phase 1.
+- Repository cá nhân hiện Public theo phản hồi giảng viên được cung cấp và metadata GitHub REST API ngày 12/12/2026; không thay đổi visibility trong các phase hiện tại.

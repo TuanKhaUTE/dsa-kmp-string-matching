@@ -2,8 +2,8 @@
 
 **Sinh viên:** Trần Tuấn Kha (23110028)<br>
 **Giảng viên:** Huỳnh Xuân Phụng<br>
-**Ngày cập nhật:** 12/12/2026
-**Tiến độ:** Week 1 được GVHD duyệt theo phản hồi sinh viên cung cấp; Week 2 Phase 1 core code/tests hoàn thành trong phiên, student time và teach-back còn chờ xác nhận.
+**Ngày cập nhật:** 13/12/2026
+**Tiến độ:** Week 1 được duyệt theo phản hồi sinh viên cung cấp; Week 2 Phase 2 code, correctness tests và smoke harness đã hoàn tất; giờ sinh viên, reflection và teach-back cá nhân chưa xác nhận.
 
 Theo chỉ đạo của giảng viên được em cung cấp, project kế thừa bài của hai sinh viên vòng trước. Baseline đã xác minh là [tobyasteria/KMP-String-Matching](https://github.com/tobyasteria/KMP-String-Matching), `main` tại `faea3a8c09ba217b797a2b40d97567538329c371`, 39 commit reachable, C++17. Snapshot nằm trong [`baseline/`](baseline/). Merge commit tích hợp giữ baseline SHA làm parent thứ hai; source gốc không bị sửa hoặc push.
 
@@ -37,6 +37,16 @@ Repository cá nhân [TuanKhaUTE/dsa-kmp-string-matching](https://github.com/Tua
 - [Week 2 core validation output](docs/evidence/week-2/core-validation-2026-12-12.txt)
 - [Week 2 work log](docs/reports/week-2/WORK_LOG.md)
 - [Week 2 complexity analysis](docs/reports/week-2/COMPLEXITY_ANALYSIS.md)
+- [Week 2 core tests](tests/week2_core_tests.cpp)
+- [Benchmark generator](src/week2_benchmark.cpp)
+- [Three-algorithm benchmark runner](tools/week2/benchmark_runner.cpp)
+- [Benchmark generator tests](tests/week2_benchmark_tests.cpp)
+- [Benchmark CSV output tests](tests/week2_benchmark_output_tests.cpp)
+- [Phase 2 validation evidence](docs/evidence/week-2/phase2-validation-2026-12-13.txt)
+- [Smoke raw timings](docs/evidence/week-2/benchmark-smoke/raw.csv)
+- [Smoke summary medians](docs/evidence/week-2/benchmark-smoke/summary.csv)
+- [Rabin-Karp smoke diagnostics](docs/evidence/week-2/benchmark-smoke/rabin_karp_diagnostics.csv)
+- [Smoke run metadata](docs/evidence/week-2/benchmark-smoke/metadata.txt)
 - [Hand trace trang 1](docs/evidence/week-1/hand_trace_page_1.webp)
 - [Hand trace trang 2](docs/evidence/week-1/hand_trace_page_2.webp)
 
@@ -51,11 +61,11 @@ g++ -std=c++17 -O2 -Wall -Wextra -Iinclude tests/benchmark_validation.cpp src/na
 .\validation.exe
 ```
 
-`baseline/results/` chứa dữ liệu lịch sử của nhóm trước; Phase 1 không ghi đè các tệp đó. Core implementation và correctness tests Phase 1 đã chạy; timing benchmark/research reproduction chưa chạy.
+`baseline/results/` chứa dữ liệu lịch sử của nhóm trước; Phase 1 và Phase 2 đều không ghi đè các tệp đó. Core implementation, correctness tests và smoke timing 5 cells đã chạy; toàn bộ timing 93 cells và research reproduction chưa chạy.
 
-## Week 2 Phase 1 development
+## Week 2 Phase 2 tests và benchmark harness
 
-Code mới nằm ngoài snapshot ở `include/`, `src/`, `tests/` và `tools/`. KMP/Naive tiếp tục được link trực tiếp từ `baseline/src/`.
+Code mới nằm ngoài snapshot ở `include/`, `src/`, `tests/` và `tools/`. KMP/Naive tiếp tục được link trực tiếp từ `baseline/src/`. Test suite báo số input thực tế đã chạy: 10.000 original differential cases, 10.000 match-rich differential cases và 10.000 LPS property patterns (seed được ghi trong output/evidence). Week 1 trace có assertion riêng cho prefix array và positions.
 
 Windows PowerShell, từ repository root:
 
@@ -69,4 +79,10 @@ Nếu `g++` chưa nằm trong `PATH`, truyền compiler rõ ràng:
 .\tools\week2\build.ps1 -Compiler 'C:\path\to\g++.exe'
 ```
 
-Script build riêng original baseline tests, benchmark-validation (không đo thời gian) và Week 2 core suite. Kết quả thực tế và giới hạn được lưu trong thư mục evidence Week 2. Timing benchmark 93 cells, research reproduction và DNA corpus chưa chạy trong Phase 1.
+Script build original baseline tests, baseline benchmark-validation, Week 2 core tests, benchmark generator/schema tests, benchmark runner, rồi smoke 5 cells và kiểm tra CSV. Để ghi lại smoke artifacts mới vào evidence directory sau khi code đã commit:
+
+```powershell
+.\tools\week2\build.ps1 -Compiler 'C:\path\to\g++.exe' -BenchmarkOutputDirectory 'docs/evidence/week-2/benchmark-smoke'
+```
+
+Harness hỗ trợ `--mode all`, nhưng Phase 2 chỉ chạy 5 cells đại diện; 93-cell experiment sẽ ở Phase 3. Research reproduction 600 cases chưa chạy. Alphabet size 320 cần symbol-level `uint16_t` kernel riêng; không thuộc core byte benchmark. Rubric mapping, log và số giờ em tự ghi được theo dõi riêng; thời gian tool không được tính là giờ sinh viên.

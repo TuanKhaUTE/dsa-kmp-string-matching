@@ -1,8 +1,8 @@
 # Checklist rubric Tuần 1
 
 **Nguồn:** `D:\School\DSA\rubric.pdf`, 12 trang; mục 3.1-3.2 và Week 2 requirements được đọc trực quan ngày 12/12/2026.<br>
-**Ngày rà soát:** 12/12/2026<br>
-**Tình trạng:** Week 1 được duyệt theo phản hồi sinh viên cung cấp; Phase 1 Week 2 correctness artifacts đã tạo; human teach-back còn chờ
+**Ngày rà soát:** 13/12/2026<br>
+**Tình trạng:** Week 1 được duyệt theo phản hồi được sinh viên cung cấp; Phase 2 test/harness artifacts đã chạy; human teach-back và giờ sinh viên còn chờ
 
 Rubric yêu cầu báo cáo chung và phần teach-back cá nhân. Checklist này nêu artifact quan sát được, không dự đoán điểm và không đánh đồng công việc của nhóm trước với công việc mới của em.
 
@@ -28,13 +28,25 @@ Rubric yêu cầu báo cáo chung và phần teach-back cá nhân. Checklist nà
 
 Không ghi nhận hoàn thành độc lập phần nào chỉ dựa trên AI review.
 
-## Week 2 Phase 1 checkpoints từ rubric
+## Week 2 weekly criteria A1-A5 (7.5 điểm)
+
+Trong rubric, A1/A4/A5 được chấm theo nhóm; A2/A3 được chấm riêng từng sinh viên. Bảng này theo dõi artifact hiện có, không tự suy ra điểm.
+
+| Tiêu chí | Điểm | Bằng chứng Phase 2 | Trạng thái hiện tại |
+|---|---:|---|---|
+| A1 — Evidence of real progress | 2.0 | Commit tăng dần, test log có seed/count, generator và smoke CSV được lưu; lịch sử baseline giữ nguyên. | Có evidence do AI/tool tạo và xác định nguồn; sinh viên cần rà soát, hiểu và xác nhận phần việc của mình. |
+| A2 — Own-words understanding / teach-back | 2.5 | Có tài liệu complexity và map theo function/invariant để ôn. | Chưa có lời giải thích Week 2 do sinh viên tự viết, hand trace mới hoặc probe trả lời không gợi ý; chưa xác minh teach-back. |
+| A3 — Critical use of AI | 1.5 | AI log ghi các phát hiện review, kiểm tra thực tế, thay đổi sau phát hiện và một hạn chế AI đã điều chỉnh. | Log được cập nhật; reflection cá nhân của sinh viên về điều khó, AI giúp/chưa giúp và lần sau làm khác vẫn chờ. |
+| A4 — Syllabus linkage | 1.0 | Project 17 được map tới String Algorithms; công việc Week 2 gồm prefix/failure links, rolling hash, collision verification và complexity. | Mapping hiện dựa vào rubric Appendix A; syllabus chính thức của môn chưa có để đối chiếu terminology. |
+| A5 — Completeness & timeliness | 0.5 | Phase 2 checklist, test output, raw/summary/diagnostic smoke CSV và hướng dẫn build. | Deliverable Phase 2 có; báo cáo/template cuối Week 2 chưa làm theo phạm vi yêu cầu, deadline 18/12 theo brief sinh viên cung cấp. |
+
+## Week 2 Phase 2 final-product cross-check B1-B4
 
 | Tiêu chí rubric | Artifact hiện có | Trạng thái / việc còn lại |
 |---|---|---|
-| B1 — correctness/completeness | 17 original tests, 5 baseline validations, fixed edge/trace tests, 10.000 differential cases, 10.000 LPS properties và forced-collision checks. | Các lệnh do AI/tool chạy và log có thể tái lập; sinh viên cần tự walkthrough/review. |
-| B2 — implementation/complexity | `src/rabin_karp.cpp`; complexity draft ở `docs/reports/week-2/COMPLEXITY_ANALYSIS.md`. | Bản nháp có AI hỗ trợ; Kha cần tự diễn đạt derivation và invariants trong teach-back. |
-| B3 — experiments/evidence | Core correctness evidence và 93-cell benchmark plan. | Không có timing benchmark ở Phase 1; benchmark/research suite còn chờ phase sau. |
-| B4 — code/docs/history | Build script PowerShell; source/tests ngoài baseline; code commit `64cd4a1`; tài liệu/evidence được cập nhật trong commit docs đi kèm. | Code validation đã PASS trước commit; lịch sử và snapshot baseline được giữ nguyên. |
+| B1 — correctness/completeness | 18 fixed cases, 4 collision assertions, 10.000 original differential + 10.000 match-rich differential + 10.000 LPS property patterns; Week 1 LPS/search traces. | Các lệnh do AI/tool chạy và log có thể tái lập; sinh viên cần tự walkthrough/review. |
+| B2 — implementation/complexity | `src/rabin_karp.cpp`; `tools/week2/benchmark_runner.cpp`; complexity draft theo implementation và loop invariants. | Bản nháp có AI hỗ trợ; Kha cần tự diễn đạt derivation, giới hạn `int` và invariants trong teach-back. |
+| B3 — experiments/evidence | Generator kiểm tra 93 cells; smoke trên 5 cells; raw/summary CSV và diagnostics. | Chưa chạy 93-cell full experiment hay research reproduction; smoke không là kết luận performance. |
+| B4 — code/docs/history | Incremental test/harness commits, PowerShell workflow; source/tests đặt ngoài baseline. | Code validation PASS; baseline/history được giữ; chưa tạo báo cáo cuối tuần. |
 | A2/D — individual teach-back/defense | Chưa có bản teach-back riêng do sinh viên viết hoặc bằng chứng oral defense. | Chưa hoàn thành; AI không viết thay phần xác nhận cá nhân. |
 | E — AI transparency/reflection | AI Usage Log ghi cả công cụ, kiểm tra, lệnh test sai ban đầu và cách xử lý. | Sinh viên cần thêm reflection của mình về điều khó, AI hỗ trợ/chưa tốt và điều sẽ làm khác. |

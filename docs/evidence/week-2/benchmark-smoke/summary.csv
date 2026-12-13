@@ -1,0 +1,16 @@
+suite,cell_id,input_case_id,family,algorithm,seed,length_unit,text_length,pattern_length,alphabet_size,hash_base,measured_runs,median_ns,match_count,compiler,build_flags,commit_sha
+core-smoke,0,core-000,random,KMP,4775309030780252726,byte,1000,8,4,,9,1900,0,"g++.exe (Rev7, Built by MSYS2 project) 16.2.0",-std=c++17 -O2 -Wall -Wextra,b9c00edeb489cb22394709e50369aa89e4a28541
+core-smoke,0,core-000,random,Naive,4775309030780252726,byte,1000,8,4,,9,1000,0,"g++.exe (Rev7, Built by MSYS2 project) 16.2.0",-std=c++17 -O2 -Wall -Wextra,b9c00edeb489cb22394709e50369aa89e4a28541
+core-smoke,0,core-000,random,Rabin-Karp,4775309030780252726,byte,1000,8,4,257,9,1300,0,"g++.exe (Rev7, Built by MSYS2 project) 16.2.0",-std=c++17 -O2 -Wall -Wextra,b9c00edeb489cb22394709e50369aa89e4a28541
+core-smoke,48,core-048,near_worst_case,KMP,4775309030780252774,byte,1000,32,2,,9,2500,1,"g++.exe (Rev7, Built by MSYS2 project) 16.2.0",-std=c++17 -O2 -Wall -Wextra,b9c00edeb489cb22394709e50369aa89e4a28541
+core-smoke,48,core-048,near_worst_case,Naive,4775309030780252774,byte,1000,32,2,,9,7900,1,"g++.exe (Rev7, Built by MSYS2 project) 16.2.0",-std=c++17 -O2 -Wall -Wextra,b9c00edeb489cb22394709e50369aa89e4a28541
+core-smoke,48,core-048,near_worst_case,Rabin-Karp,4775309030780252774,byte,1000,32,2,257,9,1300,1,"g++.exe (Rev7, Built by MSYS2 project) 16.2.0",-std=c++17 -O2 -Wall -Wextra,b9c00edeb489cb22394709e50369aa89e4a28541
+core-smoke,60,core-060,repeated_prefix_no_match,KMP,4775309030780252786,byte,1000,32,2,,9,2300,0,"g++.exe (Rev7, Built by MSYS2 project) 16.2.0",-std=c++17 -O2 -Wall -Wextra,b9c00edeb489cb22394709e50369aa89e4a28541
+core-smoke,60,core-060,repeated_prefix_no_match,Naive,4775309030780252786,byte,1000,32,2,,9,7700,0,"g++.exe (Rev7, Built by MSYS2 project) 16.2.0",-std=c++17 -O2 -Wall -Wextra,b9c00edeb489cb22394709e50369aa89e4a28541
+core-smoke,60,core-060,repeated_prefix_no_match,Rabin-Karp,4775309030780252786,byte,1000,32,2,257,9,1200,0,"g++.exe (Rev7, Built by MSYS2 project) 16.2.0",-std=c++17 -O2 -Wall -Wextra,b9c00edeb489cb22394709e50369aa89e4a28541
+core-smoke,72,core-072,dense_output,KMP,4775309030780252798,byte,1000,1,1,,9,2800,1000,"g++.exe (Rev7, Built by MSYS2 project) 16.2.0",-std=c++17 -O2 -Wall -Wextra,b9c00edeb489cb22394709e50369aa89e4a28541
+core-smoke,72,core-072,dense_output,Naive,4775309030780252798,byte,1000,1,1,,9,2000,1000,"g++.exe (Rev7, Built by MSYS2 project) 16.2.0",-std=c++17 -O2 -Wall -Wextra,b9c00edeb489cb22394709e50369aa89e4a28541
+core-smoke,72,core-072,dense_output,Rabin-Karp,4775309030780252798,byte,1000,1,1,257,9,2200,1000,"g++.exe (Rev7, Built by MSYS2 project) 16.2.0",-std=c++17 -O2 -Wall -Wextra,b9c00edeb489cb22394709e50369aa89e4a28541
+core-smoke,88,core-088,dna,KMP,4921943319882248758,byte,1048576,8,4,,9,4175800,20,"g++.exe (Rev7, Built by MSYS2 project) 16.2.0",-std=c++17 -O2 -Wall -Wextra,b9c00edeb489cb22394709e50369aa89e4a28541
+core-smoke,88,core-088,dna,Naive,4921943319882248758,byte,1048576,8,4,,9,3125600,20,"g++.exe (Rev7, Built by MSYS2 project) 16.2.0",-std=c++17 -O2 -Wall -Wextra,b9c00edeb489cb22394709e50369aa89e4a28541
+core-smoke,88,core-088,dna,Rabin-Karp,4921943319882248758,byte,1048576,8,4,257,9,1377400,20,"g++.exe (Rev7, Built by MSYS2 project) 16.2.0",-std=c++17 -O2 -Wall -Wextra,b9c00edeb489cb22394709e50369aa89e4a28541

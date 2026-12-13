@@ -1,0 +1,6 @@
+suite,cell_id,input_case_id,hash_candidate_count,false_collision_count,verification_symbol_comparisons,match_count
+core-smoke,0,core-000,0,0,0,0
+core-smoke,48,core-048,1,0,32,1
+core-smoke,60,core-060,0,0,0,0
+core-smoke,72,core-072,1000,0,1000,1000
+core-smoke,88,core-088,20,0,160,20

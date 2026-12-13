@@ -1,0 +1,18 @@
+suite=core-smoke
+cells=5
+warmups_per_algorithm_per_cell=1
+measured_runs_per_algorithm_per_cell=9
+median=sorted_sample_index_4_of_9
+timer=std::chrono::steady_clock
+compiler=g++.exe (Rev7, Built by MSYS2 project) 16.2.0
+build_flags=-std=c++17 -O2 -Wall -Wextra
+commit_sha=b9c00edeb489cb22394709e50369aa89e4a28541
+os=Microsoft Windows 10.0.26200
+cpu=unavailable
+cell_seed_rule=0x42454E43485F3236 + cell_id; DNA uses 0x444E415F32303236 + DNA ordinal
+algorithm_order=rotating by measured run index; warm-up order KMP,Naive,Rabin-Karp
+timed_region=complete search call including preprocessing and result vector construction
+input_generation_and_csv_io=outside timed region
+result_checksum=consumed after timer; sink prevents dead-code elimination
+validation=all outputs checked against Naive before and after each timing call
+rabin_karp_diagnostics=separate untimed pass

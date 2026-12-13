@@ -1,24 +1,29 @@
 # Kế hoạch kiểm thử
 
-**Ngày cập nhật:** 12/12/2026<br>
-**Trạng thái:** Baseline và Week 2 Phase 1 correctness suites đã chạy; timing benchmark chưa chạy
+**Ngày cập nhật:** 13/12/2026<br>
+**Trạng thái:** Phase 2 correctness, generator/schema tests và smoke benchmark đã chạy; toàn bộ 93 timing cells chưa chạy
 
-## Week 2 Phase 1 — kết quả đã chạy
+## Week 2 Phase 2 — kết quả đã chạy
 
-Toolchain MSYS2 UCRT64, GCC 16.2.0, target `x86_64-w64-mingw32`; flags `-std=c++17 -O2 -Wall -Wextra`. Chạy bằng `tools/week2/build.ps1` từ repository root; stdout đầy đủ tại [core validation evidence](evidence/week-2/core-validation-2026-12-12.txt).
+Toolchain MSYS2 UCRT64, GCC 16.2.0, target `x86_64-w64-mingw32`; flags `-std=c++17 -O2 -Wall -Wextra`. Chạy bằng `tools/week2/build.ps1` từ repository root; log Phase 2, seeds, command và giới hạn nằm ở [validation evidence](evidence/week-2/phase2-validation-2026-12-13.txt).
 
 | Suite | Kết quả |
 |---|---|
 | Original baseline automated tests | 17/17 PASS. |
-| Baseline benchmark-validation | 5/5 PASS; đây là I/O validation, không phải timing. |
-| Week 2 fixed inputs | 17 cases PASS trên KMP/Naive/Rabin-Karp, gồm high-bit bytes, embedded NUL, empty-pattern, overlaps, Week 1 trace và hai adversarial inputs. |
-| Collision seam | True candidate được trả; forced false collision giữa `ab`/`ba` (base 1) được xác minh rồi loại. Stats: 1 candidate, 1 false collision, 1 byte comparison cho false candidate. |
-| Random differential | 10.000 cases PASS; seed `0x4B4D505F32303236`; text length 0..500, pattern 0..200, alphabet `{a,b,c,d}`; KMP và Rabin-Karp vectors đối chiếu với Naive. |
-| LPS properties | 10.000 patterns PASS; seed `0x50495F50524F5031`; length 0..200; so với brute-force border oracle, bounds và failure-link descent. |
+| Baseline benchmark-validation | 5/5 PASS; correctness validation, không phải timing. |
+| Week 2 fixed inputs | 18/18 PASS trên KMP/Naive/Rabin-Karp; gồm byte 0..255, high-bit, embedded NUL, empty-pattern, overlaps, Week 1 trace và adversarial cases. |
+| Week 1 prefix assertion | `buildLPS("abacab") == {0,0,1,0,1,2}` PASS độc lập với search position assertions. |
+| Collision seam | 4/4 assertions PASS; có collision ban đầu, collision sau rolling slide, và true match + false collision trên cùng input. Mixed case: 2 candidates, 1 false collision, 3 verification comparisons, match `[3]`. |
+| Original random differential | 10.000/10.000 inputs PASS; seed `0x4B4D505F32303236`; text 0..500, pattern 0..200, alphabet `{a,b,c,d}`; KMP/RK so với Naive. |
+| Match-rich differential riêng | 10.000/10.000 inputs PASS; seed `0x4D41544348524943`; 8 kịch bản, mỗi kịch bản 1.250 inputs: pattern lấy từ text, multi-plant, repetitive, alphabet sizes, byte range, embedded NUL, overlap, guaranteed negative. |
+| LPS properties | 10.000/10.000 patterns PASS; seed `0x50495F50524F5031`; length 0..200; brute-force border oracle, bounds và failure-link descent. |
+| Core groups | 26/26 PASS (18 fixed, 1 LPS trace, 4 collision assertions, và 3 seeded suite groups). Summary in số input thực tế đã chạy, kể cả nếu suite dừng sớm. |
+| Benchmark generator/tests | 2/2 groups PASS; counts 48/12/12/16/5, deterministic generation, exact median, CSV schema/escaping và output agreement. |
+| Smoke CSV consistency | 5 cells, 135 raw rows, 15 summary rows, 5 diagnostic rows; median đối chiếu sample thứ 5 trong raw 9 runs. |
 
-Tổng test program mới in `21/21 groups` (17 fixed, 2 collision assertions, 1 differential group, 1 LPS group). Inputs sinh ngẫu nhiên chỉ dùng trong các seeded suites. Không chạy timing cells.
+Smoke timing có 1 warm-up và 9 measured runs trên mỗi algorithm/cell; timer chỉ bọc search call. Kết quả không đủ rộng để kết luận performance; chưa chạy toàn bộ 93 cells hay 600-case research suite.
 
-ASan/UBSan được thử bằng cùng GCC nhưng linker không tìm thấy `-lasan` và `-lubsan`; sanitizer binary không được tạo/chạy. Đây là giới hạn toolchain hiện tại, không phải PASS sanitizer.
+Sanitizer status được ghi riêng trong evidence. Thiếu compiler/runtime khác thì ASan/UBSan được đánh dấu unavailable, không tính là PASS.
 
 ## Kết quả baseline thực tế
 
@@ -38,7 +43,7 @@ Compiler banner, command và stdout nằm trong [baseline-validation-2026-12-10.
 
 ## Kế hoạch test mở rộng ghi từ Week 1
 
-Các tiêu chí dưới đây được đặt ra trước khi Week 2 mở. Tình trạng đã thực hiện của differential/LPS/collision/edge suites được ghi trong mục kết quả Phase 1 ở đầu tài liệu; phần benchmark lớn/corpus vẫn còn là kế hoạch.
+Các tiêu chí dưới đây được đặt ra trước khi Week 2 mở. Tình trạng đã chạy của differential/LPS/collision/edge suites được ghi trong mục kết quả Phase 2 ở đầu tài liệu; benchmark toàn ma trận và research reproduction vẫn còn là kế hoạch.
 
 ### Differential oracle
 
@@ -63,7 +68,7 @@ Các tiêu chí dưới đây được đặt ra trước khi Week 2 mở. Tình
 
 - Giữ các baseline edge tests; bổ sung trace `abacab` và ví dụ overlap.
 - Dùng `a^n` với pattern dài gần n kết thúc `b` để xem Naive worst case, và `a^n`/`a^m` để kiểm tra output dày.
-- Kích thước lớn và corpus thuộc kế hoạch Week 3/4, không được gán kết quả trước khi chạy thật.
+- Full 93-cell timing matrix và 600-case research reproduction thuộc Phase 3, chưa chạy. Smoke hiện có một DNA-style input 1 MiB (pattern 8 bytes); không suy rộng smoke thành đủ 5 pattern lengths của kế hoạch corpus.
 
 ## Báo cáo kết quả
 

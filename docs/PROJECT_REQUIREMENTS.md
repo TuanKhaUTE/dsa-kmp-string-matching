@@ -1,7 +1,7 @@
 # Yêu cầu và phạm vi đồ án
 
-**Cập nhật:** 12/12/2026<br>
-**Giai đoạn:** Week 1 được duyệt theo phản hồi sinh viên cung cấp; Week 2 Phase 1 đang thực hiện
+**Cập nhật:** 13/12/2026<br>
+**Giai đoạn:** Week 1 được duyệt theo phản hồi sinh viên cung cấp; Week 2 Phase 1 và Phase 2 technical artifacts đã hoàn tất; Phase 3 chưa bắt đầu
 
 Tài liệu này ghi yêu cầu R1-R6 theo brief do em cung cấp và đối chiếu với baseline đã xác minh. “Có trong baseline” nghĩa là source kế thừa có chức năng đó, không có nghĩa là Kha đã tự triển khai hoặc đã hoàn thành yêu cầu cuối kỳ.
 
@@ -31,12 +31,12 @@ Tài liệu này ghi yêu cầu R1-R6 theo brief do em cung cấp và đối chi
 
 | Mã | Yêu cầu | Tình trạng baseline / bằng chứng còn cần |
 |---|---|---|
-| R1 | KMP tìm mọi vị trí kể cả overlap; phân tích `O(n+m+occ)`; đối chiếu oracle độc lập và random cases có thống kê thực tế. | Source KMP/Naive kế thừa giữ nguyên; original suite 17/17; trace permanent tests có trong Week 2 core suite; 10.000 differential cases PASS với seed trong [evidence](evidence/week-2/core-validation-2026-12-12.txt). |
-| R2 | So sánh KMP với Naive trên random và adversarial data; phân tích khi nào mỗi thuật toán nhanh/chậm. | Source benchmark/counter và dữ liệu lịch sử kế thừa có; lần audit này không chạy timing. Kha cần có benchmark mới, raw CSV, seed, median và phân tích riêng trong Week 3. |
-| R3 | Rabin-Karp dùng rolling 64-bit hoặc double hash; xác minh symbol thật khi hash trùng; so sánh cả ba; median từ ít nhất 5 lượt mỗi cell. | Baseline không có Rabin-Karp; Phase 1 thêm C++17 `RabinKarpSearch`, rolling `uint64_t`, unsigned-byte verification và forced-collision seam. Correctness tests PASS; benchmark/median còn thuộc phase sau. |
-| R4 | Prefix property tests trên mẫu tối đa 200; mọi failure-link giảm nghiêm ngặt đến 0. | 10.000 LPS patterns độ dài 0..200 đã PASS với brute-force border oracle và failure-link checks; seed/output nằm trong evidence Week 2. |
+| R1 | KMP tìm mọi vị trí kể cả overlap; phân tích `O(n+m+occ)`; đối chiếu oracle độc lập và random cases có thống kê thực tế. | Source KMP/Naive kế thừa giữ nguyên; original suite 17/17; trace assertions permanent; 10.000 original + 10.000 match-rich differential cases PASS với seeds trong [Phase 2 evidence](evidence/week-2/phase2-validation-2026-12-13.txt). |
+| R2 | So sánh KMP với Naive trên random và adversarial data; phân tích khi nào mỗi thuật toán nhanh/chậm. | Harness KMP/Naive/RK và 93-cell generator có; smoke 5 cells đã đo. Full 93-cell raw CSV/median và phân tích thuộc Phase 3 Week 2, chưa thực hiện. |
+| R3 | Rabin-Karp dùng rolling 64-bit hoặc double hash; xác minh symbol thật khi hash trùng; so sánh cả ba; median từ ít nhất 5 lượt mỗi cell. | Phase 1 implementation giữ nguyên; Phase 2 benchmark runner có 1 warm-up/9 runs, raw/summary CSV và diagnostic pass riêng; smoke evidence có, full benchmark còn chờ. |
+| R4 | Prefix property tests trên mẫu tối đa 200; mọi failure-link giảm nghiêm ngặt đến 0. | 10.000 LPS patterns độ dài 0..200 PASS với brute-force border oracle/failure-link checks; seed/output ở [Phase 2 evidence](evidence/week-2/phase2-validation-2026-12-13.txt). |
 | R5 | Đọc nguồn KMP và bài thực nghiệm; tự tái lập một claim định lượng; cite và nêu khác biệt thư mục. | Tài liệu/citations của nhóm trước có; không có bằng chứng Kha tự đọc hoặc tái lập. Ghi chú và phép tái lập của Kha còn chờ. |
-| R6 | Corpus thực tế khoảng 1 MB hoặc DNA-style; tối thiểu 5 pattern với độ dài khác nhau; ghi thời gian thật. | Baseline có natural-text benchmark history; audit này chưa xác nhận lần chạy 1 MiB/5 pattern. Thực hiện và lưu evidence trong Week 3/4. |
+| R6 | Corpus thực tế khoảng 1 MB hoặc DNA-style; tối thiểu 5 pattern với độ dài khác nhau; ghi thời gian thật. | Generator/ smoke có một DNA cell 1 MiB với pattern 8 bytes; đủ 5 pattern lengths trong full benchmark vẫn chưa chạy. Không thay dữ liệu historical. |
 
 ## Yêu cầu bổ sung
 

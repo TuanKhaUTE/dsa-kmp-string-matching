@@ -1,11 +1,12 @@
-# Week 2 work log — Phase 1
+# Week 2 work log — Phases 1–2
 
-**Ngày ghi:** 12/12/2026<br>
+**Ngày ghi:** 13/12/2026<br>
 **Deadline Week 2 theo brief sinh viên cung cấp:** 18/12/2026
 
 | Date | Task | Actual student time | AI/tool execution time | Evidence / commit | Notes |
 |---|---|---|---|---|---|
 | 2026-12-12 | Xác minh remote, đọc rubric/tài liệu và chạy baseline trước thay đổi | Chưa được sinh viên cung cấp; không ước lượng | Không đo tổng thời gian riêng | [Pre-change validation](../../evidence/week-2/pre-change-validation-2026-12-12.txt) | GitHub API read-only báo Public; fetch main khớp local tại `0b077ae` trước thay đổi. Baseline 17/17 và benchmark-validation 5/5. |
 | 2026-12-12 | Viết tests trước, triển khai Rabin-Karp, thêm test cố định/differential/LPS, viết build script và complexity draft | Chưa được sinh viên cung cấp; không ước lượng | Một lượt build+run core đo bởi tool runtime: 6.927 giây; lượt script cuối chạy cả ba suites đo bằng .NET Stopwatch: 7.937 giây; không đo tổng phiên | [Core validation](../../evidence/week-2/core-validation-2026-12-12.txt); `src/rabin_karp.cpp`; [complexity draft](COMPLEXITY_ANALYSIS.md); code commit [`64cd4a1`](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/64cd4a1476b871c08f34782a49d5d65f5f468676) | Lần compile test-first đầu tiên link nhầm hai chương trình có `main`, linker báo multiple definition; đã tách original test executable khỏi core executable; lần compile đỏ tiếp theo xác nhận thiếu RK, sau đó test xanh. ASan/UBSan link libraries không có trong toolchain. |
+| 2026-12-13 | Mở rộng differential/LPS/collision checks; xây dựng generator, KMP/Naive/Rabin-Karp runner và kiểm tra CSV; chạy smoke 5 cells | Chưa được sinh viên cung cấp; không ước lượng | Build script tự đo 22.236 giây cho compile + test + smoke; đây không phải tổng thời gian phiên hoặc giờ sinh viên | [Phase 2 validation](../../evidence/week-2/phase2-validation-2026-12-13.txt); [smoke CSV](../../evidence/week-2/benchmark-smoke/); code commits `5ac5c00`, `cc785ba`, `b9c00ed` | Baseline 17/17 + validation 5/5; core 26/26 groups, 10k+10k differential, 10k LPS patterns; generator tests 2/2; smoke output 135 raw, 15 summary, 5 diagnostics. ASan/UBSan unavailable vì thiếu GCC runtime và compiler thay thế. Full 93 cells/research reproduction chưa chạy. |
 
 Thời gian agent/tool không được cộng vào 8 giờ làm việc của sinh viên. Sinh viên cần tự ghi actual time của mình và xác nhận nội dung báo cáo. Không có bằng chứng sinh viên đã làm teach-back, independent review hoặc bảo vệ trong phiên này.

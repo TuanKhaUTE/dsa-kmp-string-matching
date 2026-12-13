@@ -1,0 +1,99 @@
+Week 2 Phase 2 validation
+Date: 2026-12-13 (Asia/Jakarta)
+Code HEAD before validation: b9c00edeb489cb22394709e50369aa89e4a28541
+Compiler: g++.exe (Rev7, Built by MSYS2 project) 16.2.0
+Command: .\tools\week2\build.ps1 -Compiler "D:\School\DSA\dsa-kmp-string-matching\tmp\msys2-toolchain\msys64\ucrt64\bin\g++.exe" -BenchmarkOutputDirectory docs/evidence/week-2/benchmark-smoke
+Scope: baseline suites, Week 2 core tests, benchmark generator/output checks, five representative smoke cells only.
+Limitations: 93-cell timing matrix, research reproduction, and DNA corpus full experiment were not run. Sanitizer unavailable: GCC link failed because -lasan and -lubsan are not installed; clang++/MSVC and sanitizer runtimes were unavailable.
+Human verification: not claimed. Student hours: not provided.
+--- actual build and smoke output ---
+Transcript note: baseline prints a trailing space for the empty-pattern LPS label; the exact-output transcript displays that line as [PASS] LPS: <empty pattern>.
+=== Build original baseline tests ===
+=== Run original baseline tests ===
+[PASS] Basic match
+[PASS] Overlapping matches
+[PASS] No match
+[PASS] Pattern longer than text
+[PASS] Exact match
+[PASS] Empty text
+[PASS] Empty pattern
+[PASS] Single character pattern
+[PASS] Multiple matches
+[PASS] Overlapping pattern
+[PASS] Both empty
+[PASS] Single character not found
+
+--- LPS Tests ---
+[PASS] LPS: ABABAC
+[PASS] LPS: AAAA
+[PASS] LPS: ABCDE
+[PASS] LPS: AABAACAABAA
+[PASS] LPS: <empty pattern>
+
+Tests passed: 17/17
+=== Build baseline benchmark validation ===
+=== Run baseline benchmark validation (not timing) ===
+[PASS] Natural small
+[PASS] Natural repeated
+[PASS] Adversarial no match
+[PASS] Adversarial overlap
+[PASS] Pattern absent
+
+Validation passed: 5/5
+=== Build Week 2 core tests ===
+=== Run Week 2 core tests ===
+[PASS] Basic match
+[PASS] No match
+[PASS] Exact match
+[PASS] Multiple matches
+[PASS] Overlapping matches
+[PASS] Empty text
+[PASS] Empty pattern
+[PASS] Both empty
+[PASS] Pattern longer than text
+[PASS] Single-character pattern
+[PASS] Repeated-prefix input
+[PASS] High-bit byte values
+[PASS] Full byte range
+[PASS] Embedded null bytes
+[PASS] Week 1 hand trace
+[PASS] Week 1 overlap trace
+[PASS] Adversarial repeated-prefix mismatch
+[PASS] Adversarial dense output
+[PASS] Week 1 prefix function trace abacab
+[PASS] True hash candidate is verified and returned
+[PASS] Forced false collision is rejected by production verifier
+[PASS] False collision is found after a rolling-hash slide
+[PASS] True match and false collision share one input with exact counters
+[PASS] Random differential: executed=10000 seed=0x4b4d505f32303236
+[PASS] Match-rich differential: executed=10000 seed=0x4d41544348524943 scenarios(pattern-from-text, planted, repetitive, alphabets, full-byte, embedded-NUL, overlap, negative)=1250,1250,1250,1250,1250,1250,1250,1250
+[PASS] LPS properties: executed=10000 patterns, length 0..200, seed=0x50495f50524f5031
+
+Week 2 core checks passed: 26/26 groups; fixed_cases=18 collision_assertions=4 differential_cases_executed=10000 match_rich_cases_executed=10000 LPS_patterns_executed=10000
+=== Build Week 2 benchmark generator/tests ===
+=== Run Week 2 benchmark generator/tests ===
+[PASS] Generator creates 93 deterministic cells (48/12/12/16/5) and smoke-cell outputs agree across all algorithms
+[PASS] Exact median, raw/summary/diagnostic CSV schemas, and escaping
+Week 2 benchmark unit checks passed: 2/2 groups
+=== Build three-algorithm benchmark runner ===
+=== Run representative Phase 2 benchmark smoke ===
+[PASS] core-000 random KMP median_ns=1900 matches=0
+[PASS] core-000 random Naive median_ns=1000 matches=0
+[PASS] core-000 random Rabin-Karp median_ns=1300 matches=0
+[PASS] core-048 near_worst_case KMP median_ns=2500 matches=1
+[PASS] core-048 near_worst_case Naive median_ns=7900 matches=1
+[PASS] core-048 near_worst_case Rabin-Karp median_ns=1300 matches=1
+[PASS] core-060 repeated_prefix_no_match KMP median_ns=2300 matches=0
+[PASS] core-060 repeated_prefix_no_match Naive median_ns=7700 matches=0
+[PASS] core-060 repeated_prefix_no_match Rabin-Karp median_ns=1200 matches=0
+[PASS] core-072 dense_output KMP median_ns=2800 matches=1000
+[PASS] core-072 dense_output Naive median_ns=2000 matches=1000
+[PASS] core-072 dense_output Rabin-Karp median_ns=2200 matches=1000
+[PASS] core-088 dna KMP median_ns=4175800 matches=20
+[PASS] core-088 dna Naive median_ns=3125600 matches=20
+[PASS] core-088 dna Rabin-Karp median_ns=1377400 matches=20
+Benchmark core-smoke PASS: cells=5 raw_rows=135 summary_rows=15 diagnostics_rows=5 sink=8527214702225449727
+=== Validate smoke CSV outputs ===
+[PASS] Smoke CSV consistency: cells=5 raw_rows=135 summary_rows=15 diagnostic_rows=5 medians match raw run 5-of-9
+All Phase 2 validation suites passed; only representative smoke cells ran.
+BUILD_TOTAL_ELAPSED_MS=22236
