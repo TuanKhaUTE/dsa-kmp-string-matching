@@ -1,0 +1,134 @@
+WEEK 2 PROGRESS REPORT
+COURSE NAME: DATA STRUCTURES & ALGORITHMS
+KNUTH–MORRIS–PRATT STRING MATCHING
+
+Sinh viên: Trần Tuấn Kha – 23110028
+GVHD: Huỳnh Xuân Phụng
+Ngày: 14/12/2026
+Repository: https://github.com/TuanKhaUTE/dsa-kmp-string-matching (Public)
+
+1. PHẢN HỒI WEEK 1 VÀ MỤC TIÊU
+
+Theo thông tin em báo lại, Week 1 được thầy duyệt ngày 11/12/2026; email/portal gốc không được mở lại để xác minh độc lập. Nội dung feedback trong lịch sử trao đổi em cung cấp nhắc ba thuật toán KMP, Naive, Rabin–Karp; ma trận 93 cells; phương án symbol-level cho alphabet 320; commit theo từng phần; và tự ghi ít nhất 8 giờ mỗi tuần. Đây là yêu cầu được ghi lại, không phải xác nhận em đã làm đủ 8 giờ.
+
+Mục tiêu Week 2 là bổ sung Rabin–Karp, giữ nguyên baseline KMP/Naive và lịch sử nhóm trước, tăng automated tests, chạy full core benchmark 93 cells và lưu evidence tái lập. Các artifact kỹ thuật đã có; actual student time, reflection cá nhân và teach-back vẫn chờ em.
+
+2. PHẦN CODE MỚI VÀ HỢP ĐỒNG API
+
+KMP và Naive là source kế thừa trong baseline/; em không nhận công viết chúng. Rabin–Karp mới nằm tại:
+https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/src/rabin_karp.cpp
+
+Implementation dùng `uint64_t` polynomial hash modulo 2^64, base 257; byte được đổi qua `unsigned char` rồi cộng 1. Hash equality chỉ tạo candidate; mọi candidate được so byte-by-byte trước khi trả. Hợp đồng giữ theo baseline: `std::string` vào, `std::vector<int>` byte offsets 0-based tăng dần; có overlap; pattern rỗng hoặc dài hơn text trả vector rỗng. API `int` chưa xác nhận an toàn nếu length/offset vượt `INT_MAX`.
+
+3. WALKTHROUGH VÀ COMPLEXITY
+
+`buildLPS`: trước index i, `len` là border proper dài nhất của prefix pattern[0..i). Khi mismatch, `lps[len-1]` là failure link nhỏ hơn len; i không lùi. `KMPSearch`: ở đầu vòng, `text[i-j..i)` bằng `pattern[0..j)`. Fallback giữ i, cập nhật j bằng LPS; sau match source đặt j=lps[m-1] để giữ khả năng tìm overlap.
+
+Source KMP thực tế có `==` và có thể chạy tiếp `!=` trong cùng vòng. Nếu so sánh đầu mismatch, cặp ký tự có thể bị kiểm tra lại; nếu bằng nhau thì điều kiện sau có thể so byte kế tiếp. Gọi q là số vòng: mỗi vòng hoặc tăng i, hoặc khi i không tăng thì giảm j nghiêm ngặt. Số vòng không quá 2n; mỗi vòng tối đa hai phép so sánh ký tự. Cận bảo thủ khớp source là 4n operator evaluations, không khẳng định 2n comparisons. Tổng KMP `O(n+m+occ)`, auxiliary `O(m)`, output `O(occ)`.
+
+Naive Search thử mọi vị trí và có worst case `O((n-m+1)m)`, thường viết `O(nm)` khi n>=m.
+
+Rabin–Karp có `occ` true matches và `c` false hash-collision candidates. Rolling scan/hash là `O(n+m)`; xác minh match thật `O(m*occ)`; xác minh false candidates `O(m*c)`. Vì vậy `T=O(n+m+m*occ+m*c)`, worst case `O(nm)`. Với phân bố input được nêu rõ và `occ` cố định (hoặc đã điều kiện hóa), `E[T]=O(n+m+m*occ+m*E[c])`. Nếu `occ` ngẫu nhiên: `E[T]=O(n+m+m*E[occ]+m*E[c])`. Muốn rút gọn thành `O(n+m+E[occ])`, cần điều kiện cho cả hai verification terms: `m*E[occ]=O(n+E[occ])` và `m*E[c]=O(n+E[occ])`. Base 257 cố định không tự đảm bảo expected-linear time.
+
+Chi tiết invariant/proof: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/docs/reports/week-2/COMPLEXITY_ANALYSIS.md
+
+4. TEST OUTPUT THỰC TẾ
+
+G++ 16.2.0, MSYS2 UCRT64, `-std=c++17 -O2 -Wall -Wextra`:
+- Baseline tests kế thừa: 17/17 PASS.
+- Baseline benchmark-validation (correctness, không timing): 5/5 PASS.
+- Week 2 core: 26/26 groups PASS; 18 fixed cases, 4 collision assertions.
+- Differential: 10,000 random + 10,000 match-rich inputs PASS.
+- LPS properties: 10,000 patterns, length 0–200 PASS.
+- Benchmark generator/CSV tests: 2/2 groups PASS.
+- Full CSV validation: 93 cells, 2,511 raw rows, 279 medians, 93 diagnostics, 93 manifest rows; 8/8 corruption cases bị từ chối.
+- ASan/UBSan unavailable vì thiếu GCC `-lasan`/`-lubsan` và compiler/runtime thay thế. Đây không phải PASS.
+
+Week 1 trace được test lại: `abacababcabacab` / `abacab`, LPS `[0,0,1,0,1,2]`, matches `[0,9]`; overlap `aaaaa` / `aaa` trả `[0,1,2]`. Automated output là kết quả tool, không thay teach-back của em.
+Validation log: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/f7b4e06d1ca7e6683258a197e5fd1b70e78e94d7/docs/evidence/week-2/phase3-validation-2026-12-14.txt
+
+5. FULL 93-CELL BENCHMARK
+
+Ma trận: 48 random, 12 near-worst-case, 12 repeated-prefix/no-match, 16 dense-output, 5 DNA. Mỗi thuật toán/cell có một warm-up và 9 timing runs; median từ 9 raw values. Tổng 2,511 raw rows, 279 medians. Timer bao trùm search, preprocessing và output-vector construction; input generation/oracle/CSV/diagnostics ngoài timer; không bỏ outlier.
+
+Môi trường: MSYS2 UCRT64 G++ 16.2.0; C++17; `-O2 -Wall -Wextra`; Windows 10.0.26200; Intel Core i5-12450H; AC online. Source benchmark SHA `14fe399f1f1866e8c180733c60a20bea60c11bef`. Chạy xong build+regression+benchmark+CSV validation trong 68.342 giây theo tool Stopwatch; đây không phải student time hay riêng benchmark time.
+
+Median của cell medians (ns):
+Family | Cells | KMP | Naive | Rabin–Karp
+Random | 48 | 135,500 | 87,700 | 169,900
+Near-worst-case | 12 | 318,850 | 2,615,650 | 173,550
+Repeated-prefix/no-match | 12 | 392,050 | 4,879,500 | 355,100
+Dense-output | 16 | 569,550 | 1,394,100 | 1,543,400
+DNA | 5 | 5,342,400 | 4,227,700 | 2,850,900
+
+KMP median thấp hơn Naive ở 39/93 cells; Naive thấp hơn ở 54/93. Median thấp nhất duy nhất: KMP 15, Naive 37, Rabin–Karp 41 cells. KMP thắng 12/12 near-worst và 12/12 repeated-prefix; Naive thắng 48/48 random. Đây là kết quả trên một máy và bộ input này.
+
+Chart: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/f7b4e06d1ca7e6683258a197e5fd1b70e78e94d7/docs/evidence/week-2/benchmark-full/benchmark_analysis.png
+Raw: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/f7b4e06d1ca7e6683258a197e5fd1b70e78e94d7/docs/evidence/week-2/benchmark-full/raw.csv
+Medians: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/f7b4e06d1ca7e6683258a197e5fd1b70e78e94d7/docs/evidence/week-2/benchmark-full/summary.csv
+Diagnostics: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/f7b4e06d1ca7e6683258a197e5fd1b70e78e94d7/docs/evidence/week-2/benchmark-full/rabin_karp_diagnostics.csv
+Manifest/metadata: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/tree/f7b4e06d1ca7e6683258a197e5fd1b70e78e94d7/docs/evidence/week-2/benchmark-full
+
+DNA: năm pattern lengths 8,16,32,64,128 bytes dùng chung corpus text 1 MiB, FNV-1a `d14fdf4fe58ff048`; lần chạy ghi nhận số matches 20,1,1,1,1. Rabin–Karp nhanh nhất ở năm sample này; một corpus không đủ để khái quát. Diagnostics tổng cộng 5,091,397 candidates, 5,091,397 true matches, 0 false collisions observed, 215,071,040 verification comparisons. Dense output chiếm 5,091,340 matches và 215,067,784 comparisons, thể hiện `O(m*occ)`. Forced collision tests vẫn cần thiết và đã PASS.
+
+Giới hạn: `std::uniform_int_distribution` có thể sinh dãy khác trên thư viện chuẩn khác; manifest checksums nhận diện inputs lần này; FNV-1a không mật mã. Core input byte alphabet tối đa 256. Research reproduction 600 cases và alphabet 320 chưa chạy; cần `uint16_t` symbol kernel.
+
+6. VẤN ĐỀ VÀ CÁCH SỬA
+
+- DNA generator bản đầu tạo corpus riêng cho từng pattern, không dùng chung 1 MiB text. Test mới fail, generator được sửa để chèn đủ 5 patterns vào cùng corpus; kiểm tra checksum chung và offset bằng oracle đều PASS.
+- CSV validator bản đầu chấp nhận KMP match count sai nếu raw/summary KMP tự nhất quán. Một file mutation có chủ đích tái hiện lỗi. Validator được tăng cường kiểm tra đồng thuận giữa ba algorithms và các identity fields; 8 corruption cases bị từ chối.
+- ASan/UBSan không build được do thiếu runtime; ghi unavailable, không PASS.
+
+Hai lỗi đầu thuộc AI/tool-created generator/validator flow; phát hiện bằng test âm do tool tạo, không khẳng định em tự phát hiện.
+
+7. SYLLABUS / RUBRIC MAPPING
+
+Rubric mục 3.1 cần core routine, test tái hiện Week1 hand trace, complexity draft, một AI output sai/thiếu và cách phát hiện, cùng teach-back riêng. Mục 3.2 chấm A1 evidence, A2 own-words/teach-back, A3 critical AI use, A4 syllabus link, A5 report completeness. Appendix A Project 17 là KMP matching/String Algorithms: prefix function, `O(n+m)`, Naive worst-case `O(nm)`, family STRING.
+
+A1 evidence: code/test/benchmark commits và raw artifacts có. A2: em còn phải tự giải thích invariants, derivation và live modification không gợi ý. A3: AI log có prompt/output/corrections/tool checks; reflection riêng của em còn chờ. A4: mapping theo Appendix A rubric; chưa đối chiếu syllabus chính thức vì chưa có bản syllabus. A5: report, portal, AI declaration và evidence links đã chuẩn bị; em cần đọc lại trước khi nộp. B1-B4 có correctness, code/analysis, experiments và incremental history; không suy ra điểm.
+
+8. WORK LOG / HUMAN VERIFICATION
+
+Actual student hours: chưa được em cung cấp; không ước lượng từ tool time. Script run times: Phase 1 7.937 giây, Phase 2 22.236 giây, Phase 3 build+full validation 68.342 giây; đây chỉ là tool execution. Không có bằng chứng em đã hoàn tất independent teach-back, oral defense, review code/complexity độc lập hoặc reflection cá nhân. ChatGPT review 2,511 raw/279 medians/93 diagnostics là nội dung em báo lại; không có bản trao đổi ChatGPT để em xác minh lại trong closeout này.
+
+Work log: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/docs/reports/week-2/WORK_LOG.md
+AI log: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/AI_USAGE_LOG.md
+AI declaration fields: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/WEEK2_AI_DECLARATION.txt
+Week 2 report: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/docs/reports/week-2/REPORT.md
+Word report: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/docs/reports/week-2/DSA_Week2_ProgressReport_KMP.docx
+
+9. WEEK 3 — KẾ HOẠCH, CHƯA TRIỂN KHAI
+
+Tái lập 600 research cases; thiết kế và test kernel symbol-level `uint16_t` cho alphabet 320; kiểm chứng quantitative claim theo paper và dữ liệu; chạy một optimization before/after với protocol giữ nguyên; so sánh empirical results với lý thuyết. Không có Week 3 implementation hoặc experiment trong hồ sơ này.
+Plan: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/docs/reports/week-2/WEEK3_PLAN.md
+
+10. WEEK 2 COMMITS (13 commits)
+
+64cd4a1476b871c08f34782a49d5d65f5f468676 — feat: implement verified Rabin-Karp search
+https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/64cd4a1476b871c08f34782a49d5d65f5f468676
+8c58d789b15a20cfeeccec17cb681c22409d2a41 — docs: record Week 2 Phase 1 validation
+https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/8c58d789b15a20cfeeccec17cb681c22409d2a41
+fc8b0784dadab4cf00a9d56c1267d920e01f24ee — docs: correct Phase 1 commit reference
+https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/fc8b0784dadab4cf00a9d56c1267d920e01f24ee
+5ac5c0089af4529c73d490531c5ef976fc5d3b33 — test: expand KMP and Rabin-Karp coverage
+https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/5ac5c0089af4529c73d490531c5ef976fc5d3b33
+cc785ba5927a7b1f7bd423f1026eeea220a23d6b — feat: implement reproducible benchmark generator
+https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/cc785ba5927a7b1f7bd423f1026eeea220a23d6b
+b9c00edeb489cb22394709e50369aa89e4a28541 — feat: add three-algorithm benchmark runner
+https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/b9c00edeb489cb22394709e50369aa89e4a28541
+2817cdc7e1124dff8b0d9df4f449a134363b46e2 — docs: record Week 2 Phase 2 validation
+https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/2817cdc7e1124dff8b0d9df4f449a134363b46e2
+d47032350995068e7fdbd82ed3d97f537100f5ac — docs: record Phase 2 remote verification
+https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/d47032350995068e7fdbd82ed3d97f537100f5ac
+14fe399f1f1866e8c180733c60a20bea60c11bef — feat: strengthen full benchmark inputs and validation
+https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/14fe399f1f1866e8c180733c60a20bea60c11bef
+49f4ed78115c924ba89c6b7fb87860af5ac8379c — perf: record full Week 2 benchmark results
+https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/49f4ed78115c924ba89c6b7fb87860af5ac8379c
+c8ea98752c022418d030befe997c436d89c1569e — docs: analyze full Week 2 benchmark
+https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/c8ea98752c022418d030befe997c436d89c1569e
+d1ea7c2a3dfceff674a2afd1e9fa470918f65cdd — docs: sync Week 2 Phase 3 records
+https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/d1ea7c2a3dfceff674a2afd1e9fa470918f65cdd
+f7b4e06d1ca7e6683258a197e5fd1b70e78e94d7 — docs: record Phase 3 push verification
+https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/f7b4e06d1ca7e6683258a197e5fd1b70e78e94d7
+
+Repo history trước closeout được giữ nguyên; không force-push hoặc sửa baseline. Week 3 chưa bắt đầu.

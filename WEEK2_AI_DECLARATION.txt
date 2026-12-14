@@ -1,0 +1,25 @@
+AI DECLARATION — WEEK 2
+
+AI TOOL(S)
+Codex desktop (coding agent, GPT-6 runtime); ChatGPT review was reported by the student. PowerShell, Git, Python and G++ were used as tools to edit/inspect files and execute tests/benchmarks. Exact Codex build number was not exposed.
+
+MODEL / VERSION
+Codex runtime: GPT-6; exact build unavailable. The ChatGPT model/version for the reported independent benchmark review was not supplied. Do not infer a version.
+
+PROMPT(S)
+The student requested Week 2 Phase 1–3 implementation and test expansion, full 93-cell benchmark, final technical review against rubric sections 3.1 and 3.2, complexity correction, report and portal preparation, and a Week 3 plan only. The student also reported ChatGPT’s review of the 2,511 raw timing rows, 279 medians and 93 diagnostics. That review is recorded as student-reported input; the underlying ChatGPT exchange was not independently inspected in this closeout.
+
+AI-GENERATED / AI-ASSISTED OUTPUT
+Rabin–Karp implementation and tests; benchmark generator/runner/validator and analysis; complexity/invariant explanations; report, portal and declaration drafts; documentation and link/style checks. The full benchmark and regression output was produced by tools at the recorded commits. Existing KMP/Naive source and inherited history are credited to the upstream group.
+
+HOW OUTPUT WAS MODIFIED OR CHECKED
+The first DNA generator did not use one shared text for all five patterns; a failing generator check exposed it, then the generator was changed and the common corpus checksum was verified. The first CSV validator accepted a cross-algorithm match-count inconsistency when one algorithm’s raw and summary values agreed; a deliberate mutation exposed it, the validator was strengthened, and 8/8 negative corruption cases were rejected. KMP comparison-count reasoning was checked against the actual baseline loop, including the second `!=` test, so the report uses a conservative 4n operator-evaluation bound rather than asserting 2n for this source. Rabin–Karp expected cost now retains both `m*E[occ]` and `m*E[c]` terms.
+
+VERIFICATION METHOD
+The repository contains the actual G++ 16.2.0 C++17 regression/full-benchmark transcript, raw CSV, medians, diagnostics, input manifest, metadata, and chart. Recorded outcomes are 17/17 inherited tests, 5/5 inherited correctness validations, 26/26 core test groups, 10,000 + 10,000 differential inputs, 10,000 LPS patterns, generator checks 2/2, 93 benchmark cells, and 8/8 validator negative tests rejected. The transcript and files were inspected without rerunning or overwriting benchmark data. Rubric PDF pages 3–12 were read, including sections 3.1–3.2 and Appendix A Project 17. The Word source template was rendered in Microsoft Word and inspected; final DOCX inspection is recorded separately in the closeout log. Markdown links, document structure and Git diff are tool-checked.
+
+HUMAN VERIFICATION
+No independent student review, actual student hours, personal reflection, oral defense, or independent teach-back is claimed. The handwritten Week 1 pages were student-supplied and previously reported as AI-guided/AI-reviewed; automated reproduction is a tool result. ChatGPT’s benchmark review is attributed to the student’s report, not to a separately inspected conversation. Student should edit/confirm the individual reflection and teach-back fields before submission.
+
+LIMITATIONS
+ASan/UBSan were unavailable because the GCC runtimes and alternative compiler/runtime were absent; this is not a passing sanitizer result. Core benchmark uses byte symbols (alphabet <=256); 600-case research reproduction, alphabet-320 `uint16_t` kernel, quantitative paper-claim check, and optimization experiment remain Week 3 plans. `std::uniform_int_distribution` may differ across standard libraries; FNV-1a is non-cryptographic. API offsets use int and lengths/offsets above INT_MAX are outside confirmed support.

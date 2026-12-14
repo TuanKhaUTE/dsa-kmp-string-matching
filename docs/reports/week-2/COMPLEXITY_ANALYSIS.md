@@ -44,7 +44,19 @@ Hash khởi tạo cho pattern/window tốn O(m); mỗi lần trượt O(1), tổ
 O(n + m + m*occ + m*c) = O(n + m + m*(occ+c))
 ~~~
 
-Khi c lớn, worst case O(nm); output dày cũng phát sinh O(m*occ), dù không có false collision. Auxiliary state ngoài vector kết quả O(1); output space O(occ). Với một mô hình có E[c] false candidates kỳ vọng, expected work là O(n + m + m*occ + m*E[c]). Chỉ có thể rút gọn thành expected O(n+m+occ) nếu mô hình hash/input chứng minh được m*E[c]=O(n); base 257 cố định trong code không tự tạo bảo đảm expected-linear.
+Khi c lớn, worst case O(nm); output dày cũng phát sinh O(m*occ), dù không có false collision. Auxiliary state ngoài vector kết quả O(1); output space O(occ). Với một phân bố input được nêu rõ và `occ` cố định (hoặc đã điều kiện hóa), lấy kỳ vọng theo số false candidates `c`:
+
+~~~text
+E[T] = O(n + m + m*occ + m*E[c])
+~~~
+
+Nếu cả số match lẫn false-collision count là biến ngẫu nhiên, lấy kỳ vọng đầy đủ cho ta:
+
+~~~text
+E[T] = O(n + m + m*E[occ] + m*E[c])
+~~~
+
+Không thể rút gọn thành `O(n + m + E[occ])` chỉ bằng cách giả sử ít false collisions. Cần xét đồng thời cả chi phí xác minh match thật và false candidate: mô hình phải chứng minh `m*E[occ] = O(n + E[occ])` **và** `m*E[c] = O(n + E[occ])` (điều kiện đủ; dạng điều kiện cụ thể còn tùy phân bố input). Nếu `occ` được coi cố định, thay `E[occ]` bằng `occ`. Base 257 cố định cùng modulo `2^64` không tự bảo đảm điều kiện này hoặc expected-linear time.
 
 Tính đúng: mọi cửa sổ khớp thật có cùng dãy byte nên tạo cùng polynomial hash, được xét làm candidate và qua verifier (completeness). Không candidate sai nào được trả vì kết quả chỉ được append sau khi đủ m byte bằng nhau (soundness). Vòng scan đi qua mọi start position tăng dần từng byte nên giữ thứ tự và overlap.
 
@@ -52,8 +64,10 @@ Test seam `rabin_karp_internal::searchWithBase` cho phép test base 1 để ép 
 
 ## Hướng dẫn walkthrough theo source và loop invariant
 
-1. `baseline/src/kmp.cpp` → `buildLPS`: trước khi xử lý `i`, `len` là border dài nhất đã biết cho tiền tố kết thúc ở `i-1`; khi mismatch, `lps[len-1]` giảm strict nên giữ prefix/suffix tương thích mà không quay lại `i` trước.
-2. `baseline/src/kmp.cpp` → `KMPSearch`: tại đầu vòng, `text[i-j..i)` bằng `pattern[0..j)`. Fallback đổi `j` theo LPS nhưng giữ `i`; khi `j==m`, ghi `i-j`, rồi đặt `j=lps[m-1]` để không bỏ match overlap.
+1. `baseline/src/kmp.cpp` → `buildLPS`: trước khi xử lý index `i`, `len` là độ dài border proper lớn nhất của prefix `pattern[0..i)`. Equality kéo dài border thêm một ký tự. Mismatch khi `len>0` chuyển sang `lps[len-1]`, nhỏ hơn `len`; khi `len==0` thì ghi 0 và tăng `i`. Do đó `i` chỉ tăng và mỗi vòng không tăng `i` làm giảm `len` nghiêm ngặt.
+2. `baseline/src/kmp.cpp` → `KMPSearch`: tại đầu vòng, phần đã khớp `text[i-j..i)` bằng `pattern[0..j)`, với `0<=j<m`. Nhánh `==` tăng `i,j`; tiếp theo source có thể kiểm tra `!=` trong cùng vòng lặp: sau mismatch thứ nhất, nó lặp lại cùng cặp ký tự trước fallback; sau match thứ nhất, nó có thể so sánh ký tự text kế tiếp. Fallback giữ `i` và đặt `j=lps[j-1]`; suffix tương ứng bằng prefix mới nên invariant còn đúng. Nếu `j==0` và mismatch, tăng `i`. Khi đủ pattern, ghi `i-j` và đặt `j=lps[m-1]` để giữ suffix có thể tạo overlap.
+
+   Gọi `q` là số vòng lặp. Mỗi vòng hoặc tăng `i`, hoặc nếu `i` không tăng thì mismatch làm `j` giảm nghiêm ngặt. Có nhiều nhất `n` vòng tăng `i`; tổng số lần giảm `j` bị chặn bởi tổng lần `j` tăng, nhiều nhất `n`, nên `q<=2n`. Mỗi vòng có tối đa hai phép so sánh ký tự: `==` và điều kiện `!=` (có thể so lại cùng cặp hoặc xét byte kế tiếp). Vì vậy cận bảo thủ cho đúng source này là `4n` character-operator evaluations, không phải `2n`. Đây là cận trên để minh họa O(n), không phải số đo hay cận chặt.
 3. `baseline/src/naive.cpp` → `NaiveSearch`: với mỗi `start`, bộ so sánh kiểm tra lần lượt từ `pattern[0]`; nếu dừng vì mismatch, start tiếp theo được xét độc lập. Input `a^n` với pattern `a^(m-1)b` cho gần m phép so sánh ở nhiều start, nên tạo O(nm) work.
 4. `src/rabin_karp.cpp` → `searchWithBase`: trước khi xử lý `start`, `windowHash` đại diện đúng cửa sổ `text[start..start+m)`. Mỗi cửa sổ được kiểm tra một lần; chỉ hash candidate mới vào byte verifier; cửa sổ kế tiếp được cập nhật theo rolling formula.
 5. `tools/week2/benchmark_runner.cpp` → `timeOneSearch`/`execute`: một cell giữ nguyên cặp text/pattern cho ba thuật toán. Search call nằm giữa hai mốc `steady_clock`; kiểm tra oracle, checksum, CSV và in kết quả nằm ngoài thời gian search.

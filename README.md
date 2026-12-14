@@ -5,6 +5,14 @@
 **Ngày cập nhật:** 14/12/2026
 **Tiến độ:** Week 2 Phase 1–3 technical artifacts đã hoàn tất, gồm full 93-cell benchmark; giờ sinh viên, reflection và teach-back cá nhân chưa xác nhận.
 
+## Week 2 closeout
+
+- [Portal submission text](WEEK2_PORTAL_SUBMISSION.txt)
+- [AI declaration fields](WEEK2_AI_DECLARATION.txt)
+- [Progress report](docs/reports/week-2/REPORT.md)
+- [Word progress report](docs/reports/week-2/DSA_Week2_ProgressReport_KMP.docx)
+- [Week 3 plan (not started)](docs/reports/week-2/WEEK3_PLAN.md)
+
 Theo chỉ đạo của giảng viên được em cung cấp, project kế thừa bài của hai sinh viên vòng trước. Baseline đã xác minh là [tobyasteria/KMP-String-Matching](https://github.com/tobyasteria/KMP-String-Matching), `main` tại `faea3a8c09ba217b797a2b40d97567538329c371`, 39 commit reachable, C++17. Snapshot nằm trong [`baseline/`](baseline/). Merge commit tích hợp giữ baseline SHA làm parent thứ hai; source gốc không bị sửa hoặc push.
 
 ## Trạng thái Week 1
