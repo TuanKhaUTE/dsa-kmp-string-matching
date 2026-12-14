@@ -16,7 +16,7 @@ Mục tiêu Week 2 là bổ sung Rabin–Karp, giữ nguyên baseline KMP/Naive 
 2. PHẦN CODE MỚI VÀ HỢP ĐỒNG API
 
 KMP và Naive là source kế thừa trong baseline/; em không nhận công viết chúng. Rabin–Karp mới nằm tại:
-https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/src/rabin_karp.cpp
+https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/12470a7e63413dddac6ee09713b80d8738512c96/src/rabin_karp.cpp
 
 Implementation dùng `uint64_t` polynomial hash modulo 2^64, base 257; byte được đổi qua `unsigned char` rồi cộng 1. Hash equality chỉ tạo candidate; mọi candidate được so byte-by-byte trước khi trả. Hợp đồng giữ theo baseline: `std::string` vào, `std::vector<int>` byte offsets 0-based tăng dần; có overlap; pattern rỗng hoặc dài hơn text trả vector rỗng. API `int` chưa xác nhận an toàn nếu length/offset vượt `INT_MAX`.
 
@@ -30,7 +30,7 @@ Naive Search thử mọi vị trí và có worst case `O((n-m+1)m)`, thường v
 
 Rabin–Karp có `occ` true matches và `c` false hash-collision candidates. Rolling scan/hash là `O(n+m)`; xác minh match thật `O(m*occ)`; xác minh false candidates `O(m*c)`. Vì vậy `T=O(n+m+m*occ+m*c)`, worst case `O(nm)`. Với phân bố input được nêu rõ và `occ` cố định (hoặc đã điều kiện hóa), `E[T]=O(n+m+m*occ+m*E[c])`. Nếu `occ` ngẫu nhiên: `E[T]=O(n+m+m*E[occ]+m*E[c])`. Muốn rút gọn thành `O(n+m+E[occ])`, cần điều kiện cho cả hai verification terms: `m*E[occ]=O(n+E[occ])` và `m*E[c]=O(n+E[occ])`. Base 257 cố định không tự đảm bảo expected-linear time.
 
-Chi tiết invariant/proof: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/docs/reports/week-2/COMPLEXITY_ANALYSIS.md
+Chi tiết invariant/proof: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/12470a7e63413dddac6ee09713b80d8738512c96/docs/reports/week-2/COMPLEXITY_ANALYSIS.md
 
 4. TEST OUTPUT THỰC TẾ
 
@@ -91,16 +91,16 @@ A1 evidence: code/test/benchmark commits và raw artifacts có. A2: em còn ph�
 
 Actual student hours: chưa được em cung cấp; không ước lượng từ tool time. Script run times: Phase 1 7.937 giây, Phase 2 22.236 giây, Phase 3 build+full validation 68.342 giây; đây chỉ là tool execution. Không có bằng chứng em đã hoàn tất independent teach-back, oral defense, review code/complexity độc lập hoặc reflection cá nhân. ChatGPT review 2,511 raw/279 medians/93 diagnostics là nội dung em báo lại; không có bản trao đổi ChatGPT để em xác minh lại trong closeout này.
 
-Work log: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/docs/reports/week-2/WORK_LOG.md
-AI log: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/AI_USAGE_LOG.md
-AI declaration fields: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/WEEK2_AI_DECLARATION.txt
-Week 2 report: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/docs/reports/week-2/REPORT.md
-Word report: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/docs/reports/week-2/DSA_Week2_ProgressReport_KMP.docx
+Work log: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/12470a7e63413dddac6ee09713b80d8738512c96/docs/reports/week-2/WORK_LOG.md
+AI log: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/12470a7e63413dddac6ee09713b80d8738512c96/AI_USAGE_LOG.md
+AI declaration fields: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/12470a7e63413dddac6ee09713b80d8738512c96/WEEK2_AI_DECLARATION.txt
+Week 2 report: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/12470a7e63413dddac6ee09713b80d8738512c96/docs/reports/week-2/REPORT.md
+Word report: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/12470a7e63413dddac6ee09713b80d8738512c96/docs/reports/week-2/DSA_Week2_ProgressReport_KMP.docx
 
 9. WEEK 3 — KẾ HOẠCH, CHƯA TRIỂN KHAI
 
 Tái lập 600 research cases; thiết kế và test kernel symbol-level `uint16_t` cho alphabet 320; kiểm chứng quantitative claim theo paper và dữ liệu; chạy một optimization before/after với protocol giữ nguyên; so sánh empirical results với lý thuyết. Không có Week 3 implementation hoặc experiment trong hồ sơ này.
-Plan: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/docs/reports/week-2/WEEK3_PLAN.md
+Plan: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/12470a7e63413dddac6ee09713b80d8738512c96/docs/reports/week-2/WEEK3_PLAN.md
 
 10. WEEK 2 COMMITS (13 commits)
 

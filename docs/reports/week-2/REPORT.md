@@ -17,7 +17,7 @@ Mục tiêu kỹ thuật Week 2 là bổ sung Rabin–Karp vào repository cá n
 
 ## 2. Nguồn kế thừa và phần triển khai Week 2
 
-Baseline được giữ trong thư mục `baseline/`, cùng source và lịch sử tác giả gốc; em không nhận công viết KMP/Naive hoặc các commit nhóm trước. Em đã thêm `RabinKarpSearch` ở [`src/rabin_karp.cpp`](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/src/rabin_karp.cpp), test/harness bên ngoài `baseline/`, và không sửa `baseline/` hay `baseline/results/`.
+Baseline được giữ trong thư mục `baseline/`, cùng source và lịch sử tác giả gốc; em không nhận công viết KMP/Naive hoặc các commit nhóm trước. Em đã thêm `RabinKarpSearch` ở [`src/rabin_karp.cpp`](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/12470a7e63413dddac6ee09713b80d8738512c96/src/rabin_karp.cpp), test/harness bên ngoài `baseline/`, và không sửa `baseline/` hay `baseline/results/`.
 
 Rabin–Karp tính polynomial hash modulo `2^64` bằng `uint64_t`, base 257; mỗi `char` được đổi qua `unsigned char` rồi cộng 1. Khi hash trùng, thuật toán xác minh từng byte trước khi thêm offset vào output. API giữ hợp đồng baseline: `std::string` vào, `std::vector<int>` trả về, byte offset zero-based tăng dần, cho phép overlap; pattern rỗng hoặc dài hơn text trả vector rỗng. Do API kế thừa dùng `int`, độ dài/vị trí vượt `INT_MAX` chưa được xác nhận hỗ trợ.
 
@@ -43,7 +43,7 @@ Gọi `occ` là số match thật và `c` là số false hash-collision candidat
 
 Với một phân bố input được nêu rõ và `occ` cố định (hoặc đã điều kiện hóa), `E[T] = O(n + m + m*occ + m*E[c])`. Nếu `occ` cũng ngẫu nhiên thì `E[T] = O(n + m + m*E[occ] + m*E[c])`. Muốn rút gọn thành `O(n+m+E[occ])` cần điều kiện cho cả hai verification terms: `m*E[occ] = O(n+E[occ])` và `m*E[c] = O(n+E[occ])`. Hash base 257 cố định không chứng minh các điều kiện đó. Worst case là `O(nm)`; output space `O(occ)`, auxiliary state ngoài output `O(1)`.
 
-Chi tiết source-level reasoning nằm trong [COMPLEXITY_ANALYSIS.md](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/docs/reports/week-2/COMPLEXITY_ANALYSIS.md). Source KMP kế thừa: [`baseline/src/kmp.cpp`](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/f7b4e06d1ca7e6683258a197e5fd1b70e78e94d7/baseline/src/kmp.cpp); source mới: [`src/rabin_karp.cpp`](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/src/rabin_karp.cpp).
+Chi tiết source-level reasoning nằm trong [COMPLEXITY_ANALYSIS.md](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/12470a7e63413dddac6ee09713b80d8738512c96/docs/reports/week-2/COMPLEXITY_ANALYSIS.md). Source KMP kế thừa: [`baseline/src/kmp.cpp`](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/f7b4e06d1ca7e6683258a197e5fd1b70e78e94d7/baseline/src/kmp.cpp); source mới: [`src/rabin_karp.cpp`](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/12470a7e63413dddac6ee09713b80d8738512c96/src/rabin_karp.cpp).
 
 ## 4. Automated test results
 
@@ -86,7 +86,7 @@ Diagnostics ở lượt riêng không instrument timing: 5,091,397 candidates, 5
 
 Hạn chế tái lập: PRNG dùng `std::mt19937_64` và `std::uniform_int_distribution`; dãy có thể khác giữa các standard library. Manifest checksums nhận diện input thực tế; FNV-1a không phải checksum mật mã. Ma trận byte có alphabet tối đa 256. Research suite 600 cases và alphabet 320 chưa chạy; cần kernel symbol-level `uint16_t`, không UTF-8 encode 320 giá trị thành byte.
 
-Chi tiết tables/chart/cell analysis: [BENCHMARK_ANALYSIS.md](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/docs/reports/week-2/BENCHMARK_ANALYSIS.md).
+Chi tiết tables/chart/cell analysis: [BENCHMARK_ANALYSIS.md](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/12470a7e63413dddac6ee09713b80d8738512c96/docs/reports/week-2/BENCHMARK_ANALYSIS.md).
 
 ## 6. Vấn đề phát hiện, điều chỉnh và kiểm chứng
 
@@ -116,7 +116,7 @@ Rubric cũng nêu defense cá nhân/live modification; phần đó không đư�
 
 ## 8. Commit evidence và work log
 
-HEAD trước closeout là [`f7b4e06`](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/f7b4e06d1ca7e6683258a197e5fd1b70e78e94d7). Repository có 81 commit; 13 commit Week 2 là từ `64cd4a1` đến `f7b4e06`. Các commit từng bước gồm core implementation, tests, generator/runner, validation, benchmark data và analysis. Bảng đầy đủ SHA/link được giữ trực tiếp trong [`WEEK2_PORTAL_SUBMISSION.txt`](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/WEEK2_PORTAL_SUBMISSION.txt); thay đổi closeout sẽ có commit riêng.
+HEAD trước closeout là [`f7b4e06`](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/f7b4e06d1ca7e6683258a197e5fd1b70e78e94d7). Repository có 81 commit; 13 commit Week 2 là từ `64cd4a1` đến `f7b4e06`. Các commit từng bước gồm core implementation, tests, generator/runner, validation, benchmark data và analysis. Bảng đầy đủ SHA/link được giữ trực tiếp trong [`WEEK2_PORTAL_SUBMISSION.txt`](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/12470a7e63413dddac6ee09713b80d8738512c96/WEEK2_PORTAL_SUBMISSION.txt); thay đổi closeout sẽ có commit riêng.
 
 | Hạng mục | Thời gian sinh viên | Thời gian công cụ đo được |
 |---|---|---|
@@ -124,13 +124,13 @@ HEAD trước closeout là [`f7b4e06`](https://github.com/TuanKhaUTE/dsa-kmp-str
 | Phase 2 harness/smoke | Chưa được em cung cấp | Build/test/smoke 22.236 giây theo script. |
 | Phase 3 regression/full benchmark/CSV validation | Chưa được em cung cấp | Build + regression + 93-cell run + validation: 68.342 giây. |
 
-Các thời gian này đo script/tool, không phải giờ làm của em và không cộng vào yêu cầu 8 giờ. Chi tiết command, seed, compiler và output ở [WORK_LOG.md](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/docs/reports/week-2/WORK_LOG.md).
+Các thời gian này đo script/tool, không phải giờ làm của em và không cộng vào yêu cầu 8 giờ. Chi tiết command, seed, compiler và output ở [WORK_LOG.md](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/12470a7e63413dddac6ee09713b80d8738512c96/docs/reports/week-2/WORK_LOG.md).
 
 ## 9. AI usage và phần em cần tự hoàn thiện
 
 Codex hỗ trợ sửa/viết code, tests, benchmark harness, phân tích, tài liệu và kiểm tra artifacts. Em báo rằng ChatGPT đã kiểm tra độc lập 2,511 raw rows, 279 medians, 93 diagnostics và các phép so sánh, không tìm thấy sai lệch; đó là review do em tường thuật. Workspace hiện có tool output và validator riêng, nhưng em chưa cung cấp bản trao đổi ChatGPT để kiểm tra lại từng bước review đó.
 
-AI/tool đã phát hiện và điều chỉnh các lỗi generator/validator nêu ở mục 6. Các command/test/chart và link checks trong repository là tool validation; không phải xác nhận của em. Chi tiết công cụ, prompt, output, chỉnh sửa và verification nằm trong [AI_USAGE_LOG.md](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/AI_USAGE_LOG.md) và [WEEK2_AI_DECLARATION.txt](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/WEEK2_AI_DECLARATION.txt).
+AI/tool đã phát hiện và điều chỉnh các lỗi generator/validator nêu ở mục 6. Các command/test/chart và link checks trong repository là tool validation; không phải xác nhận của em. Chi tiết công cụ, prompt, output, chỉnh sửa và verification nằm trong [AI_USAGE_LOG.md](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/12470a7e63413dddac6ee09713b80d8738512c96/AI_USAGE_LOG.md) và [WEEK2_AI_DECLARATION.txt](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/12470a7e63413dddac6ee09713b80d8738512c96/WEEK2_AI_DECLARATION.txt).
 
 ### Phần cá nhân còn chờ em
 
@@ -142,4 +142,4 @@ AI/tool đã phát hiện và điều chỉnh các lỗi generator/validator nê
 
 ## 10. Week 3 plan — chưa bắt đầu
 
-Kế hoạch là (1) tái lập research suite 600 cases; (2) làm kernel symbol-level với `uint16_t` để hỗ trợ alphabet 320; (3) kiểm chứng claim định lượng của paper bằng protocol và dữ liệu gốc; (4) thử một optimization với before/after cùng điều kiện; (5) so sánh kết quả thực nghiệm với lý thuyết. Chưa có Week 3 code, run hay kết quả trong closeout này. Chi tiết: [WEEK3_PLAN.md](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/docs/reports/week-2/WEEK3_PLAN.md).
+Kế hoạch là (1) tái lập research suite 600 cases; (2) làm kernel symbol-level với `uint16_t` để hỗ trợ alphabet 320; (3) kiểm chứng claim định lượng của paper bằng protocol và dữ liệu gốc; (4) thử một optimization với before/after cùng điều kiện; (5) so sánh kết quả thực nghiệm với lý thuyết. Chưa có Week 3 code, run hay kết quả trong closeout này. Chi tiết: [WEEK3_PLAN.md](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/12470a7e63413dddac6ee09713b80d8738512c96/docs/reports/week-2/WEEK3_PLAN.md).
