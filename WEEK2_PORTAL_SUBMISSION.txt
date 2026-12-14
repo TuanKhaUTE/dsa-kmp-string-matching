@@ -9,7 +9,7 @@
 **Ngày:** 14/12/2026<br>
 **Repository:** [TuanKhaUTE/dsa-kmp-string-matching](https://github.com/TuanKhaUTE/dsa-kmp-string-matching) — Public
 
-**Tệp nộp:** [Báo cáo Word](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/docs/reports/week-2/DSA_Week2_ProgressReport_KMP.docx) · [Khai báo AI](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/WEEK2_AI_DECLARATION.txt) · [Work log](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/docs/reports/week-2/WORK_LOG.md)
+**Tệp nộp:** [Báo cáo Word](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/2b71781b24311a6e5a351337965ca4fc3ac6a8f6/docs/reports/week-2/DSA_Week2_ProgressReport_KMP.docx) · [Khai báo AI](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/2b71781b24311a6e5a351337965ca4fc3ac6a8f6/WEEK2_AI_DECLARATION.txt) · [Work log](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/2b71781b24311a6e5a351337965ca4fc3ac6a8f6/docs/reports/week-2/WORK_LOG.md)
 
 ## 1. Mục tiêu và kết quả tuần
 
@@ -138,6 +138,8 @@ Tại HEAD ccd8fdd trước lần biên tập này: 83 commits tổng cộng, 39
 | [12470a7](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/12470a7e63413dddac6ee09713b80d8738512c96) | Week 2 closeout report and portal |
 | [ccd8fdd](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/ccd8fdd4a1419d3a0e66117c278438753c520699) | Pin submission permalinks |
 
+Biên tập cuối hồ sơ và teach-back guide được ghi ở [2b71781](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/2b71781b24311a6e5a351337965ca4fc3ac6a8f6). Commits này được thêm sau mốc 83 commits tại HEAD ccd8fdd.
+
 ### Work log
 
 | Ngày | Công việc | Số giờ thực tế |
@@ -150,7 +152,7 @@ Giờ thực tế do em bổ sung; không quy đổi tool runtime thành giờ l
 
 ## 9. AI usage và reflection cá nhân
 
-Codex hỗ trợ tạo/sửa Rabin–Karp, tests, benchmark tools, phân tích complexity và hồ sơ. Em cho biết ChatGPT đã review 2.511 raw rows, 279 medians và 93 diagnostics; phần này được ghi nhận là review ChatGPT em báo lại. Các lỗi generator/validator và cách phát hiện nằm trong [AI Usage Log](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/AI_USAGE_LOG.md) và [AI declaration](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/WEEK2_AI_DECLARATION.txt).
+Codex hỗ trợ tạo/sửa Rabin–Karp, tests, benchmark tools, phân tích complexity và hồ sơ. Em cho biết ChatGPT đã review 2.511 raw rows, 279 medians và 93 diagnostics; phần này được ghi nhận là review ChatGPT em báo lại. Các lỗi generator/validator và cách phát hiện nằm trong [AI Usage Log](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/2b71781b24311a6e5a351337965ca4fc3ac6a8f6/AI_USAGE_LOG.md) và [AI declaration](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/2b71781b24311a6e5a351337965ca4fc3ac6a8f6/WEEK2_AI_DECLARATION.txt).
 
 ### Reflection của em
 
