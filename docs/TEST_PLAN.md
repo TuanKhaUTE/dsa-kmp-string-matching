@@ -1,9 +1,26 @@
 # Kế hoạch kiểm thử
 
-**Ngày cập nhật:** 13/12/2026<br>
-**Trạng thái:** Phase 2 correctness, generator/schema tests và smoke benchmark đã chạy; toàn bộ 93 timing cells chưa chạy
+**Ngày cập nhật:** 14/12/2026<br>
+**Trạng thái:** Full Phase 3 regression và 93-cell benchmark đã chạy; research reproduction chưa chạy
 
-## Week 2 Phase 2 — kết quả đã chạy
+## Week 2 Phase 3 — full regression và benchmark
+
+Toolchain MSYS2 UCRT64, G++ 16.2.0, target `x86_64-w64-mingw32`; flags `-std=c++17 -O2 -Wall -Wextra`. Command thực tế: `tools/week2/build.ps1 -Compiler <g++.exe> -BenchmarkMode all -BenchmarkOutputDirectory docs/evidence/week-2/benchmark-full`. Full stdout, source commit SHA, lệnh, metadata và giới hạn nằm ở [Phase 3 validation evidence](evidence/week-2/phase3-validation-2026-12-14.txt).
+
+| Suite | Kết quả |
+|---|---|
+| Baseline original automated tests | 17/17 PASS. |
+| Baseline benchmark-validation | 5/5 PASS; correctness checks, không phải timing. |
+| Week 2 core groups | 26/26 PASS; fixed_cases=18, collision_assertions=4. |
+| Original differential | 10.000/10.000 PASS; seed `0x4B4D505F32303236`. |
+| Match-rich differential | 10.000/10.000 PASS; seed `0x4D41544348524943`; 8 scenarios × 1.250. |
+| LPS property patterns | 10.000/10.000 PASS; length 0..200, seed `0x50495F50524F5031`. |
+| Generator / median / CSV schema tests | 2/2 groups PASS; generator count 93 (48/12/12/16/5), deterministic seeds, common DNA corpus, checksums and all five DNA patterns match Naive oracle offsets. |
+| Full benchmark output validator | 93 cells; 2.511 raw rows, 279 summary rows, 93 diagnostics, 93 input manifest rows; all eight negative corruption cases rejected. |
+
+Full run có một warm-up và 9 measured runs cho từng algorithm/cell, tổng 2.511 measured timing calls. Từng output được so với Naive oracle; median được tính lại từ chín raw timings. Không loại outlier. PowerShell build/test/full-run script đo tổng cộng 68.342 giây, không phải benchmark-only wall time. Full CSV, metadata và manifest ở [benchmark-full evidence](evidence/week-2/benchmark-full/); phân tích ở [BENCHMARK_ANALYSIS.md](reports/week-2/BENCHMARK_ANALYSIS.md).
+
+## Week 2 Phase 2 smoke — historical evidence
 
 Toolchain MSYS2 UCRT64, GCC 16.2.0, target `x86_64-w64-mingw32`; flags `-std=c++17 -O2 -Wall -Wextra`. Chạy bằng `tools/week2/build.ps1` từ repository root; log Phase 2, seeds, command và giới hạn nằm ở [validation evidence](evidence/week-2/phase2-validation-2026-12-13.txt).
 
@@ -21,9 +38,9 @@ Toolchain MSYS2 UCRT64, GCC 16.2.0, target `x86_64-w64-mingw32`; flags `-std=c++
 | Benchmark generator/tests | 2/2 groups PASS; counts 48/12/12/16/5, deterministic generation, exact median, CSV schema/escaping và output agreement. |
 | Smoke CSV consistency | 5 cells, 135 raw rows, 15 summary rows, 5 diagnostic rows; median đối chiếu sample thứ 5 trong raw 9 runs. |
 
-Smoke timing có 1 warm-up và 9 measured runs trên mỗi algorithm/cell; timer chỉ bọc search call. Kết quả không đủ rộng để kết luận performance; chưa chạy toàn bộ 93 cells hay 600-case research suite.
+Smoke timing ban đầu có 1 warm-up và 9 measured runs trên mỗi algorithm/cell. Các file Phase 2 được giữ nguyên; full 93-cell run ở trên là lượt Phase 3 riêng. Chưa chạy 600-case research suite.
 
-Sanitizer status được ghi riêng trong evidence. Thiếu compiler/runtime khác thì ASan/UBSan được đánh dấu unavailable, không tính là PASS.
+ASan/UBSan status của Phase 2 được giữ theo evidence cũ: unavailable vì GCC không có `-lasan`/`-lubsan` và compiler/runtime thay thế không có; không tính là PASS. Phase 3 không thay đổi toolchain sanitizer.
 
 ## Kết quả baseline thực tế
 
@@ -68,7 +85,7 @@ Các tiêu chí dưới đây được đặt ra trước khi Week 2 mở. Tình
 
 - Giữ các baseline edge tests; bổ sung trace `abacab` và ví dụ overlap.
 - Dùng `a^n` với pattern dài gần n kết thúc `b` để xem Naive worst case, và `a^n`/`a^m` để kiểm tra output dày.
-- Full 93-cell timing matrix và 600-case research reproduction thuộc Phase 3, chưa chạy. Smoke hiện có một DNA-style input 1 MiB (pattern 8 bytes); không suy rộng smoke thành đủ 5 pattern lengths của kế hoạch corpus.
+- Full 93-cell timing matrix đã chạy ở Phase 3 và được báo cáo ở đầu file. Còn chờ riêng research reproduction 600 cases; DNA core matrix đã dùng chung một corpus 1 MiB với 5 pattern lengths.
 
 ## Báo cáo kết quả
 

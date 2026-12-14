@@ -1,7 +1,7 @@
 # Yêu cầu và phạm vi đồ án
 
-**Cập nhật:** 13/12/2026<br>
-**Giai đoạn:** Week 1 được duyệt theo phản hồi sinh viên cung cấp; Week 2 Phase 1 và Phase 2 technical artifacts đã hoàn tất; Phase 3 chưa bắt đầu
+**Cập nhật:** 14/12/2026<br>
+**Giai đoạn:** Week 1 được duyệt theo phản hồi sinh viên cung cấp; Week 2 Phase 1–3 technical artifacts đã hoàn tất; research reproduction và teach-back còn chờ
 
 Tài liệu này ghi yêu cầu R1-R6 theo brief do em cung cấp và đối chiếu với baseline đã xác minh. “Có trong baseline” nghĩa là source kế thừa có chức năng đó, không có nghĩa là Kha đã tự triển khai hoặc đã hoàn thành yêu cầu cuối kỳ.
 
@@ -31,12 +31,12 @@ Tài liệu này ghi yêu cầu R1-R6 theo brief do em cung cấp và đối chi
 
 | Mã | Yêu cầu | Tình trạng baseline / bằng chứng còn cần |
 |---|---|---|
-| R1 | KMP tìm mọi vị trí kể cả overlap; phân tích `O(n+m+occ)`; đối chiếu oracle độc lập và random cases có thống kê thực tế. | Source KMP/Naive kế thừa giữ nguyên; original suite 17/17; trace assertions permanent; 10.000 original + 10.000 match-rich differential cases PASS với seeds trong [Phase 2 evidence](evidence/week-2/phase2-validation-2026-12-13.txt). |
-| R2 | So sánh KMP với Naive trên random và adversarial data; phân tích khi nào mỗi thuật toán nhanh/chậm. | Harness KMP/Naive/RK và 93-cell generator có; smoke 5 cells đã đo. Full 93-cell raw CSV/median và phân tích thuộc Phase 3 Week 2, chưa thực hiện. |
-| R3 | Rabin-Karp dùng rolling 64-bit hoặc double hash; xác minh symbol thật khi hash trùng; so sánh cả ba; median từ ít nhất 5 lượt mỗi cell. | Phase 1 implementation giữ nguyên; Phase 2 benchmark runner có 1 warm-up/9 runs, raw/summary CSV và diagnostic pass riêng; smoke evidence có, full benchmark còn chờ. |
+| R1 | KMP tìm mọi vị trí kể cả overlap; phân tích `O(n+m+occ)`; đối chiếu oracle độc lập và random cases có thống kê thực tế. | Baseline source giữ nguyên; original suite 17/17; trace assertions; 10.000 original + 10.000 match-rich differential cases và 10.000 LPS properties PASS tại [Phase 3 evidence](evidence/week-2/phase3-validation-2026-12-14.txt). |
+| R2 | So sánh KMP với Naive trên random và adversarial data; phân tích khi nào mỗi thuật toán nhanh/chậm. | Full 93-cell raw/summary đã đo; KMP nhanh hơn Naive ở adversarial 24/24, Naive nhanh hơn ở random 48/48; phân tích/giới hạn tại [benchmark analysis](reports/week-2/BENCHMARK_ANALYSIS.md). |
+| R3 | Rabin-Karp dùng rolling 64-bit hoặc double hash; xác minh symbol thật khi hash trùng; so sánh cả ba; median từ ít nhất 5 lượt mỗi cell. | Runner C++17 dùng base257/uint64 rolling hash và byte verifier; full 93 cells × 9 measured runs, output agreement, CSV validation PASS; diagnostics ở `benchmark-full/rabin_karp_diagnostics.csv`. Kết quả chỉ áp dụng cho inputs/máy đã đo. |
 | R4 | Prefix property tests trên mẫu tối đa 200; mọi failure-link giảm nghiêm ngặt đến 0. | 10.000 LPS patterns độ dài 0..200 PASS với brute-force border oracle/failure-link checks; seed/output ở [Phase 2 evidence](evidence/week-2/phase2-validation-2026-12-13.txt). |
 | R5 | Đọc nguồn KMP và bài thực nghiệm; tự tái lập một claim định lượng; cite và nêu khác biệt thư mục. | Tài liệu/citations của nhóm trước có; không có bằng chứng Kha tự đọc hoặc tái lập. Ghi chú và phép tái lập của Kha còn chờ. |
-| R6 | Corpus thực tế khoảng 1 MB hoặc DNA-style; tối thiểu 5 pattern với độ dài khác nhau; ghi thời gian thật. | Generator/ smoke có một DNA cell 1 MiB với pattern 8 bytes; đủ 5 pattern lengths trong full benchmark vẫn chưa chạy. Không thay dữ liệu historical. |
+| R6 | Corpus thực tế khoảng 1 MB hoặc DNA-style; tối thiểu 5 pattern với độ dài khác nhau; ghi thời gian thật. | Full run dùng chung DNA-style 1 MiB corpus và 5 patterns dài 8/16/32/64/128 bytes trên cùng text; insertion offsets, checksums và timing lưu trong manifest/CSV. Historical benchmark không bị thay đổi. |
 
 ## Yêu cầu bổ sung
 
@@ -61,4 +61,4 @@ Theo email ngày 10/12/2026 do em cung cấp, thầy Huỳnh Xuân Phụng chỉ
 1. Đối chiếu Project 17 với syllabus/Appendix A chính thức.
 2. Xác nhận empty-pattern convention với rubric môn; hiện baseline trả vector rỗng.
 3. Xin weekly report template/policy chính thức nếu có.
-4. Repository cá nhân hiện Public theo phản hồi GVHD do sinh viên cung cấp; GitHub REST API xác nhận read-only ngày 12/12/2026. Không có visibility change trong Phase 1. Privacy review ngày 10/12 được giữ như bằng chứng trạng thái lịch sử khi repo còn private.
+4. Repository cá nhân hiện Public theo phản hồi GVHD do sinh viên cung cấp; GitHub REST API xác nhận read-only ngày 12/12/2026. Visibility không đổi trong Week 2. Privacy review ngày 10/12 được giữ như bằng chứng lịch sử khi repo còn private.

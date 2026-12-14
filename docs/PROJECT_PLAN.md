@@ -2,8 +2,8 @@
 
 **Sinh viên:** Trần Tuấn Kha (23110028)<br>
 **Đề tài:** KMP String Matching<br>
-**Ngày cập nhật:** 13/12/2026<br>
-**Trạng thái:** Week 1 được duyệt theo phản hồi sinh viên cung cấp; Phase 1 và Phase 2 technical artifacts đã hoàn tất; student time/review/reflection/teach-back còn chờ.
+**Ngày cập nhật:** 14/12/2026<br>
+**Trạng thái:** Week 1 được duyệt theo phản hồi sinh viên cung cấp; Phase 1–3 Week 2 technical artifacts đã hoàn tất; student time/review/reflection/teach-back còn chờ.
 
 ## Mục tiêu
 
@@ -41,15 +41,17 @@ Core source/tests/build script/evidence và complexity draft hiện có. Các l�
 - Smoke 5 cells đã chạy; lưu raw/summary/diagnostic CSV. Smoke không thay cho 93-cell experiment và không dùng rút kết luận performance.
 - Full 93-cell timing suite để dành cho Phase 3 trong Week 2; research reproduction 600 cases và alphabet 320 kernel chưa thực hiện. Sinh viên vẫn cần tự rà soát code, ghi giờ thật và làm phần teach-back/reflection cá nhân.
 
-## Week 2 — Phase 3: full timing run (chưa bắt đầu)
+## Week 2 — Phase 3: full timing run và phân tích (đã hoàn tất kỹ thuật)
 
-- Chạy 93 cells với 9 runs/cell, raw/median CSV sau khi correctness và harness review được xác nhận.
-- Research reproduction 600 cases giữ riêng; alphabet size 320 cần symbol kernel `std::vector<std::uint16_t>` (codes 0..319), không mã hóa thành UTF-8 bytes.
-- Không thay đổi historical `baseline/results/`.
+- Chạy 93 cells với 9 runs/cell, có một warm-up/algorithm/cell; KMP/Naive/Rabin-Karp output đối chiếu oracle, lưu 2.511 raw rows, 279 median rows và 93 diagnostic rows. Evidence/metadata ở `docs/evidence/week-2/benchmark-full/`; regression transcript ở `docs/evidence/week-2/phase3-validation-2026-12-14.txt`.
+- DNA 5 pattern lengths dùng cùng một corpus 1 MiB; manifest lưu seed, pattern hex, offsets và FNV-1a checksums. Smoke artifacts Phase 2 vẫn nguyên vẹn.
+- Analysis và chart được tạo từ raw/summary CSV; KMP thắng Naive ở adversarial 24/24 cells, Naive thắng ở random 48/48. Không khái quát thành thuật toán luôn nhanh hơn.
+- Research reproduction 600 cases giữ riêng; alphabet size 320 cần symbol kernel `std::vector<std::uint16_t>` (codes 0..319), không mã hóa thành UTF-8 bytes. Hai nội dung này chưa làm.
+- Không thay đổi historical `baseline/results/`. Cả ba phase của Week 2 đã có technical artifact; student time, review/reflection và teach-back cá nhân vẫn chờ.
 
 ## Week 3 — phân tích thực nghiệm và nghiên cứu (chưa bắt đầu)
 
-- Chạy core benchmark, lưu raw CSV/seed/compiler/commit và so sánh lý thuyết với thực nghiệm.
+- Core benchmark Week 2 đã chạy; không chạy lại hay mở công việc Week 3 trong phạm vi hiện tại.
 - Kha tự đọc nguồn, ghi chú và tái lập claim nghiên cứu; AI/tool lookup không được gán thành việc đọc của sinh viên.
 - Tách instrumentation counters khỏi timing.
 
