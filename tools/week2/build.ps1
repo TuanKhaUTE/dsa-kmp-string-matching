@@ -1,7 +1,8 @@
 param(
     [string]$Compiler = "g++",
     [string]$BuildDirectory = "build/week2",
-    [string]$BenchmarkOutputDirectory = "build/week2/benchmark-smoke"
+    [string]$BenchmarkOutputDirectory = "build/week2/benchmark-smoke",
+    [ValidateSet("smoke", "all", "none")][string]$BenchmarkMode = "smoke"
 )
 
 $ErrorActionPreference = "Stop"
@@ -84,18 +85,61 @@ try {
     try {
         $cpuDescription = (Get-CimInstance Win32_Processor -ErrorAction Stop |
             Select-Object -First 1 -ExpandProperty Name)
+    } catch {
+        try {
+            $cpuDescription = (Get-ItemProperty `
+                -LiteralPath 'HKLM:\HARDWARE\DESCRIPTION\System\CentralProcessor\0' `
+                -Name ProcessorNameString -ErrorAction Stop).ProcessorNameString
+        } catch { }
+    }
+    $powerSource = "unavailable"
+    try {
+        if (-not ("CodexPowerSourceProbe" -as [type])) {
+            Add-Type -TypeDefinition @"
+using System;
+using System.Runtime.InteropServices;
+public static class CodexPowerSourceProbe {
+    [StructLayout(LayoutKind.Sequential)]
+    private struct SYSTEM_POWER_STATUS {
+        public byte ACLineStatus;
+        public byte BatteryFlag;
+        public byte BatteryLifePercent;
+        public byte SystemStatusFlag;
+        public uint BatteryLifeTime;
+        public uint BatteryFullLifeTime;
+    }
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool GetSystemPowerStatus(out SYSTEM_POWER_STATUS status);
+    public static string GetStatus() {
+        SYSTEM_POWER_STATUS status;
+        if (!GetSystemPowerStatus(out status)) return "unavailable";
+        if (status.ACLineStatus == 1) return "AC online";
+        if (status.ACLineStatus == 0) return "AC offline/battery";
+        return "unavailable";
+    }
+}
+"@ | Out-Null
+        }
+        $powerSource = [CodexPowerSourceProbe]::GetStatus()
     } catch { }
-    Write-Output "=== Run representative Phase 2 benchmark smoke ==="
-    & $benchmarkRunner --mode smoke --out-dir $smokePath `
-        --compiler $compilerDescription `
-        --build-flags "-std=c++17 -O2 -Wall -Wextra" `
-        --commit-sha $commitSha --os $osDescription --cpu $cpuDescription
-    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-    Write-Output "=== Validate smoke CSV outputs ==="
-    & $benchmarkOutputTests $smokePath
-    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-    Write-Output "All Phase 2 validation suites passed; only representative smoke cells ran."
+    if ($BenchmarkMode -ne "none") {
+        $modeLabel = if ($BenchmarkMode -eq "all") { "full 93-cell Week 2 Phase 3" } else { "representative smoke" }
+        Write-Output "=== Run $modeLabel benchmark ==="
+        & $benchmarkRunner --mode $BenchmarkMode --out-dir $smokePath `
+            --compiler $compilerDescription `
+            --build-flags "-std=c++17 -O2 -Wall -Wextra" `
+            --commit-sha $commitSha --os $osDescription --cpu $cpuDescription `
+            --power-source $powerSource
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        Write-Output "=== Validate $BenchmarkMode benchmark CSV outputs ==="
+        & $benchmarkOutputTests $smokePath
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    } else {
+        Write-Output "=== Benchmark execution skipped by request ==="
+    }
+
+    Write-Output "All requested Week 2 validation suites passed; benchmark mode=$BenchmarkMode."
 }
 finally {
     Pop-Location

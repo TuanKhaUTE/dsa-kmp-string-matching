@@ -35,7 +35,9 @@ std::string randomDna(std::mt19937_64& generator, std::size_t length) {
 
 BenchmarkCell makeCell(std::size_t id, std::string family,
                        std::uint64_t seed, unsigned int alphabetSize,
-                       std::string text, std::string pattern) {
+                       std::string text, std::string pattern,
+                       std::string dnaCorpusChecksum = {},
+                       std::string plantedOffset = {}) {
     BenchmarkCell cell;
     cell.cell_id = id;
     std::ostringstream inputId;
@@ -46,6 +48,21 @@ BenchmarkCell makeCell(std::size_t id, std::string family,
     cell.alphabet_size = alphabetSize;
     cell.text = std::move(text);
     cell.pattern = std::move(pattern);
+    cell.text_checksum_fnv1a64 = fnv1a64Hex(cell.text);
+    cell.pattern_checksum_fnv1a64 = fnv1a64Hex(cell.pattern);
+    std::string framedInput;
+    for (const std::uint64_t size : {
+             static_cast<std::uint64_t>(cell.text.size()),
+             static_cast<std::uint64_t>(cell.pattern.size())}) {
+        for (unsigned int shift = 0; shift < 64; shift += 8) {
+            framedInput.push_back(static_cast<char>((size >> shift) & 0xFFU));
+        }
+    }
+    framedInput.append(cell.text);
+    framedInput.append(cell.pattern);
+    cell.input_checksum_fnv1a64 = fnv1a64Hex(framedInput);
+    cell.dna_corpus_checksum_fnv1a64 = std::move(dnaCorpusChecksum);
+    cell.planted_offset = std::move(plantedOffset);
     return cell;
 }
 
@@ -53,13 +70,23 @@ const std::vector<std::string> kRawColumns = {
     "suite", "cell_id", "input_case_id", "family", "algorithm", "seed",
     "length_unit", "text_length", "pattern_length", "alphabet_size",
     "hash_base", "run_index", "elapsed_ns", "match_count", "compiler",
-    "build_flags", "commit_sha"};
+    "build_flags", "commit_sha", "text_checksum_fnv1a64",
+    "pattern_checksum_fnv1a64", "input_checksum_fnv1a64",
+    "dna_corpus_checksum_fnv1a64", "planted_offset"};
 
 const std::vector<std::string> kSummaryColumns = {
     "suite", "cell_id", "input_case_id", "family", "algorithm", "seed",
     "length_unit", "text_length", "pattern_length", "alphabet_size",
     "hash_base", "measured_runs", "median_ns", "match_count", "compiler",
-    "build_flags", "commit_sha"};
+    "build_flags", "commit_sha", "text_checksum_fnv1a64",
+    "pattern_checksum_fnv1a64", "input_checksum_fnv1a64",
+    "dna_corpus_checksum_fnv1a64", "planted_offset"};
+
+const std::vector<std::string> kInputManifestColumns = {
+    "cell_id", "input_case_id", "family", "seed", "text_length",
+    "pattern_length", "alphabet_size", "text_checksum_fnv1a64",
+    "pattern_checksum_fnv1a64", "input_checksum_fnv1a64",
+    "dna_corpus_checksum_fnv1a64", "planted_offset", "pattern_hex"};
 
 const std::vector<std::string> kDiagnosticColumns = {
     "suite", "cell_id", "input_case_id", "hash_candidate_count",
@@ -129,19 +156,35 @@ std::vector<BenchmarkCell> generateCoreCells() {
     }
 
     std::mt19937_64 dnaGenerator(kDnaSeed);
-    const std::string dnaCorpus = randomDna(dnaGenerator, kMiB);
+    std::string dnaCorpus = randomDna(dnaGenerator, kMiB);
+    std::array<std::string, 5> dnaPatterns;
     for (std::size_t index = 0; index < dnaPatternLengths.size(); ++index) {
         const std::size_t patternLength = dnaPatternLengths[index];
         const std::uint64_t seed = kDnaSeed + index;
         std::mt19937_64 patternGenerator(seed);
-        std::string pattern = randomDna(patternGenerator, patternLength);
-        std::string text = dnaCorpus;
-        text.replace(dnaOffsets[index], patternLength, pattern);
-        cells.push_back(makeCell(cells.size(), "dna", seed, 4,
-                                 std::move(text), std::move(pattern)));
+        dnaPatterns[index] = randomDna(patternGenerator, patternLength);
+        dnaCorpus.replace(dnaOffsets[index], patternLength, dnaPatterns[index]);
+    }
+    const std::string dnaCorpusChecksum = fnv1a64Hex(dnaCorpus);
+    for (std::size_t index = 0; index < dnaPatternLengths.size(); ++index) {
+        const std::uint64_t seed = kDnaSeed + index;
+        cells.push_back(makeCell(cells.size(), "dna", seed, 4, dnaCorpus,
+                                 dnaPatterns[index], dnaCorpusChecksum,
+                                 std::to_string(dnaOffsets[index])));
     }
 
     return cells;
+}
+
+std::string fnv1a64Hex(const std::string& bytes) {
+    std::uint64_t hash = 14695981039346656037ULL;
+    for (const unsigned char byte : bytes) {
+        hash ^= byte;
+        hash *= 1099511628211ULL;
+    }
+    std::ostringstream output;
+    output << std::hex << std::setfill('0') << std::setw(16) << hash;
+    return output.str();
 }
 
 std::vector<std::size_t> smokeCellIndices() {
@@ -161,6 +204,9 @@ std::uint64_t exactOddMedian(std::vector<std::uint64_t> values) {
 const std::vector<std::string>& rawCsvColumns() { return kRawColumns; }
 const std::vector<std::string>& summaryCsvColumns() { return kSummaryColumns; }
 const std::vector<std::string>& diagnosticCsvColumns() { return kDiagnosticColumns; }
+const std::vector<std::string>& inputManifestCsvColumns() {
+    return kInputManifestColumns;
+}
 
 std::string toCsvRecord(const std::vector<std::string>& fields) {
     std::ostringstream output;

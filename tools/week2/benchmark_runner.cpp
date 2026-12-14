@@ -34,6 +34,7 @@ struct Config {
     std::string commitSha = "unknown";
     std::string os = "unknown";
     std::string cpu = "unknown";
+    std::string powerSource = "unavailable";
 };
 
 volatile std::uint64_t gResultSink = 0;
@@ -60,6 +61,7 @@ Config parseArguments(int argc, char** argv) {
         else if (option == "--commit-sha") config.commitSha = value;
         else if (option == "--os") config.os = value;
         else if (option == "--cpu") config.cpu = value;
+        else if (option == "--power-source") config.powerSource = value;
         else throw std::invalid_argument("unknown option " + option);
     }
     if (config.mode != "smoke" && config.mode != "all") {
@@ -109,6 +111,17 @@ std::uint64_t timeOneSearch(const Algorithm& algorithm,
 
 std::string number(std::uint64_t value) { return std::to_string(value); }
 
+std::string hexBytes(const std::string& value) {
+    static constexpr char digits[] = "0123456789abcdef";
+    std::string output;
+    output.reserve(value.size() * 2);
+    for (const unsigned char byte : value) {
+        output.push_back(digits[byte >> 4]);
+        output.push_back(digits[byte & 0x0F]);
+    }
+    return output;
+}
+
 std::vector<std::string> rawFields(
     const std::string& suite, const week2_benchmark::BenchmarkCell& cell,
     const Algorithm& algorithm, int runIndex, std::uint64_t elapsedNs,
@@ -131,7 +144,12 @@ std::vector<std::string> rawFields(
             number(matchCount),
             config.compiler,
             config.buildFlags,
-            config.commitSha};
+            config.commitSha,
+            cell.text_checksum_fnv1a64,
+            cell.pattern_checksum_fnv1a64,
+            cell.input_checksum_fnv1a64,
+            cell.dna_corpus_checksum_fnv1a64,
+            cell.planted_offset};
 }
 
 std::vector<std::string> summaryFields(
@@ -156,7 +174,12 @@ std::vector<std::string> summaryFields(
             number(matchCount),
             config.compiler,
             config.buildFlags,
-            config.commitSha};
+            config.commitSha,
+            cell.text_checksum_fnv1a64,
+            cell.pattern_checksum_fnv1a64,
+            cell.input_checksum_fnv1a64,
+            cell.dna_corpus_checksum_fnv1a64,
+            cell.planted_offset};
 }
 
 void writeCsv(const std::filesystem::path& path,
@@ -170,12 +193,23 @@ void writeCsv(const std::filesystem::path& path,
 }
 
 void writeMetadata(const Config& config, const std::string& suite,
-                   std::size_t cellCount) {
+                   const std::vector<week2_benchmark::BenchmarkCell>& cells) {
     const auto path = config.outputDirectory / "metadata.txt";
     std::ofstream output(path, std::ios::binary);
     if (!output) throw std::runtime_error("cannot write " + path.string());
+    std::string dnaChecksum = "unavailable";
+    std::ostringstream insertionList;
+    bool firstDna = true;
+    for (const auto& cell : cells) {
+        if (cell.family != "dna") continue;
+        dnaChecksum = cell.dna_corpus_checksum_fnv1a64;
+        if (!firstDna) insertionList << ';';
+        firstDna = false;
+        insertionList << cell.cell_id << ':' << cell.planted_offset << ':'
+                      << cell.pattern.size() << ':' << cell.seed;
+    }
     output << "suite=" << suite << '\n'
-           << "cells=" << cellCount << '\n'
+           << "cells=" << cells.size() << '\n'
            << "warmups_per_algorithm_per_cell=1\n"
            << "measured_runs_per_algorithm_per_cell=9\n"
            << "median=sorted_sample_index_4_of_9\n"
@@ -185,13 +219,48 @@ void writeMetadata(const Config& config, const std::string& suite,
            << "commit_sha=" << config.commitSha << '\n'
            << "os=" << config.os << '\n'
            << "cpu=" << config.cpu << '\n'
+           << "power_source=" << config.powerSource << '\n'
            << "cell_seed_rule=0x42454E43485F3236 + cell_id; DNA uses 0x444E415F32303236 + DNA ordinal\n"
+           << "prng=std::mt19937_64\n"
+           << "random_symbol_mapping=std::uniform_int_distribution<unsigned int>(0, alphabet_size-1)\n"
+           << "cross_toolchain_reproducibility=std::uniform_int_distribution output sequence may differ across standard-library implementations; compare the committed input_manifest.csv checksums\n"
+           << "checksum=FNV-1a 64-bit, non-cryptographic input identity check\n"
+           << "input_checksum=FNV-1a over 64-bit little-endian text length, 64-bit little-endian pattern length, text bytes, then pattern bytes\n"
+           << "dna_corpus_seed=0x444E415F32303236\n"
+           << "dna_corpus_text_fnv1a64=" << dnaChecksum
+           << '\n'
+           << "dna_insertions=cell_id:offset:pattern_length:seed;"
+           << insertionList.str() << '\n'
            << "algorithm_order=rotating by measured run index; warm-up order KMP,Naive,Rabin-Karp\n"
            << "timed_region=complete search call including preprocessing and result vector construction\n"
            << "input_generation_and_csv_io=outside timed region\n"
            << "result_checksum=consumed after timer; sink prevents dead-code elimination\n"
            << "validation=all outputs checked against Naive before and after each timing call\n"
            << "rabin_karp_diagnostics=separate untimed pass\n";
+}
+
+void writeInputManifest(
+    const Config& config,
+    const std::vector<week2_benchmark::BenchmarkCell>& allCells) {
+    std::vector<std::string> rows;
+    rows.reserve(allCells.size());
+    for (const auto& cell : allCells) {
+        rows.push_back(csv({number(cell.cell_id),
+                            cell.input_case_id,
+                            cell.family,
+                            number(cell.seed),
+                            number(cell.text.size()),
+                            number(cell.pattern.size()),
+                            number(cell.alphabet_size),
+                            cell.text_checksum_fnv1a64,
+                            cell.pattern_checksum_fnv1a64,
+                            cell.input_checksum_fnv1a64,
+                            cell.dna_corpus_checksum_fnv1a64,
+                            cell.planted_offset,
+                            hexBytes(cell.pattern)}));
+    }
+    writeCsv(config.outputDirectory / "input_manifest.csv",
+             week2_benchmark::inputManifestCsvColumns(), rows);
 }
 
 void execute(const Config& config) {
@@ -290,7 +359,8 @@ void execute(const Config& config) {
              week2_benchmark::summaryCsvColumns(), summaryRows);
     writeCsv(config.outputDirectory / "rabin_karp_diagnostics.csv",
              week2_benchmark::diagnosticCsvColumns(), diagnosticRows);
-    writeMetadata(config, suite, selected.size());
+    writeMetadata(config, suite, selected);
+    writeInputManifest(config, selected);
     std::cout << "Benchmark " << suite << " PASS: cells=" << selected.size()
               << " raw_rows=" << rawRows.size()
               << " summary_rows=" << summaryRows.size()

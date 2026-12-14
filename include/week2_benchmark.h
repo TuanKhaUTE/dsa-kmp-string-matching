@@ -16,15 +16,22 @@ struct BenchmarkCell {
     std::size_t alphabet_size = 0;
     std::string text;
     std::string pattern;
+    std::string text_checksum_fnv1a64;
+    std::string pattern_checksum_fnv1a64;
+    std::string input_checksum_fnv1a64;
+    std::string dna_corpus_checksum_fnv1a64;
+    std::string planted_offset;
 };
 
 std::vector<BenchmarkCell> generateCoreCells();
 std::vector<std::size_t> smokeCellIndices();
 std::uint64_t exactOddMedian(std::vector<std::uint64_t> values);
+std::string fnv1a64Hex(const std::string& bytes);
 
 const std::vector<std::string>& rawCsvColumns();
 const std::vector<std::string>& summaryCsvColumns();
 const std::vector<std::string>& diagnosticCsvColumns();
+const std::vector<std::string>& inputManifestCsvColumns();
 std::string toCsvRecord(const std::vector<std::string>& fields);
 std::vector<std::string> parseCsvRecord(const std::string& record);
 
