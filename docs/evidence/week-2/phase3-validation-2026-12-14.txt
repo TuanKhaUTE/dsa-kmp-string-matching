@@ -1,0 +1,362 @@
+Week 2 Phase 3 full benchmark and regression validation
+Date: 2026-12-14 (Asia/Jakarta)
+Source commit SHA: 14fe399f1f1866e8c180733c60a20bea60c11bef
+Compiler path: D:\School\DSA\dsa-kmp-string-matching\tmp\msys2-toolchain\msys64\ucrt64\bin\g++.exe
+Command: .\tools\week2\build.ps1 -Compiler "D:\School\DSA\dsa-kmp-string-matching\tmp\msys2-toolchain\msys64\ucrt64\bin\g++.exe" -BenchmarkMode all -BenchmarkOutputDirectory docs/evidence/week-2/benchmark-full
+Output directory was verified absent before this run; historical Week 2 smoke evidence and baseline/results were not overwritten.
+--- actual regression and benchmark output ---
+Transcript note: baseline prints a trailing space for the empty-pattern LPS label; this line is displayed as [PASS] LPS: <empty pattern>.
+=== Build original baseline tests ===
+=== Run original baseline tests ===
+[PASS] Basic match
+[PASS] Overlapping matches
+[PASS] No match
+[PASS] Pattern longer than text
+[PASS] Exact match
+[PASS] Empty text
+[PASS] Empty pattern
+[PASS] Single character pattern
+[PASS] Multiple matches
+[PASS] Overlapping pattern
+[PASS] Both empty
+[PASS] Single character not found
+
+--- LPS Tests ---
+[PASS] LPS: ABABAC
+[PASS] LPS: AAAA
+[PASS] LPS: ABCDE
+[PASS] LPS: AABAACAABAA
+[PASS] LPS: <empty pattern>
+
+Tests passed: 17/17
+=== Build baseline benchmark validation ===
+=== Run baseline benchmark validation (not timing) ===
+[PASS] Natural small
+[PASS] Natural repeated
+[PASS] Adversarial no match
+[PASS] Adversarial overlap
+[PASS] Pattern absent
+
+Validation passed: 5/5
+=== Build Week 2 core tests ===
+=== Run Week 2 core tests ===
+[PASS] Basic match
+[PASS] No match
+[PASS] Exact match
+[PASS] Multiple matches
+[PASS] Overlapping matches
+[PASS] Empty text
+[PASS] Empty pattern
+[PASS] Both empty
+[PASS] Pattern longer than text
+[PASS] Single-character pattern
+[PASS] Repeated-prefix input
+[PASS] High-bit byte values
+[PASS] Full byte range
+[PASS] Embedded null bytes
+[PASS] Week 1 hand trace
+[PASS] Week 1 overlap trace
+[PASS] Adversarial repeated-prefix mismatch
+[PASS] Adversarial dense output
+[PASS] Week 1 prefix function trace abacab
+[PASS] True hash candidate is verified and returned
+[PASS] Forced false collision is rejected by production verifier
+[PASS] False collision is found after a rolling-hash slide
+[PASS] True match and false collision share one input with exact counters
+[PASS] Random differential: executed=10000 seed=0x4b4d505f32303236
+[PASS] Match-rich differential: executed=10000 seed=0x4d41544348524943 scenarios(pattern-from-text, planted, repetitive, alphabets, full-byte, embedded-NUL, overlap, negative)=1250,1250,1250,1250,1250,1250,1250,1250
+[PASS] LPS properties: executed=10000 patterns, length 0..200, seed=0x50495f50524f5031
+
+Week 2 core checks passed: 26/26 groups; fixed_cases=18 collision_assertions=4 differential_cases_executed=10000 match_rich_cases_executed=10000 LPS_patterns_executed=10000
+=== Build Week 2 benchmark generator/tests ===
+=== Run Week 2 benchmark generator/tests ===
+[PASS] Generator creates 93 deterministic cells (48/12/12/16/5) and smoke-cell outputs agree across all algorithms
+[PASS] Exact median, raw/summary/diagnostic CSV schemas, and escaping
+Week 2 benchmark unit checks passed: 2/2 groups
+=== Build three-algorithm benchmark runner ===
+=== Run full 93-cell Week 2 Phase 3 benchmark ===
+[PASS] core-000 random KMP median_ns=2000 matches=0
+[PASS] core-000 random Naive median_ns=900 matches=0
+[PASS] core-000 random Rabin-Karp median_ns=1300 matches=0
+[PASS] core-001 random KMP median_ns=1600 matches=0
+[PASS] core-001 random Naive median_ns=800 matches=0
+[PASS] core-001 random Rabin-Karp median_ns=1300 matches=0
+[PASS] core-002 random KMP median_ns=900 matches=0
+[PASS] core-002 random Naive median_ns=600 matches=0
+[PASS] core-002 random Rabin-Karp median_ns=1300 matches=0
+[PASS] core-003 random KMP median_ns=1900 matches=0
+[PASS] core-003 random Naive median_ns=900 matches=0
+[PASS] core-003 random Rabin-Karp median_ns=1300 matches=0
+[PASS] core-004 random KMP median_ns=1500 matches=0
+[PASS] core-004 random Naive median_ns=800 matches=0
+[PASS] core-004 random Rabin-Karp median_ns=1300 matches=0
+[PASS] core-005 random KMP median_ns=1000 matches=0
+[PASS] core-005 random Naive median_ns=500 matches=0
+[PASS] core-005 random Rabin-Karp median_ns=1200 matches=0
+[PASS] core-006 random KMP median_ns=3400 matches=0
+[PASS] core-006 random Naive median_ns=1100 matches=0
+[PASS] core-006 random Rabin-Karp median_ns=1400 matches=0
+[PASS] core-007 random KMP median_ns=2600 matches=0
+[PASS] core-007 random Naive median_ns=1300 matches=0
+[PASS] core-007 random Rabin-Karp median_ns=1400 matches=0
+[PASS] core-008 random KMP median_ns=1000 matches=0
+[PASS] core-008 random Naive median_ns=500 matches=0
+[PASS] core-008 random Rabin-Karp median_ns=1300 matches=0
+[PASS] core-009 random KMP median_ns=2500 matches=0
+[PASS] core-009 random Naive median_ns=500 matches=0
+[PASS] core-009 random Rabin-Karp median_ns=1500 matches=0
+[PASS] core-010 random KMP median_ns=2300 matches=0
+[PASS] core-010 random Naive median_ns=500 matches=0
+[PASS] core-010 random Rabin-Karp median_ns=1500 matches=0
+[PASS] core-011 random KMP median_ns=1200 matches=0
+[PASS] core-011 random Naive median_ns=300 matches=0
+[PASS] core-011 random Rabin-Karp median_ns=1500 matches=0
+[PASS] core-012 random KMP median_ns=54200 matches=0
+[PASS] core-012 random Naive median_ns=45700 matches=0
+[PASS] core-012 random Rabin-Karp median_ns=19900 matches=0
+[PASS] core-013 random KMP median_ns=20100 matches=0
+[PASS] core-013 random Naive median_ns=14000 matches=0
+[PASS] core-013 random Rabin-Karp median_ns=20000 matches=0
+[PASS] core-014 random KMP median_ns=15400 matches=0
+[PASS] core-014 random Naive median_ns=11200 matches=0
+[PASS] core-014 random Rabin-Karp median_ns=20400 matches=0
+[PASS] core-015 random KMP median_ns=50200 matches=0
+[PASS] core-015 random Naive median_ns=45600 matches=0
+[PASS] core-015 random Rabin-Karp median_ns=19900 matches=0
+[PASS] core-016 random KMP median_ns=22500 matches=0
+[PASS] core-016 random Naive median_ns=14500 matches=0
+[PASS] core-016 random Rabin-Karp median_ns=20000 matches=0
+[PASS] core-017 random KMP median_ns=13300 matches=0
+[PASS] core-017 random Naive median_ns=8600 matches=0
+[PASS] core-017 random Rabin-Karp median_ns=20000 matches=0
+[PASS] core-018 random KMP median_ns=54800 matches=0
+[PASS] core-018 random Naive median_ns=47100 matches=0
+[PASS] core-018 random Rabin-Karp median_ns=20000 matches=0
+[PASS] core-019 random KMP median_ns=19600 matches=0
+[PASS] core-019 random Naive median_ns=13400 matches=0
+[PASS] core-019 random Rabin-Karp median_ns=20100 matches=0
+[PASS] core-020 random KMP median_ns=13500 matches=0
+[PASS] core-020 random Naive median_ns=8000 matches=0
+[PASS] core-020 random Rabin-Karp median_ns=20000 matches=0
+[PASS] core-021 random KMP median_ns=59600 matches=0
+[PASS] core-021 random Naive median_ns=45500 matches=0
+[PASS] core-021 random Rabin-Karp median_ns=20200 matches=0
+[PASS] core-022 random KMP median_ns=20000 matches=0
+[PASS] core-022 random Naive median_ns=13300 matches=0
+[PASS] core-022 random Rabin-Karp median_ns=20200 matches=0
+[PASS] core-023 random KMP median_ns=13500 matches=0
+[PASS] core-023 random Naive median_ns=7600 matches=0
+[PASS] core-023 random Rabin-Karp median_ns=20200 matches=0
+[PASS] core-024 random KMP median_ns=1029600 matches=6
+[PASS] core-024 random Naive median_ns=846000 matches=6
+[PASS] core-024 random Rabin-Karp median_ns=325100 matches=6
+[PASS] core-025 random KMP median_ns=324000 matches=0
+[PASS] core-025 random Naive median_ns=254600 matches=0
+[PASS] core-025 random Rabin-Karp median_ns=328200 matches=0
+[PASS] core-026 random KMP median_ns=211400 matches=0
+[PASS] core-026 random Naive median_ns=128300 matches=0
+[PASS] core-026 random Rabin-Karp median_ns=325200 matches=0
+[PASS] core-027 random KMP median_ns=1003700 matches=0
+[PASS] core-027 random Naive median_ns=876800 matches=0
+[PASS] core-027 random Rabin-Karp median_ns=333700 matches=0
+[PASS] core-028 random KMP median_ns=324600 matches=0
+[PASS] core-028 random Naive median_ns=239400 matches=0
+[PASS] core-028 random Rabin-Karp median_ns=319400 matches=0
+[PASS] core-029 random KMP median_ns=219700 matches=0
+[PASS] core-029 random Naive median_ns=129000 matches=0
+[PASS] core-029 random Rabin-Karp median_ns=321400 matches=0
+[PASS] core-030 random KMP median_ns=1071000 matches=0
+[PASS] core-030 random Naive median_ns=835100 matches=0
+[PASS] core-030 random Rabin-Karp median_ns=335900 matches=0
+[PASS] core-031 random KMP median_ns=433900 matches=0
+[PASS] core-031 random Naive median_ns=269000 matches=0
+[PASS] core-031 random Rabin-Karp median_ns=348700 matches=0
+[PASS] core-032 random KMP median_ns=217800 matches=0
+[PASS] core-032 random Naive median_ns=131200 matches=0
+[PASS] core-032 random Rabin-Karp median_ns=335400 matches=0
+[PASS] core-033 random KMP median_ns=1048700 matches=0
+[PASS] core-033 random Naive median_ns=875100 matches=0
+[PASS] core-033 random Rabin-Karp median_ns=343900 matches=0
+[PASS] core-034 random KMP median_ns=367600 matches=0
+[PASS] core-034 random Naive median_ns=240400 matches=0
+[PASS] core-034 random Rabin-Karp median_ns=334800 matches=0
+[PASS] core-035 random KMP median_ns=216400 matches=0
+[PASS] core-035 random Naive median_ns=128700 matches=0
+[PASS] core-035 random Rabin-Karp median_ns=334100 matches=0
+[PASS] core-036 random KMP median_ns=4263000 matches=15
+[PASS] core-036 random Naive median_ns=3487300 matches=15
+[PASS] core-036 random Rabin-Karp median_ns=1369800 matches=15
+[PASS] core-037 random KMP median_ns=1487700 matches=0
+[PASS] core-037 random Naive median_ns=928600 matches=0
+[PASS] core-037 random Rabin-Karp median_ns=1429700 matches=0
+[PASS] core-038 random KMP median_ns=971200 matches=0
+[PASS] core-038 random Naive median_ns=643400 matches=0
+[PASS] core-038 random Rabin-Karp median_ns=1316600 matches=0
+[PASS] core-039 random KMP median_ns=4055000 matches=0
+[PASS] core-039 random Naive median_ns=3334800 matches=0
+[PASS] core-039 random Rabin-Karp median_ns=1324000 matches=0
+[PASS] core-040 random KMP median_ns=1260700 matches=0
+[PASS] core-040 random Naive median_ns=915400 matches=0
+[PASS] core-040 random Rabin-Karp median_ns=1257000 matches=0
+[PASS] core-041 random KMP median_ns=919800 matches=0
+[PASS] core-041 random Naive median_ns=528100 matches=0
+[PASS] core-041 random Rabin-Karp median_ns=1266600 matches=0
+[PASS] core-042 random KMP median_ns=3477400 matches=0
+[PASS] core-042 random Naive median_ns=2918800 matches=0
+[PASS] core-042 random Rabin-Karp median_ns=1261300 matches=0
+[PASS] core-043 random KMP median_ns=1254200 matches=0
+[PASS] core-043 random Naive median_ns=1010100 matches=0
+[PASS] core-043 random Rabin-Karp median_ns=1261600 matches=0
+[PASS] core-044 random KMP median_ns=864700 matches=0
+[PASS] core-044 random Naive median_ns=487400 matches=0
+[PASS] core-044 random Rabin-Karp median_ns=1291500 matches=0
+[PASS] core-045 random KMP median_ns=3701400 matches=0
+[PASS] core-045 random Naive median_ns=3060200 matches=0
+[PASS] core-045 random Rabin-Karp median_ns=1275100 matches=0
+[PASS] core-046 random KMP median_ns=1562800 matches=0
+[PASS] core-046 random Naive median_ns=1041900 matches=0
+[PASS] core-046 random Rabin-Karp median_ns=1298900 matches=0
+[PASS] core-047 random KMP median_ns=999800 matches=0
+[PASS] core-047 random Naive median_ns=654900 matches=0
+[PASS] core-047 random Rabin-Karp median_ns=1344400 matches=0
+[PASS] core-048 near_worst_case KMP median_ns=2500 matches=1
+[PASS] core-048 near_worst_case Naive median_ns=7800 matches=1
+[PASS] core-048 near_worst_case Rabin-Karp median_ns=1400 matches=1
+[PASS] core-049 near_worst_case KMP median_ns=2300 matches=1
+[PASS] core-049 near_worst_case Naive median_ns=31700 matches=1
+[PASS] core-049 near_worst_case Rabin-Karp median_ns=1300 matches=1
+[PASS] core-050 near_worst_case KMP median_ns=2700 matches=1
+[PASS] core-050 near_worst_case Naive median_ns=65000 matches=1
+[PASS] core-050 near_worst_case Rabin-Karp median_ns=1800 matches=1
+[PASS] core-051 near_worst_case KMP median_ns=40600 matches=1
+[PASS] core-051 near_worst_case Naive median_ns=190700 matches=1
+[PASS] core-051 near_worst_case Rabin-Karp median_ns=21900 matches=1
+[PASS] core-052 near_worst_case KMP median_ns=37500 matches=1
+[PASS] core-052 near_worst_case Naive median_ns=637800 matches=1
+[PASS] core-052 near_worst_case Rabin-Karp median_ns=22100 matches=1
+[PASS] core-053 near_worst_case KMP median_ns=47300 matches=1
+[PASS] core-053 near_worst_case Naive median_ns=2583200 matches=1
+[PASS] core-053 near_worst_case Rabin-Karp median_ns=26400 matches=1
+[PASS] core-054 near_worst_case KMP median_ns=671700 matches=1
+[PASS] core-054 near_worst_case Naive median_ns=2648100 matches=1
+[PASS] core-054 near_worst_case Rabin-Karp median_ns=341200 matches=1
+[PASS] core-055 near_worst_case KMP median_ns=590400 matches=1
+[PASS] core-055 near_worst_case Naive median_ns=10456400 matches=1
+[PASS] core-055 near_worst_case Rabin-Karp median_ns=320700 matches=1
+[PASS] core-056 near_worst_case KMP median_ns=591400 matches=1
+[PASS] core-056 near_worst_case Naive median_ns=36307300 matches=1
+[PASS] core-056 near_worst_case Rabin-Karp median_ns=325400 matches=1
+[PASS] core-057 near_worst_case KMP median_ns=2372200 matches=1
+[PASS] core-057 near_worst_case Naive median_ns=8792400 matches=1
+[PASS] core-057 near_worst_case Rabin-Karp median_ns=1294300 matches=1
+[PASS] core-058 near_worst_case KMP median_ns=3640000 matches=1
+[PASS] core-058 near_worst_case Naive median_ns=59974200 matches=1
+[PASS] core-058 near_worst_case Rabin-Karp median_ns=1836600 matches=1
+[PASS] core-059 near_worst_case KMP median_ns=3581900 matches=1
+[PASS] core-059 near_worst_case Naive median_ns=323757000 matches=1
+[PASS] core-059 near_worst_case Rabin-Karp median_ns=3153200 matches=1
+[PASS] core-060 repeated_prefix_no_match KMP median_ns=4600 matches=0
+[PASS] core-060 repeated_prefix_no_match Naive median_ns=22100 matches=0
+[PASS] core-060 repeated_prefix_no_match Rabin-Karp median_ns=3900 matches=0
+[PASS] core-061 repeated_prefix_no_match KMP median_ns=3200 matches=0
+[PASS] core-061 repeated_prefix_no_match Naive median_ns=56000 matches=0
+[PASS] core-061 repeated_prefix_no_match Rabin-Karp median_ns=2700 matches=0
+[PASS] core-062 repeated_prefix_no_match KMP median_ns=3900 matches=0
+[PASS] core-062 repeated_prefix_no_match Naive median_ns=115800 matches=0
+[PASS] core-062 repeated_prefix_no_match Rabin-Karp median_ns=3200 matches=0
+[PASS] core-063 repeated_prefix_no_match KMP median_ns=66400 matches=0
+[PASS] core-063 repeated_prefix_no_match Naive median_ns=362400 matches=0
+[PASS] core-063 repeated_prefix_no_match Rabin-Karp median_ns=59900 matches=0
+[PASS] core-064 repeated_prefix_no_match KMP median_ns=63500 matches=0
+[PASS] core-064 repeated_prefix_no_match Naive median_ns=1483300 matches=0
+[PASS] core-064 repeated_prefix_no_match Rabin-Karp median_ns=60100 matches=0
+[PASS] core-065 repeated_prefix_no_match KMP median_ns=47200 matches=0
+[PASS] core-065 repeated_prefix_no_match Naive median_ns=4476400 matches=0
+[PASS] core-065 repeated_prefix_no_match Rabin-Karp median_ns=40800 matches=0
+[PASS] core-066 repeated_prefix_no_match KMP median_ns=717700 matches=0
+[PASS] core-066 repeated_prefix_no_match Naive median_ns=5282600 matches=0
+[PASS] core-066 repeated_prefix_no_match Rabin-Karp median_ns=666000 matches=0
+[PASS] core-067 repeated_prefix_no_match KMP median_ns=1050900 matches=0
+[PASS] core-067 repeated_prefix_no_match Naive median_ns=23502700 matches=0
+[PASS] core-067 repeated_prefix_no_match Rabin-Karp median_ns=650100 matches=0
+[PASS] core-068 repeated_prefix_no_match KMP median_ns=1048400 matches=0
+[PASS] core-068 repeated_prefix_no_match Naive median_ns=97510400 matches=0
+[PASS] core-068 repeated_prefix_no_match Rabin-Karp median_ns=998700 matches=0
+[PASS] core-069 repeated_prefix_no_match KMP median_ns=3731700 matches=0
+[PASS] core-069 repeated_prefix_no_match Naive median_ns=21516100 matches=0
+[PASS] core-069 repeated_prefix_no_match Rabin-Karp median_ns=3713200 matches=0
+[PASS] core-070 repeated_prefix_no_match KMP median_ns=7947700 matches=0
+[PASS] core-070 repeated_prefix_no_match Naive median_ns=228094500 matches=0
+[PASS] core-070 repeated_prefix_no_match Rabin-Karp median_ns=7140400 matches=0
+[PASS] core-071 repeated_prefix_no_match KMP median_ns=4242800 matches=0
+[PASS] core-071 repeated_prefix_no_match Naive median_ns=328909300 matches=0
+[PASS] core-071 repeated_prefix_no_match Rabin-Karp median_ns=3121900 matches=0
+[PASS] core-072 dense_output KMP median_ns=3800 matches=1000
+[PASS] core-072 dense_output Naive median_ns=4000 matches=1000
+[PASS] core-072 dense_output Rabin-Karp median_ns=6100 matches=1000
+[PASS] core-073 dense_output KMP median_ns=3700 matches=993
+[PASS] core-073 dense_output Naive median_ns=7200 matches=993
+[PASS] core-073 dense_output Rabin-Karp median_ns=9600 matches=993
+[PASS] core-074 dense_output KMP median_ns=3600 matches=969
+[PASS] core-074 dense_output Naive median_ns=16700 matches=969
+[PASS] core-074 dense_output Rabin-Karp median_ns=23000 matches=969
+[PASS] core-075 dense_output KMP median_ns=4400 matches=873
+[PASS] core-075 dense_output Naive median_ns=78200 matches=873
+[PASS] core-075 dense_output Rabin-Karp median_ns=104700 matches=873
+[PASS] core-076 dense_output KMP median_ns=45900 matches=16000
+[PASS] core-076 dense_output Naive median_ns=51600 matches=16000
+[PASS] core-076 dense_output Rabin-Karp median_ns=59500 matches=16000
+[PASS] core-077 dense_output KMP median_ns=45900 matches=15993
+[PASS] core-077 dense_output Naive median_ns=102900 matches=15993
+[PASS] core-077 dense_output Rabin-Karp median_ns=182100 matches=15993
+[PASS] core-078 dense_output KMP median_ns=46900 matches=15969
+[PASS] core-078 dense_output Naive median_ns=274600 matches=15969
+[PASS] core-078 dense_output Rabin-Karp median_ns=457700 matches=15969
+[PASS] core-079 dense_output KMP median_ns=49800 matches=15873
+[PASS] core-079 dense_output Naive median_ns=1461100 matches=15873
+[PASS] core-079 dense_output Rabin-Karp median_ns=1742300 matches=15873
+[PASS] core-080 dense_output KMP median_ns=1089300 matches=256000
+[PASS] core-080 dense_output Naive median_ns=1327100 matches=256000
+[PASS] core-080 dense_output Rabin-Karp median_ns=1344500 matches=256000
+[PASS] core-081 dense_output KMP median_ns=1403000 matches=255993
+[PASS] core-081 dense_output Naive median_ns=3218500 matches=255993
+[PASS] core-081 dense_output Rabin-Karp median_ns=4015100 matches=255993
+[PASS] core-082 dense_output KMP median_ns=1481500 matches=255969
+[PASS] core-082 dense_output Naive median_ns=7864300 matches=255969
+[PASS] core-082 dense_output Rabin-Karp median_ns=10518100 matches=255969
+[PASS] core-083 dense_output KMP median_ns=1519100 matches=255873
+[PASS] core-083 dense_output Naive median_ns=28670100 matches=255873
+[PASS] core-083 dense_output Rabin-Karp median_ns=44079600 matches=255873
+[PASS] core-084 dense_output KMP median_ns=8549900 matches=1000000
+[PASS] core-084 dense_output Naive median_ns=7551600 matches=1000000
+[PASS] core-084 dense_output Rabin-Karp median_ns=8749700 matches=1000000
+[PASS] core-085 dense_output KMP median_ns=5384900 matches=999993
+[PASS] core-085 dense_output Naive median_ns=10926700 matches=999993
+[PASS] core-085 dense_output Rabin-Karp median_ns=13288900 matches=999993
+[PASS] core-086 dense_output KMP median_ns=6002800 matches=999969
+[PASS] core-086 dense_output Naive median_ns=23531800 matches=999969
+[PASS] core-086 dense_output Rabin-Karp median_ns=31834500 matches=999969
+[PASS] core-087 dense_output KMP median_ns=8755500 matches=999873
+[PASS] core-087 dense_output Naive median_ns=87186100 matches=999873
+[PASS] core-087 dense_output Rabin-Karp median_ns=157736700 matches=999873
+[PASS] core-088 dna KMP median_ns=5342400 matches=20
+[PASS] core-088 dna Naive median_ns=3864300 matches=20
+[PASS] core-088 dna Rabin-Karp median_ns=2850900 matches=20
+[PASS] core-089 dna KMP median_ns=5797800 matches=1
+[PASS] core-089 dna Naive median_ns=4423000 matches=1
+[PASS] core-089 dna Rabin-Karp median_ns=2973400 matches=1
+[PASS] core-090 dna KMP median_ns=5264400 matches=1
+[PASS] core-090 dna Naive median_ns=4227700 matches=1
+[PASS] core-090 dna Rabin-Karp median_ns=2790900 matches=1
+[PASS] core-091 dna KMP median_ns=5773100 matches=1
+[PASS] core-091 dna Naive median_ns=4811500 matches=1
+[PASS] core-091 dna Rabin-Karp median_ns=2995500 matches=1
+[PASS] core-092 dna KMP median_ns=5188400 matches=1
+[PASS] core-092 dna Naive median_ns=4147200 matches=1
+[PASS] core-092 dna Rabin-Karp median_ns=2651900 matches=1
+Benchmark core-93 PASS: cells=93 raw_rows=2511 summary_rows=279 diagnostics_rows=93 sink=17623875299124592405
+=== Validate all benchmark CSV outputs ===
+[PASS] core-93 CSV: cells=93 raw_rows=2511 summary_rows=279 diagnostic_rows=93 manifest_rows=93
+[PASS] 8 negative CSV corruption cases rejected
+All requested Week 2 validation suites passed; benchmark mode=all.
+BUILD_TOTAL_ELAPSED_MS=68342
