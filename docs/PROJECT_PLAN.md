@@ -2,8 +2,8 @@
 
 **Sinh viên:** Trần Tuấn Kha (23110028)<br>
 **Đề tài:** KMP String Matching<br>
-**Ngày cập nhật:** 14/12/2026<br>
-**Trạng thái:** Week 1 được duyệt theo phản hồi sinh viên cung cấp; Week 2 Phase 1–3 và hồ sơ closeout kỹ thuật đã chuẩn bị; student time/review/reflection/teach-back còn chờ.
+**Ngày cập nhật:** 17/12/2026<br>
+**Trạng thái:** Week 1 được duyệt theo phản hồi sinh viên cung cấp. Week 2 đã closeout kỹ thuật. Week 3 Phase 1–2 đã chạy, Phase 3 còn chờ.
 
 ## Mục tiêu
 
@@ -49,13 +49,13 @@ Core source/tests/build script/evidence và complexity draft hiện có. Các l�
 - Research reproduction 600 cases giữ riêng; alphabet size 320 cần symbol kernel `std::vector<std::uint16_t>` (codes 0..319), không mã hóa thành UTF-8 bytes. Hai nội dung này chưa làm.
 - Không thay đổi historical `baseline/results/`. Cả ba phase của Week 2 đã có technical artifact; student time, review/reflection và teach-back cá nhân vẫn chờ.
 
-## Week 3 — phân tích thực nghiệm và nghiên cứu (kế hoạch, chưa bắt đầu)
+## Week 3 — phân tích thực nghiệm và nghiên cứu
 
-- Tái lập 600 research cases; hỗ trợ alphabet 320 bằng kernel symbol-level `uint16_t`.
-- Kiểm chứng quantitative claim của paper từ protocol và dữ liệu; ghi deviations.
+- Phase 1 thêm kernel `uint16_t`. Phase 2 đã chạy 600 case, xem [protocol](reports/week-3/RESEARCH_PROTOCOL.md) và [phân tích](reports/week-3/RESEARCH_ANALYSIS.md).
+- Đối chiếu claim 3/600 với kết quả 97/600 theo median và ghi sai khác phương pháp trong [Phase 2](reports/week-3/PHASE2.md).
 - Chạy một optimization experiment có before/after trên cùng inputs/build environment.
 - So empirical results với lý thuyết, giữ riêng `O(m*occ)` và `O(m*c)`.
-- Chỉ mở implementation/experiments sau khi Week 2 closeout được nộp; chi tiết kế hoạch ở [`WEEK3_PLAN.md`](reports/week-2/WEEK3_PLAN.md).
+- Phase 3 optimization và báo cáo nộp cuối tuần còn chờ. Giờ sinh viên và teach-back cá nhân chưa xác nhận.
 
 ## Week 4 — corpus, tổng hợp và bảo vệ (chưa bắt đầu)
 

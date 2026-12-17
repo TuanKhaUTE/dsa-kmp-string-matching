@@ -60,3 +60,13 @@ Trong rubric, A1/A4/A5 được chấm theo nhóm; A2/A3 được chấm riêng 
 | A3 | [AI log](../AI_USAGE_LOG.md) ghi thay đổi và phương pháp kiểm tra | Em tự viết reflection và xác nhận phần đã kiểm tra |
 | A4 | Project 17, prefix function, string algorithms, complexity | Đối chiếu syllabus chính thức khi có |
 | A5 | Hướng dẫn chạy và evidence Phase 1 | Báo cáo hoàn chỉnh Week 3 và các phase tiếp theo còn chờ |
+
+## Week 3 Phase 2 — cập nhật A1–A5
+
+| Mục | Evidence | Còn thiếu |
+|---|---|---|
+| A1 | [Phase 2](reports/week-3/PHASE2.md), 600 case, raw/summary/manifest/diagnostics, regression và commit timestamps | Giờ làm thực tế chờ em xác nhận |
+| A2 | Câu hỏi teach-back và giải thích methodology trong Phase 2 | Em tự trình bày, làm ví dụ và trả lời check-in |
+| A3 | AI Usage Log ghi công cụ, output và phương pháp kiểm tra | Reflection cá nhân chờ em |
+| A4 | Project 17, prefix function, failure links, rolling hash và complexity | Đối chiếu syllabus chính thức khi có |
+| A5 | Protocol, phân tích, biểu đồ và hướng dẫn tái lập có sẵn | Optimization Phase 3, báo cáo cuối tuần và xác nhận cá nhân còn chờ |

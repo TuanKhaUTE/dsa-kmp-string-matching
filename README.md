@@ -3,7 +3,17 @@
 **Sinh viên:** Trần Tuấn Kha (23110028)<br>
 **Giảng viên:** Huỳnh Xuân Phụng<br>
 **Ngày cập nhật:** 17/12/2026
-**Tiến độ:** Week 3 Phase 1 có kernel symbol và kiểm thử. Research reproduction và tối ưu còn chờ. Giờ sinh viên, reflection và teach-back cá nhân chưa xác nhận.
+**Tiến độ:** Week 3 Phase 1 và Phase 2 research reproduction đã chạy. Tối ưu và báo cáo cuối tuần còn chờ. Giờ sinh viên, reflection và teach-back cá nhân chưa xác nhận.
+
+## Week 3 Phase 2
+
+- [Protocol nghiên cứu](docs/reports/week-3/RESEARCH_PROTOCOL.md)
+- [Kết quả và hướng dẫn tái lập](docs/reports/week-3/PHASE2.md)
+- [Phân tích](docs/reports/week-3/RESEARCH_ANALYSIS.md)
+- [Raw, summary, manifest, diagnostics và biểu đồ](docs/evidence/week-3/research-full/)
+- [Regression log](docs/evidence/week-3/regression-2026-12-17.txt)
+
+Đã chạy 600 case, 16.200 timing rows và 1.800 summary rows. KMP nhanh hơn Naive ở 97/600 case theo median. Kết quả khác claim 3/600 của bài báo trong điều kiện đo có điều chỉnh. Phase 3 chưa thực hiện.
 
 ## Week 3 Phase 1
 

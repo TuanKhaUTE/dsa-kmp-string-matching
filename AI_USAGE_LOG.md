@@ -169,3 +169,11 @@ Thêm một mục mới cho từng tương tác đáng kể: ngày thực tế; 
 - **Công cụ và output:** Codex hỗ trợ đọc repository, rubric, thêm API riêng cho KMP/Naive/Rabin–Karp, test và script build. Giữ nguyên baseline và dữ liệu Week 1–2.
 - **Kiểm tra:** G++ C++17 chạy 20.000 differential cases, 10.000 LPS properties, edge cases và collision dựng theo modulo. Transcript ở `docs/evidence/week-3/phase1-validation-2026-12-17.txt`. Test đối chiếu với `std::search` và kiểm tra border trực tiếp.
 - **Điều chỉnh thiết kế:** Dùng chỉ số symbol `size_t` và API riêng để giữ nguyên hợp đồng byte. Hash trùng vẫn phải xác minh từng symbol. Đây là công việc và kiểm tra do AI/tool thực hiện. Em chưa xác nhận review độc lập hay reflection.
+
+## 2026-12-17 — Week 3 Phase 2
+
+- **Yêu cầu:** Đối chiếu paper Amir et al., tái lập 600 case, kiểm tra dữ liệu, phân tích và lưu evidence.
+- **Output AI:** Codex đọc paper và source công khai, xây generator, runner, validator, chạy benchmark, regression và tạo phân tích. Ghi chi tiết tại [Phase 2](docs/reports/week-3/PHASE2.md).
+- **Điểm cần điều chỉnh:** Paper dùng trung bình theo 10 test, trong khi benchmark yêu cầu median 9 lượt. Công cụ tính cả hai, phân biệt 600 case với 60 tổ hợp. Kết quả 97/600 theo median khác claim 3/600.
+- **Kiểm tra:** Tái sinh manifest, so output với oracle, kiểm tra 16.200 raw rows, 1.800 summary rows và 600 diagnostics. 10 kiểm tra âm PASS. ASan/UBSan không build được vì thiếu runtime. CPU được đọc bằng reg.exe sau khi chạy.
+- **Phần cá nhân:** Đây là kiểm tra do AI/tool thực hiện. Em cần tự kiểm chứng phương pháp, giải thích kết quả, ghi giờ thực tế và viết reflection. Chưa có xác nhận teach-back độc lập.

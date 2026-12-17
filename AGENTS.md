@@ -1,5 +1,12 @@
 # Hướng dẫn làm việc trong repository
 
+## Cập nhật Week 3 Phase 2 — 17/12/2026
+
+- Research reproduction đã chạy 600 case, lưu riêng ở `docs/evidence/week-3/research-full/`. Không ghi đè dữ liệu này khi chạy lại.
+- Xem `docs/reports/week-3/RESEARCH_PROTOCOL.md`, `RESEARCH_ANALYSIS.md` và `PHASE2.md` về protocol, sai khác và hướng dẫn tái lập.
+- KMP nhanh hơn Naive ở 97/600 case theo median. Phase 3 optimization và báo cáo nộp cuối Week 3 chưa thực hiện.
+- Baseline và evidence Week 1–2 giữ nguyên. Test do công cụ chạy, giờ làm, reflection và teach-back cá nhân vẫn chờ em xác nhận.
+
 ## Cập nhật Week 3 Phase 1 — 17/12/2026
 
 - Kernel symbol riêng dùng `uint16_t` tại `include/symbol_search.h` và `src/symbol_search.cpp`. Giữ API byte và toàn bộ baseline, evidence Week 1–2 nguyên trạng.
