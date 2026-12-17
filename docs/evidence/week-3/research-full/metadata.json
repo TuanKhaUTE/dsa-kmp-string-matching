@@ -1,0 +1,19 @@
+{
+  "source_commit": "2d57462b77dfcf1018fafcae6cd4f78ff89b5c79",
+  "compiler": "g++.exe (Rev7, Built by MSYS2 project) 16.2.0",
+  "flags": "-std=c++17 -O2 -Wall -Wextra -Wpedantic -Iinclude",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+  "ram_bytes": 8261197824,
+  "os": "Microsoft Windows 10.0.26200",
+  "utc_start": "2026-12-17T03:25:17.1772521Z",
+  "utc_end": "2026-12-17T03:25:58.5145899Z",
+  "cases": 600,
+  "text_symbols": 1000000,
+  "warmups_per_algorithm": 1,
+  "timed_runs_per_algorithm": 9,
+  "hash_base": 65537,
+  "seed_base_hex": "0x4B4D505F50415045",
+  "timing": "steady_clock; search including preprocessing and output allocation",
+  "order": "rotated per case and round",
+  "cpu_metadata_method": "Windows reg.exe query on the same host after the run; initial PowerShell registry read failed"
+}

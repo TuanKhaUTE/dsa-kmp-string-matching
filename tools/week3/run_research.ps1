@@ -31,7 +31,12 @@ try {
     $ram = "unavailable"
     try {
         $cpu = (Get-ItemProperty 'HKLM:\HARDWARE\DESCRIPTION\System\CentralProcessor\0').ProcessorNameString
-    } catch { }
+    } catch {
+        try {
+            $entry = (& reg.exe query 'HKLM\HARDWARE\DESCRIPTION\System\CentralProcessor\0' /v ProcessorNameString) -match 'ProcessorNameString'
+            if ($entry -match 'REG_SZ\s+(.+)$') { $cpu = $Matches[1].Trim() }
+        } catch { }
+    }
     try {
         Add-Type -AssemblyName Microsoft.VisualBasic
         $ram = [Microsoft.VisualBasic.Devices.ComputerInfo]::new().TotalPhysicalMemory

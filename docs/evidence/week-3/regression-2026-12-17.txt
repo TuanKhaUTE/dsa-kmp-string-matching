@@ -1,0 +1,92 @@
+Transcript note: trailing whitespace removed from baseline output.
+UTC start: 2026-12-17T03:27:23.3552772Z
+Source: 2d57462b77dfcf1018fafcae6cd4f78ff89b5c79
+Compiler: g++.exe (Rev7, Built by MSYS2 project) 16.2.0
+Commands: validate_phase1.ps1; week2/build.ps1 -BenchmarkMode none; GCC -fsanitize=address,undefined
+--- Phase 1 ---
+UTC start: 2026-12-17T03:27:23.3940542Z
+Source HEAD: 2d57462b77dfcf1018fafcae6cd4f78ff89b5c79
+Compiler: g++.exe (Rev7, Built by MSYS2 project) 16.2.0
+Command: g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Iinclude src/symbol_search.cpp tests/week3_symbol_tests.cpp -o build/week3/symbol-tests.exe
+[PASS] fixed, alphabet and collision tests
+[PASS] adversarial tests
+[PASS] differential=20000 LPS_properties=10000 seed=0x5745454b33504831
+UTC end: 2026-12-17T03:27:25.8207615Z
+Phase 1 symbol validation PASS
+--- Week 2 regression ---
+=== Build original baseline tests ===
+=== Run original baseline tests ===
+[PASS] Basic match
+[PASS] Overlapping matches
+[PASS] No match
+[PASS] Pattern longer than text
+[PASS] Exact match
+[PASS] Empty text
+[PASS] Empty pattern
+[PASS] Single character pattern
+[PASS] Multiple matches
+[PASS] Overlapping pattern
+[PASS] Both empty
+[PASS] Single character not found
+
+--- LPS Tests ---
+[PASS] LPS: ABABAC
+[PASS] LPS: AAAA
+[PASS] LPS: ABCDE
+[PASS] LPS: AABAACAABAA
+[PASS] LPS:
+
+Tests passed: 17/17
+=== Build baseline benchmark validation ===
+=== Run baseline benchmark validation (not timing) ===
+[PASS] Natural small
+[PASS] Natural repeated
+[PASS] Adversarial no match
+[PASS] Adversarial overlap
+[PASS] Pattern absent
+
+Validation passed: 5/5
+=== Build Week 2 core tests ===
+=== Run Week 2 core tests ===
+[PASS] Basic match
+[PASS] No match
+[PASS] Exact match
+[PASS] Multiple matches
+[PASS] Overlapping matches
+[PASS] Empty text
+[PASS] Empty pattern
+[PASS] Both empty
+[PASS] Pattern longer than text
+[PASS] Single-character pattern
+[PASS] Repeated-prefix input
+[PASS] High-bit byte values
+[PASS] Full byte range
+[PASS] Embedded null bytes
+[PASS] Week 1 hand trace
+[PASS] Week 1 overlap trace
+[PASS] Adversarial repeated-prefix mismatch
+[PASS] Adversarial dense output
+[PASS] Week 1 prefix function trace abacab
+[PASS] True hash candidate is verified and returned
+[PASS] Forced false collision is rejected by production verifier
+[PASS] False collision is found after a rolling-hash slide
+[PASS] True match and false collision share one input with exact counters
+[PASS] Random differential: executed=10000 seed=0x4b4d505f32303236
+[PASS] Match-rich differential: executed=10000 seed=0x4d41544348524943 scenarios(pattern-from-text, planted, repetitive, alphabets, full-byte, embedded-NUL, overlap, negative)=1250,1250,1250,1250,1250,1250,1250,1250
+[PASS] LPS properties: executed=10000 patterns, length 0..200, seed=0x50495f50524f5031
+
+Week 2 core checks passed: 26/26 groups; fixed_cases=18 collision_assertions=4 differential_cases_executed=10000 match_rich_cases_executed=10000 LPS_patterns_executed=10000
+=== Build Week 2 benchmark generator/tests ===
+=== Run Week 2 benchmark generator/tests ===
+[PASS] Generator creates 93 deterministic cells (48/12/12/16/5) and smoke-cell outputs agree across all algorithms
+[PASS] Exact median, raw/summary/diagnostic CSV schemas, and escaping
+Week 2 benchmark unit checks passed: 2/2 groups
+=== Build three-algorithm benchmark runner ===
+=== Benchmark execution skipped by request ===
+All requested Week 2 validation suites passed; benchmark mode=none.
+BUILD_TOTAL_ELAPSED_MS=27225
+Sanitizer exit code: 1
+D:/School/DSA/dsa-kmp-string-matching/tmp/msys2-toolchain/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: cannot find -lasan: No such file or directory
+D:/School/DSA/dsa-kmp-string-matching/tmp/msys2-toolchain/msys64/ucrt64/bin/../lib/gcc/x86_64-w64-mingw32/16.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: cannot find -lubsan: No such file or directory
+collect2.exe: error: ld returned 1 exit status
+UTC end: 2026-12-17T03:27:55.2357540Z
