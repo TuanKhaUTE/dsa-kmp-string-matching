@@ -1,5 +1,11 @@
 # Hướng dẫn làm việc trong repository
 
+## Cập nhật Week 3 Phase 1 — 17/12/2026
+
+- Kernel symbol riêng dùng `uint16_t` tại `include/symbol_search.h` và `src/symbol_search.cpp`. Giữ API byte và toàn bộ baseline, evidence Week 1–2 nguyên trạng.
+- Kiểm thử và UTC thực tế ở `docs/evidence/week-3/phase1-validation-2026-12-17.txt`. Research reproduction và optimization chưa chạy. Xem `docs/reports/week-3/PHASE1.md`.
+- Test do AI/tool chạy. Em còn cần tự hand-trace, giải thích và viết reflection. Không ghi giờ sinh viên khi chưa xác nhận.
+
 - Tài liệu giải thích viết bằng tiếng Việt tự nhiên; tên hàm, biến và commit message viết bằng tiếng Anh.
 - Repository kế thừa đã xác minh: [tobyasteria/KMP-String-Matching](https://github.com/tobyasteria/KMP-String-Matching), `main` tại `faea3a8c09ba217b797a2b40d97567538329c371`, 39 commit reachable, C++17. Bản source được lưu trong `baseline/`; lịch sử và author gốc là parent thứ hai của merge commit `36299ed78615083eb04dc0d26c37bc7760e66ba0`. Phân biệt rõ source/commit của nhóm trước với tài liệu và công việc mới của Trần Tuấn Kha.
 - Không push vào repo nguồn, không force-push, không rewrite lịch sử baseline hay lịch sử cá nhân. Không đổi visibility khi chưa hoàn tất kiểm tra dữ liệu và chưa có xác nhận phù hợp.

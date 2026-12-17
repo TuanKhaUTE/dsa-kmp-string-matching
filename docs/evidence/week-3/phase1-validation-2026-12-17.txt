@@ -1,0 +1,13 @@
+Week 3 Phase 1 symbol validation
+Invocation: .\tools\week3\validate_phase1.ps1 -Compiler <local MSYS2 UCRT64 g++.exe>
+Platform: Microsoft Windows 10.0.26200
+Scope: new symbol kernels only; no timing benchmark or research reproduction.
+UTC start: 2026-12-17T02:39:38.3636747Z
+Source HEAD: 86b3e6500bf7770c797b6a35bec7e7ee1581ee79
+Compiler: g++.exe (Rev7, Built by MSYS2 project) 16.2.0
+Command: g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Iinclude src/symbol_search.cpp tests/week3_symbol_tests.cpp -o build/week3/symbol-tests.exe
+[PASS] fixed, alphabet and collision tests
+[PASS] adversarial tests
+[PASS] differential=20000 LPS_properties=10000 seed=0x5745454b33504831
+UTC end: 2026-12-17T02:39:40.7542783Z
+Phase 1 symbol validation PASS

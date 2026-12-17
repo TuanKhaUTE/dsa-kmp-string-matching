@@ -162,3 +162,10 @@ Thêm một mục mới cho từng tương tác đáng kể: ngày thực tế; 
 - **Output:** Viết lại REPORT.md và nội dung portal với heading/bảng rõ ràng; tạo lại Word report chính thức trong docs/reports/week-2/; rút gọn WEEK2_AI_DECLARATION.txt; làm gọn WORK_LOG.md; cập nhật rubric A1–A5; thêm walkthrough Rabin–Karp, invariant, phép tính rolling hash ab→ba, collision verification, complexity, câu hỏi tự luyện và reflection prompts.
 - **Kiểm chứng:** Giữ nguyên code, baseline và benchmark files. DOCX validator xác nhận 2 sections, 14 tables, 4 embedded images, Times New Roman, màu đen, header/footer trống và nội dung. Link checker và Git diff check được chạy. Renderer đóng gói không có LibreOffice; Word COM trả 80070005 Access Denied, nên không xem được render của bản Word cuối.
 - **Human work:** Actual student hours vẫn chờ em xác nhận. Reflection và teach-back guide là phần chuẩn bị; không ghi thành teach-back/reflection đã hoàn tất.
+
+## 2026-12-17 — Week 3 Phase 1
+
+- **Yêu cầu:** Triển khai kernel symbol `uint16_t` cho alphabet 320, thêm unit/edge/differential tests và ghi evidence theo rubric.
+- **Công cụ và output:** Codex hỗ trợ đọc repository, rubric, thêm API riêng cho KMP/Naive/Rabin–Karp, test và script build. Giữ nguyên baseline và dữ liệu Week 1–2.
+- **Kiểm tra:** G++ C++17 chạy 20.000 differential cases, 10.000 LPS properties, edge cases và collision dựng theo modulo. Transcript ở `docs/evidence/week-3/phase1-validation-2026-12-17.txt`. Test đối chiếu với `std::search` và kiểm tra border trực tiếp.
+- **Điều chỉnh thiết kế:** Dùng chỉ số symbol `size_t` và API riêng để giữ nguyên hợp đồng byte. Hash trùng vẫn phải xác minh từng symbol. Đây là công việc và kiểm tra do AI/tool thực hiện. Em chưa xác nhận review độc lập hay reflection.

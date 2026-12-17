@@ -2,8 +2,18 @@
 
 **Sinh viên:** Trần Tuấn Kha (23110028)<br>
 **Giảng viên:** Huỳnh Xuân Phụng<br>
-**Ngày cập nhật:** 14/12/2026
-**Tiến độ:** Week 2 Phase 1–3 technical artifacts đã hoàn tất, gồm full 93-cell benchmark; giờ sinh viên, reflection và teach-back cá nhân chưa xác nhận.
+**Ngày cập nhật:** 17/12/2026
+**Tiến độ:** Week 3 Phase 1 có kernel symbol và kiểm thử. Research reproduction và tối ưu còn chờ. Giờ sinh viên, reflection và teach-back cá nhân chưa xác nhận.
+
+## Week 3 Phase 1
+
+API riêng ở [symbol_search.h](include/symbol_search.h) tìm theo symbol `uint16_t`, hỗ trợ trực tiếp alphabet 0–319. KMP, Naive và Rabin–Karp trả vị trí symbol 0-based, giữ overlap. Pattern rỗng hoặc dài hơn text trả danh sách rỗng. API byte và baseline giữ nguyên.
+
+```powershell
+.\tools\week3\validate_phase1.ps1 -Compiler 'C:\path\to\g++.exe'
+```
+
+Xem [thiết kế và đối chiếu rubric](docs/reports/week-3/PHASE1.md) và [transcript kiểm thử](docs/evidence/week-3/phase1-validation-2026-12-17.txt). Chưa chạy benchmark nghiên cứu hoặc thí nghiệm tối ưu.
 
 ## Week 2 closeout
 
@@ -11,7 +21,7 @@
 - [AI declaration fields](WEEK2_AI_DECLARATION.txt)
 - [Progress report](docs/reports/week-2/REPORT.md)
 - [Word progress report](docs/reports/week-2/DSA_Week2_ProgressReport_KMP.docx)
-- [Week 3 plan (not started)](docs/reports/week-2/WEEK3_PLAN.md)
+- [Week 3 plan tại thời điểm closeout Week 2](docs/reports/week-2/WEEK3_PLAN.md)
 
 Theo chỉ đạo của giảng viên được em cung cấp, project kế thừa bài của hai sinh viên vòng trước. Baseline đã xác minh là [tobyasteria/KMP-String-Matching](https://github.com/tobyasteria/KMP-String-Matching), `main` tại `faea3a8c09ba217b797a2b40d97567538329c371`, 39 commit reachable, C++17. Snapshot nằm trong [`baseline/`](baseline/). Merge commit tích hợp giữ baseline SHA làm parent thứ hai; source gốc không bị sửa hoặc push.
 

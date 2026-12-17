@@ -50,3 +50,13 @@ Trong rubric, A1/A4/A5 được chấm theo nhóm; A2/A3 được chấm riêng 
 | B4 — code/docs/history | Incremental code/docs/evidence commits, PowerShell workflow; source/tests ngoài baseline. | Full tests/evidence PASS; closeout report/portal/Word prepared; baseline/history và `baseline/results/` giữ nguyên. |
 | A2/D — individual teach-back/defense | Guide câu hỏi và ví dụ có trong report; chưa có kết quả sinh viên tự trình bày. | Em tự hoàn thành phần trình bày/live modification. |
 | E — AI transparency/reflection | AI Usage Log và khai báo Week 2 ghi công cụ, output, điều chỉnh và kiểm tra. | Em tự viết reflection cá nhân. |
+
+## Week 3 Phase 1 — A1–A5
+
+| Tiêu chí | Bằng chứng | Việc còn lại |
+|---|---|---|
+| A1 | Kernel `uint16_t`, test source và [transcript UTC](evidence/week-3/phase1-validation-2026-12-17.txt) | Research và thí nghiệm tối ưu chưa chạy |
+| A2 | [Invariant và thiết kế](reports/week-3/PHASE1.md) | Em tự hand-trace và giải thích khi check-in |
+| A3 | [AI log](../AI_USAGE_LOG.md) ghi thay đổi và phương pháp kiểm tra | Em tự viết reflection và xác nhận phần đã kiểm tra |
+| A4 | Project 17, prefix function, string algorithms, complexity | Đối chiếu syllabus chính thức khi có |
+| A5 | Hướng dẫn chạy và evidence Phase 1 | Báo cáo hoàn chỉnh Week 3 và các phase tiếp theo còn chờ |
