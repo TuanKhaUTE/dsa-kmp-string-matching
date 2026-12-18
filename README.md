@@ -3,14 +3,17 @@
 **Sinh viên:** Trần Tuấn Kha (23110028)<br>
 **Giảng viên:** Huỳnh Xuân Phụng<br>
 **Ngày cập nhật:** 18/12/2026
-**Tiến độ:** Week 3 Phase 1–2 đã chạy. Phase 3 có harness và hướng dẫn, chờ sinh viên viết After. Báo cáo cuối tuần, giờ sinh viên và teach-back còn chờ.
+**Tiến độ:** Week 3 Phase 1–3 đã có kết quả kỹ thuật. Báo cáo cuối tuần, giờ sinh viên và teach-back còn chờ.
 
 ## Week 3 Phase 3
 
-- [Phân tích và hướng dẫn tự chỉnh KMP](docs/reports/week-3/OPTIMIZATION_GUIDE.md)
-- [Regression log](docs/evidence/week-3/phase3-preparation-2026-12-18.txt)
+- [Báo cáo kỹ thuật Phase 3](docs/reports/week-3/PHASE3.md)
+- [Dữ liệu Before/After](docs/evidence/week-3/optimization-full/)
+- [Biểu đồ](docs/evidence/week-3/optimization-analysis/speedup.svg)
+- [Regression log](docs/evidence/week-3/phase3-regression-2026-12-18.txt)
+- [Hướng dẫn thiết kế ban đầu](docs/reports/week-3/OPTIMIZATION_GUIDE.md)
 
-Chạy kiểm tra Before và harness bằng `.\tools\week3\prepare_optimization.ps1 -Regression` với G++ C++17 trong PATH. Sau khi sinh viên viết `src/student_kmp.cpp`, truyền `-StudentSource src/student_kmp.cpp` để kiểm tra After. Chỉ thêm `-Run` và thư mục output mới khi sẵn sàng đo cặp.
+Chạy kiểm tra bằng `.\tools\week3\prepare_optimization.ps1 -StudentSource src/student_kmp.cpp -Regression` với G++ C++17 trong PATH. Thêm `-Run -OutputDirectory build/week3/optimization-rerun` để đo vào thư mục mới.
 
 ## Week 3 Phase 2
 
@@ -20,7 +23,7 @@ Chạy kiểm tra Before và harness bằng `.\tools\week3\prepare_optimization.
 - [Raw, summary, manifest, diagnostics và biểu đồ](docs/evidence/week-3/research-full/)
 - [Regression log](docs/evidence/week-3/regression-2026-12-17.txt)
 
-Đã chạy 600 case, 16.200 timing rows và 1.800 summary rows. KMP nhanh hơn Naive ở 97/600 case theo median. Kết quả khác claim 3/600 của bài báo trong điều kiện đo có điều chỉnh. Phase 3 chưa thực hiện.
+Đã chạy 600 case, 16.200 timing rows và 1.800 summary rows. KMP nhanh hơn Naive ở 97/600 case theo median. Kết quả khác claim 3/600 của bài báo trong điều kiện đo có điều chỉnh.
 
 ## Week 3 Phase 1
 
@@ -30,7 +33,7 @@ API riêng ở [symbol_search.h](include/symbol_search.h) tìm theo symbol `uint
 .\tools\week3\validate_phase1.ps1 -Compiler 'C:\path\to\g++.exe'
 ```
 
-Xem [thiết kế và đối chiếu rubric](docs/reports/week-3/PHASE1.md) và [transcript kiểm thử](docs/evidence/week-3/phase1-validation-2026-12-17.txt). Chưa chạy benchmark nghiên cứu hoặc thí nghiệm tối ưu.
+Xem [thiết kế và đối chiếu rubric](docs/reports/week-3/PHASE1.md) và [transcript kiểm thử](docs/evidence/week-3/phase1-validation-2026-12-17.txt). Kết quả nghiên cứu và tối ưu được lưu riêng ở Phase 2–3.
 
 ## Week 2 closeout
 

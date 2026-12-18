@@ -2,8 +2,14 @@
 
 ## Cập nhật Week 3 Phase 3 — 18/12/2026
 
+- Kernel After ở `src/student_kmp.cpp` giảm phép so sánh lặp. Before và baseline giữ nguyên. [Báo cáo kỹ thuật](docs/reports/week-3/PHASE3.md) ghi thiết kế, phép đo và giới hạn.
+- [Evidence](docs/evidence/week-3/optimization-full/) lưu 622 cặp, 11.196 raw timing rows. Không ghi đè lượt chạy này. Bộ đếm chạy ngoài timer.
+- Codex triển khai và chạy kiểm tra theo yêu cầu sinh viên. Giờ làm, reflection và teach-back cá nhân vẫn chờ sinh viên xác nhận. Chưa tạo báo cáo nộp cuối Week 3.
+
+## Cập nhật Week 3 Phase 3 — 18/12/2026
+
 - Đã chuẩn bị harness, validator và [hướng dẫn tối ưu](docs/reports/week-3/OPTIMIZATION_GUIDE.md). Kernel Before ở `src/symbol_search.cpp` giữ nguyên.
-- Sinh viên tự viết `src/student_kmp.cpp` theo `include/student_kmp.h`. Chưa có After, chưa chạy benchmark cặp hay báo cáo nộp cuối Week 3.
+- Bản chuẩn bị yêu cầu sinh viên viết After. Theo yêu cầu mới, Codex đã triển khai và ghi nhận nguồn gốc ở AI Usage Log.
 - [Regression log](docs/evidence/week-3/phase3-preparation-2026-12-18.txt) ghi kiểm tra baseline và giới hạn sanitizer. Giữ nguyên evidence các tuần và Phase 2. Giờ làm, reflection và teach-back vẫn chờ sinh viên xác nhận.
 
 ## Cập nhật Week 3 Phase 2 — 17/12/2026

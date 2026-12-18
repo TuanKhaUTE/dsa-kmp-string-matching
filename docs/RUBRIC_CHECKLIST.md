@@ -61,15 +61,15 @@ Trong rubric, A1/A4/A5 được chấm theo nhóm; A2/A3 được chấm riêng 
 | A4 | Project 17, prefix function, string algorithms, complexity | Đối chiếu syllabus chính thức khi có |
 | A5 | Hướng dẫn chạy và evidence Phase 1 | Báo cáo hoàn chỉnh Week 3 và các phase tiếp theo còn chờ |
 
-## Week 3 Phase 3 — chuẩn bị A1–A5
+## Week 3 Phase 3 — A1–A5
 
 | Mục | Evidence | Còn thiếu |
 |---|---|---|
-| A1 | [Harness và hướng dẫn](reports/week-3/OPTIMIZATION_GUIDE.md), [regression](evidence/week-3/phase3-preparation-2026-12-18.txt) | Kernel After và số đo cặp thực tế |
-| A2 | Invariant, pseudocode và câu hỏi tự luyện | Em tự viết và giải thích thay đổi |
+| A1 | [Kernel và kết quả](reports/week-3/PHASE3.md), [regression](evidence/week-3/phase3-regression-2026-12-18.txt), 622 cặp | Giờ làm chờ em xác nhận |
+| A2 | Invariant, giải thích và câu hỏi trong hướng dẫn | Em tự giải thích thay đổi và thực hiện teach-back |
 | A3 | AI log ghi phạm vi hỗ trợ và kiểm tra | Reflection và xác minh cá nhân |
 | A4 | Project 17, prefix function, failure links, phân tích complexity | Đối chiếu syllabus chính thức khi có |
-| A5 | Có quy trình benchmark và validator | Phân tích Before/After, biểu đồ và báo cáo cuối tuần |
+| A5 | Có phân tích Before/After, biểu đồ và validator | Báo cáo nộp cuối tuần và xác nhận cá nhân còn chờ |
 
 ## Week 3 Phase 2 — cập nhật A1–A5
 

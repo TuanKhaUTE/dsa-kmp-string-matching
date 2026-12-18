@@ -163,6 +163,14 @@ Thêm một mục mới cho từng tương tác đáng kể: ngày thực tế; 
 - **Kiểm chứng:** Giữ nguyên code, baseline và benchmark files. DOCX validator xác nhận 2 sections, 14 tables, 4 embedded images, Times New Roman, màu đen, header/footer trống và nội dung. Link checker và Git diff check được chạy. Renderer đóng gói không có LibreOffice; Word COM trả 80070005 Access Denied, nên không xem được render của bản Word cuối.
 - **Human work:** Actual student hours vẫn chờ em xác nhận. Reflection và teach-back guide là phần chuẩn bị; không ghi thành teach-back/reflection đã hoàn tất.
 
+## 2026-12-18 — Week 3 Phase 3 implementation và đo cặp
+
+- **Yêu cầu:** Sinh viên yêu cầu Codex hoàn thiện kernel giảm so sánh lặp, chạy regression và benchmark 622 cặp, kiểm chứng và ghi kết quả.
+- **Output AI:** Codex viết `src/student_kmp.cpp`, bộ đếm riêng, cập nhật runner, validator, tests và công cụ tổng hợp. Giữ nguyên Before, baseline và evidence cũ.
+- **Điểm cần điều chỉnh:** Hai biểu thức ở Before có thể so sánh lại cùng một cặp. After thực hiện một phép so sánh mỗi lần thử. Giảm số phép so sánh nguồn chưa bảo đảm nhanh hơn trên CPU. Metadata lúc đo không lấy được CPU, truy vấn registry sau đo được ghi riêng.
+- **Kiểm tra:** G++ 16.2.0 chạy 20.000 differential After, regression Week 1–3, 622 cặp với 11.196 raw rows. Oracle kiểm tra output, validator kiểm tra median, checksum, speedup và bộ đếm. Có 481 ca nhanh hơn, 82 gần nhau, 59 chậm hơn theo ngưỡng 2%. ASan/UBSan thiếu thư viện linker. Xem [Phase 3](docs/reports/week-3/PHASE3.md).
+- **Phần cá nhân:** Kết quả do AI/công cụ thực hiện. Giờ làm, reflection, review và teach-back cá nhân chờ sinh viên xác nhận.
+
 ## 2026-12-17 — Week 3 Phase 1
 
 - **Yêu cầu:** Triển khai kernel symbol `uint16_t` cho alphabet 320, thêm unit/edge/differential tests và ghi evidence theo rubric.
