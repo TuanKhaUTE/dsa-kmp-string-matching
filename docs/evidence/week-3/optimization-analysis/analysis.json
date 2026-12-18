@@ -1,0 +1,152 @@
+{
+  "overall": {
+    "cases": 622,
+    "faster": 481,
+    "near": 82,
+    "slower": 59,
+    "median_speedup": 1.0623315
+  },
+  "families": {
+    "research": {
+      "cases": 600,
+      "faster": 470,
+      "near": 75,
+      "slower": 55,
+      "median_speedup": 1.0631645
+    },
+    "random": {
+      "cases": 4,
+      "faster": 2,
+      "near": 2,
+      "slower": 0,
+      "median_speedup": 1.012
+    },
+    "adversarial": {
+      "cases": 4,
+      "faster": 1,
+      "near": 2,
+      "slower": 1,
+      "median_speedup": 1.0
+    },
+    "repeated_prefix": {
+      "cases": 4,
+      "faster": 4,
+      "near": 0,
+      "slower": 0,
+      "median_speedup": 1.142903
+    },
+    "dense": {
+      "cases": 4,
+      "faster": 0,
+      "near": 2,
+      "slower": 2,
+      "median_speedup": 0.97163
+    },
+    "edge": {
+      "cases": 6,
+      "faster": 4,
+      "near": 1,
+      "slower": 1,
+      "median_speedup": 1.1715689999999999
+    }
+  },
+  "research_alphabets": {
+    "2": {
+      "cases": 60,
+      "faster": 9,
+      "near": 17,
+      "slower": 34,
+      "median_speedup": 0.972372
+    },
+    "4": {
+      "cases": 60,
+      "faster": 52,
+      "near": 5,
+      "slower": 3,
+      "median_speedup": 1.055887
+    },
+    "6": {
+      "cases": 60,
+      "faster": 58,
+      "near": 1,
+      "slower": 1,
+      "median_speedup": 1.0762985
+    },
+    "8": {
+      "cases": 60,
+      "faster": 60,
+      "near": 0,
+      "slower": 0,
+      "median_speedup": 1.0972825
+    },
+    "10": {
+      "cases": 60,
+      "faster": 55,
+      "near": 2,
+      "slower": 3,
+      "median_speedup": 1.0904639999999999
+    },
+    "20": {
+      "cases": 60,
+      "faster": 60,
+      "near": 0,
+      "slower": 0,
+      "median_speedup": 1.109968
+    },
+    "40": {
+      "cases": 60,
+      "faster": 54,
+      "near": 1,
+      "slower": 5,
+      "median_speedup": 1.0883695
+    },
+    "80": {
+      "cases": 60,
+      "faster": 48,
+      "near": 11,
+      "slower": 1,
+      "median_speedup": 1.0566710000000001
+    },
+    "160": {
+      "cases": 60,
+      "faster": 46,
+      "near": 10,
+      "slower": 4,
+      "median_speedup": 1.0317295
+    },
+    "320": {
+      "cases": 60,
+      "faster": 28,
+      "near": 28,
+      "slower": 4,
+      "median_speedup": 1.019362
+    }
+  },
+  "comparisons": {
+    "before": 723690478,
+    "after": 669037259,
+    "reduction_pct": 7.552015766607889,
+    "reduced_cases": 618,
+    "unchanged_cases": 4,
+    "before_fallbacks": 67689247,
+    "after_fallbacks": 67689247
+  },
+  "best": {
+    "case_id": "399",
+    "family": "research",
+    "before_median_ns": "1396500.000000",
+    "after_median_ns": "996900.000000",
+    "speedup": "1.400843",
+    "improvement_pct": "28.614393",
+    "status": "faster"
+  },
+  "worst": {
+    "case_id": "561",
+    "family": "research",
+    "before_median_ns": "1308600.000000",
+    "after_median_ns": "1789400.000000",
+    "speedup": "0.731307",
+    "improvement_pct": "-36.741556",
+    "status": "slower"
+  }
+}
