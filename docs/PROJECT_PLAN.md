@@ -2,8 +2,8 @@
 
 **Sinh viên:** Trần Tuấn Kha (23110028)<br>
 **Đề tài:** KMP String Matching<br>
-**Ngày cập nhật:** 17/12/2026<br>
-**Trạng thái:** Week 1 được duyệt theo phản hồi sinh viên cung cấp. Week 2 đã closeout kỹ thuật. Week 3 Phase 1–2 đã chạy, Phase 3 còn chờ.
+**Ngày cập nhật:** 18/12/2026<br>
+**Trạng thái:** Week 1 được duyệt theo phản hồi sinh viên cung cấp. Week 2 đã closeout kỹ thuật. Week 3 Phase 1–2 đã chạy, Phase 3 có harness và chờ sinh viên viết After.
 
 ## Mục tiêu
 
@@ -56,6 +56,7 @@ Core source/tests/build script/evidence và complexity draft hiện có. Các l�
 - Chạy một optimization experiment có before/after trên cùng inputs/build environment.
 - So empirical results với lý thuyết, giữ riêng `O(m*occ)` và `O(m*c)`.
 - Phase 3 optimization và báo cáo nộp cuối tuần còn chờ. Giờ sinh viên và teach-back cá nhân chưa xác nhận.
+- Phase 3 đã chuẩn bị [hướng dẫn](reports/week-3/OPTIMIZATION_GUIDE.md), harness và validator. Chỉ chạy Before/After sau khi em tự viết kernel và kiểm tra correctness.
 
 ## Week 4 — corpus, tổng hợp và bảo vệ (chưa bắt đầu)
 

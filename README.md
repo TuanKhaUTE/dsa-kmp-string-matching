@@ -2,8 +2,15 @@
 
 **Sinh viên:** Trần Tuấn Kha (23110028)<br>
 **Giảng viên:** Huỳnh Xuân Phụng<br>
-**Ngày cập nhật:** 17/12/2026
-**Tiến độ:** Week 3 Phase 1 và Phase 2 research reproduction đã chạy. Tối ưu và báo cáo cuối tuần còn chờ. Giờ sinh viên, reflection và teach-back cá nhân chưa xác nhận.
+**Ngày cập nhật:** 18/12/2026
+**Tiến độ:** Week 3 Phase 1–2 đã chạy. Phase 3 có harness và hướng dẫn, chờ sinh viên viết After. Báo cáo cuối tuần, giờ sinh viên và teach-back còn chờ.
+
+## Week 3 Phase 3
+
+- [Phân tích và hướng dẫn tự chỉnh KMP](docs/reports/week-3/OPTIMIZATION_GUIDE.md)
+- [Regression log](docs/evidence/week-3/phase3-preparation-2026-12-18.txt)
+
+Chạy kiểm tra Before và harness bằng `.\tools\week3\prepare_optimization.ps1 -Regression` với G++ C++17 trong PATH. Sau khi sinh viên viết `src/student_kmp.cpp`, truyền `-StudentSource src/student_kmp.cpp` để kiểm tra After. Chỉ thêm `-Run` và thư mục output mới khi sẵn sàng đo cặp.
 
 ## Week 3 Phase 2
 

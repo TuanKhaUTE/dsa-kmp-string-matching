@@ -177,3 +177,10 @@ Thêm một mục mới cho từng tương tác đáng kể: ngày thực tế; 
 - **Điểm cần điều chỉnh:** Paper dùng trung bình theo 10 test, trong khi benchmark yêu cầu median 9 lượt. Công cụ tính cả hai, phân biệt 600 case với 60 tổ hợp. Kết quả 97/600 theo median khác claim 3/600.
 - **Kiểm tra:** Tái sinh manifest, so output với oracle, kiểm tra 16.200 raw rows, 1.800 summary rows và 600 diagnostics. 10 kiểm tra âm PASS. ASan/UBSan không build được vì thiếu runtime. CPU được đọc bằng reg.exe sau khi chạy.
 - **Phần cá nhân:** Đây là kiểm tra do AI/tool thực hiện. Em cần tự kiểm chứng phương pháp, giải thích kết quả, ghi giờ thực tế và viết reflection. Chưa có xác nhận teach-back độc lập.
+
+## 2026-12-18 — Week 3 Phase 3 preparation
+
+- **Yêu cầu:** Khảo sát KMP, chuẩn bị giao diện After để em tự chỉnh, harness đo cặp, tests và validator.
+- **Output AI:** Phân tích phép so sánh lặp trong source, nêu ba hướng tối ưu, viết hướng dẫn và công cụ kiểm tra. Giữ nguyên kernel Before. Không viết kernel After.
+- **Kiểm tra:** G++ 16.2.0 chạy 20.000 differential cases baseline, 10.000 LPS properties và regression các tuần. Hai test validator dùng fixture trong bộ nhớ. Nhánh After chỉ được compile riêng, chưa link hoặc chạy. ASan/UBSan thiếu runtime.
+- **Giới hạn:** Chưa chạy benchmark cặp, chưa có speedup hay kết luận tối ưu. [Log](docs/evidence/week-3/phase3-preparation-2026-12-18.txt) ghi output công cụ. Em tự viết After, kiểm tra, giải thích và xác nhận giờ làm, reflection khi hoàn thành.

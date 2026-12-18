@@ -1,5 +1,11 @@
 # Hướng dẫn làm việc trong repository
 
+## Cập nhật Week 3 Phase 3 — 18/12/2026
+
+- Đã chuẩn bị harness, validator và [hướng dẫn tối ưu](docs/reports/week-3/OPTIMIZATION_GUIDE.md). Kernel Before ở `src/symbol_search.cpp` giữ nguyên.
+- Sinh viên tự viết `src/student_kmp.cpp` theo `include/student_kmp.h`. Chưa có After, chưa chạy benchmark cặp hay báo cáo nộp cuối Week 3.
+- [Regression log](docs/evidence/week-3/phase3-preparation-2026-12-18.txt) ghi kiểm tra baseline và giới hạn sanitizer. Giữ nguyên evidence các tuần và Phase 2. Giờ làm, reflection và teach-back vẫn chờ sinh viên xác nhận.
+
 ## Cập nhật Week 3 Phase 2 — 17/12/2026
 
 - Research reproduction đã chạy 600 case, lưu riêng ở `docs/evidence/week-3/research-full/`. Không ghi đè dữ liệu này khi chạy lại.
