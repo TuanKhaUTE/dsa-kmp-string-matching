@@ -1,5 +1,6 @@
 #include "optimization_cases.h"
 #include "student_kmp.h"
+#include "student_kmp_diagnostics.h"
 
 #include <iostream>
 #include <random>
@@ -14,6 +15,14 @@ void check(const Sequence& text, const Sequence& pattern) {
     if (kmpSearch(text, pattern) != expected) throw std::runtime_error("Before mismatch");
 #ifdef STUDENT_KMP_READY
     if (student_kmp::search(text, pattern) != expected) throw std::runtime_error("After mismatch");
+    student_kmp::SearchCounters counters;
+    if (student_kmp::searchWithDiagnostics(text, pattern, counters) != expected)
+        throw std::runtime_error("After diagnostic mismatch");
+    const bool valid = !pattern.empty() && pattern.size() <= text.size();
+    if (valid ? counters.comparisons != text.size() + counters.fallbacks ||
+                counters.fallbacks > text.size()
+              : counters.comparisons != 0 || counters.fallbacks != 0)
+        throw std::runtime_error("After counter bound mismatch");
 #endif
 }
 }  // namespace
@@ -26,6 +35,7 @@ int main() {
         check({0}, {0, 319});
         check({65535, 0, 65535, 0, 65535}, {65535, 0, 65535});
         check({319, 256, 319, 256, 319, 319, 256, 319}, {319, 256, 319});
+        check({1, 1, 1, 2, 1, 1, 2}, {1, 1, 2});
         check(Sequence(4096, 319), Sequence(200, 319));
         Sequence repeated(4096, 319), pattern(200, 319);
         repeated.back() = pattern.back() = 256;

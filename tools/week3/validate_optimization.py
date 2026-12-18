@@ -8,7 +8,7 @@ from pathlib import Path
 HEADERS = {
     "manifest": "case_id,family,text_length,pattern_length,alphabet,seed,text_checksum,pattern_checksum,match_count,match_checksum",
     "raw": "case_id,version,run_index,elapsed_ns,batch,match_count,match_checksum",
-    "diagnostics": "case_id,before_search_comparisons,before_failure_transitions",
+    "diagnostics": "case_id,before_search_comparisons,before_failure_transitions,after_search_comparisons,after_failure_transitions",
     "summary": "case_id,family,before_median_ns,after_median_ns,speedup,improvement_pct,status",
 }
 
@@ -72,8 +72,12 @@ def validate(manifest, raw, diagnostics, count=622):
         n, m = number(cases[case]["text_length"]), number(cases[case]["pattern_length"])
         comparisons = number(row["before_search_comparisons"])
         fallbacks = number(row["before_failure_transitions"])
+        after = number(row["after_search_comparisons"])
+        after_fallbacks = number(row["after_failure_transitions"])
         require((n <= comparisons <= 3*n and fallbacks <= n) if 0 < m <= n else
                 comparisons == fallbacks == 0, "diagnostic bounds")
+        require(after == (n + after_fallbacks if 0 < m <= n else 0) and
+                after_fallbacks == fallbacks and after <= comparisons, "After diagnostic bounds")
     require(len(seen) == count, "missing diagnostics")
     summary = []
     for case in range(count):

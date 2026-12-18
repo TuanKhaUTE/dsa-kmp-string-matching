@@ -14,7 +14,8 @@ def fixture():
            for version, elapsed in (("before", "100"), ("after", "90"))
            for run in range(9)]
     diagnostics = [dict(case_id="0", before_search_comparisons="1000100",
-                        before_failure_transitions="10")]
+                        before_failure_transitions="10", after_search_comparisons="1000010",
+                        after_failure_transitions="10")]
     return manifest, raw, diagnostics
 
 
@@ -25,7 +26,7 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual(summary[0]["speedup"], "1.111111")
 
     def test_rejects_corruption(self):
-        for mutation in ("missing", "duplicate", "negative", "mismatch", "diagnostic"):
+        for mutation in ("missing", "duplicate", "negative", "mismatch", "diagnostic", "after"):
             manifest, raw, diagnostics = fixture()
             if mutation == "missing":
                 raw.pop()
@@ -35,8 +36,10 @@ class ValidatorTests(unittest.TestCase):
                 raw[0]["elapsed_ns"] = "-1"
             elif mutation == "mismatch":
                 raw[0]["match_checksum"] = "5"
-            else:
+            elif mutation == "diagnostic":
                 diagnostics[0]["before_failure_transitions"] = "1000001"
+            else:
+                diagnostics[0]["after_search_comparisons"] = "1000000"
             with self.subTest(mutation=mutation), self.assertRaises(ValueError):
                 validate(manifest, raw, diagnostics, count=1)
 

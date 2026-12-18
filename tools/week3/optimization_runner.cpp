@@ -1,5 +1,6 @@
 #include "optimization_cases.h"
 #include "student_kmp.h"
+#include "student_kmp_diagnostics.h"
 
 #include <chrono>
 #include <filesystem>
@@ -58,12 +59,18 @@ void runCase(int id, std::ostream& manifest, std::ostream& raw, std::ostream& di
     Counters counters;
     require(beforeDiagnostic(input.text, input.pattern, counters) == expected,
             "diagnostic disagrees with Before");
+    student_kmp::SearchCounters afterCounters;
+    require(student_kmp::searchWithDiagnostics(input.text, input.pattern, afterCounters) == expected,
+            "diagnostic disagrees with After");
+    require(afterCounters.comparisons <= counters.comparisons &&
+            afterCounters.fallbacks == counters.fallbacks, "comparison accounting mismatch");
     const auto checksum = research::positionChecksum(expected);
     manifest << id << ',' << input.family << ',' << input.text.size() << ','
              << input.pattern.size() << ',' << input.alphabet << ',' << input.seed << ','
              << research::symbolChecksum(input.text) << ',' << research::symbolChecksum(input.pattern)
              << ',' << expected.size() << ',' << checksum << '\n';
-    diagnostics << id << ',' << counters.comparisons << ',' << counters.fallbacks << '\n';
+    diagnostics << id << ',' << counters.comparisons << ',' << counters.fallbacks << ','
+                << afterCounters.comparisons << ',' << afterCounters.fallbacks << '\n';
     const Search searches[] = {before, after};
     const char* names[] = {"before", "after"};
     // Batch very small inputs to avoid zero-duration clock samples.
@@ -102,6 +109,11 @@ void selfTest() {
         require(beforeDiagnostic(input.text, input.pattern, counters) == expected, "diagnostic self-test");
 #ifdef STUDENT_KMP_READY
         require(after(input.text, input.pattern) == expected, "After self-test");
+        student_kmp::SearchCounters afterCounters;
+        require(student_kmp::searchWithDiagnostics(input.text, input.pattern, afterCounters) == expected,
+                "After diagnostic self-test");
+        require(afterCounters.comparisons <= counters.comparisons &&
+                afterCounters.fallbacks == counters.fallbacks, "counter self-test");
 #endif
     }
     std::cout << "PASS representative inputs and Before diagnostics";
@@ -130,7 +142,7 @@ int main(int argc, char** argv) {
         require(manifest.good() && raw.good() && diagnostics.good(), "open output");
         manifest << "case_id,family,text_length,pattern_length,alphabet,seed,text_checksum,pattern_checksum,match_count,match_checksum\n";
         raw << "case_id,version,run_index,elapsed_ns,batch,match_count,match_checksum\n";
-        diagnostics << "case_id,before_search_comparisons,before_failure_transitions\n";
+        diagnostics << "case_id,before_search_comparisons,before_failure_transitions,after_search_comparisons,after_failure_transitions\n";
         for (int id = 0; id < optimization::kCaseCount; ++id) runCase(id, manifest, raw, diagnostics);
         manifest.flush(); raw.flush(); diagnostics.flush();
         require(manifest.good() && raw.good() && diagnostics.good(), "write output");
