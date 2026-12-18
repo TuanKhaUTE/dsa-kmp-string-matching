@@ -1,0 +1,13 @@
+UTC start: 2026-12-18T07:28:02.3590682Z
+Command: prepare_optimization.ps1 -StudentSource src/student_kmp.cpp -Run -OutputDirectory docs/evidence/week-3/optimization-full
+Transcript: tool output, trailing whitespace normalized
+PASS representative inputs and Before diagnostics; After checked
+PASS edge/adversarial and 20000 differential cases; seed=0x4f50545f54455354; After checked
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+Completed 622 paired cases
+PASS paired cases=622 raw=11196 summary=622
+UTC end: 2026-12-18T07:28:44.0745187Z
