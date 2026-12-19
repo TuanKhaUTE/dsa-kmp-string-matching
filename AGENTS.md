@@ -1,5 +1,11 @@
 # Hướng dẫn làm việc trong repository
 
+## Cập nhật Week 3 Phase 4 — 19/12/2026
+
+- [Audit](docs/reports/week-3/PHASE4_AUDIT.md) kiểm tra raw CSV và source; [timeline](docs/reports/week-3/WEEK3_EVIDENCE_INDEX.md) ghi 19 commit Week 3 trước Phase 4.
+- Đã sửa kiểm tra offset byte vượt INT_MAX và oracle nghiên cứu với pattern rỗng. Không sửa baseline hoặc CSV lịch sử.
+- ASan/UBSan thiếu runtime, WSL trả E_ACCESSDENIED. Giờ làm, reflection và teach-back cá nhân chờ sinh viên xác nhận. Chưa tạo Word, portal chính thức hay triển khai Week 4.
+
 ## Cập nhật Week 3 Phase 3 — 18/12/2026
 
 - Kernel After ở `src/student_kmp.cpp` giảm phép so sánh lặp. Before và baseline giữ nguyên. [Báo cáo kỹ thuật](docs/reports/week-3/PHASE3.md) ghi thiết kế, phép đo và giới hạn.

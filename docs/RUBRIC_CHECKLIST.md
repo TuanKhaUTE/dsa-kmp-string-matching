@@ -1,5 +1,20 @@
 # Checklist rubric Week 1 và Week 2
 
+## Week 3 Phase 4 — kiểm toán tích lũy
+
+Xem [bảng đối chiếu A1–A5, R1–R6](reports/week-3/PHASE4_AUDIT.md) và [timeline](reports/week-3/WEEK3_EVIDENCE_INDEX.md). Kiểm toán đọc source và tính lại từ raw CSV.
+
+| Mục | Trạng thái |
+|---|---|
+| A1 | COMPLETE về evidence kỹ thuật, giờ sinh viên chờ xác nhận |
+| A2 | PERSONAL CONFIRMATION REQUIRED |
+| A3 | PARTIAL, reflection cá nhân còn chờ |
+| A4 | PARTIAL, syllabus chính thức còn chờ |
+| A5 | BLOCKED, hồ sơ nộp cuối tuần và thời điểm nộp chưa có |
+| R1–R4 | COMPLETE về chức năng và kiểm thử, giới hạn API byte được ghi rõ |
+| R5 | PARTIAL, có tái lập kỹ thuật, sinh viên cần xác nhận việc đọc và giải thích |
+| R6 | COMPLETE, năm độ dài trên cùng corpus DNA-style |
+
 **Nguồn:** `D:\School\DSA\rubric.pdf`, 12 trang; mục 3.1-3.2 và Week 2 requirements được đọc trực quan ngày 12/12/2026.<br>
 **Ngày rà soát:** 14/12/2026<br>
 **Tình trạng:** Week 1 đã được duyệt; hồ sơ kỹ thuật Week 2 và hướng dẫn teach-back đã chuẩn bị; giờ thực tế, reflection và phần trình bày của sinh viên còn chờ.

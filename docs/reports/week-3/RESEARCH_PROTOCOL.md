@@ -6,7 +6,7 @@ Ngày lập 17/12/2026 UTC. Phase 2 chỉ thực hiện exact matching. Phase 3 
 
 - Ora Amir, Amihood Amir, Aviezri Fraenkel và David Sarne, [On the Practical Power of Automata in Pattern Matching](https://doi.org/10.1007/s42979-024-02679-7), SN Computer Science 5, 400 (2024), mục Our Experiments và Table 1.
 - [Source do bài báo liên kết](https://github.com/Ora70/Automaton-algorithm-for-pattern-matching) dùng C++, `vector<size_t>`, `Algorithm<false>` và `naive<false>`. `main.cpp` đo Naive rồi KMP bằng high_resolution_clock, tính cả khởi tạo thuật toán, reserve output trước timer. Source công khai nhận đường dẫn input qua CSV và đọc số từ file. Repository này không chứa script Python sinh dữ liệu trong cây file quan sát được.
-- Bài báo nêu 600 test và chỉ 3 lần KMP nhanh hơn Naive trong exact matching. Table 1 tổng hợp trung bình 10 test cho mỗi cặp tham số. Đây là claim thực nghiệm trên máy và implementation của tác giả.
+- Bài báo nêu 600 test và chỉ 3 lần KMP nhanh hơn Naive trong exact matching. Table 3 tổng hợp trung bình 10 test cho mỗi cặp tham số, Table 4 dùng phân bố khác. Audit ngày 19/12 đối chiếu lại bài gốc. Đây là claim thực nghiệm trên máy và implementation của tác giả.
 - Text cuối dài 1.000.000 symbol, 6 độ dài pattern 32–1024 và 10 alphabet từ 2 đến 320 theo bảng bên dưới. Tác giả sinh text đều ngẫu nhiên bằng Python, chèn 100 bản sao pattern tại chỉ số ngẫu nhiên đã sắp xếp rồi dịch các chỉ số còn lại theo độ dài pattern để tránh chồng lấp. Có thêm biến thể phân bố cuối text trong bài, Phase 2 này dùng phân bố đều.
 
 | Tham số | Giá trị |

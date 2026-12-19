@@ -2,8 +2,15 @@
 
 **Sinh viên:** Trần Tuấn Kha (23110028)<br>
 **Giảng viên:** Huỳnh Xuân Phụng<br>
-**Ngày cập nhật:** 18/12/2026
-**Tiến độ:** Week 3 Phase 1–3 đã có kết quả kỹ thuật. Báo cáo cuối tuần, giờ sinh viên và teach-back còn chờ.
+**Ngày cập nhật:** 19/12/2026
+**Tiến độ:** Week 3 Phase 1–4 đã có kiểm toán kỹ thuật. Báo cáo nộp cuối tuần và xác nhận cá nhân còn chờ.
+
+## Week 3 Phase 4
+
+- [Kiểm toán kỹ thuật](docs/reports/week-3/PHASE4_AUDIT.md)
+- [Timeline và chỉ mục evidence](docs/reports/week-3/WEEK3_EVIDENCE_INDEX.md)
+- [Hướng dẫn teach-back](docs/reports/week-3/TEACHBACK_GUIDE.md)
+- [Kết quả audit độc lập](docs/evidence/week-3/phase4-benchmark-audit-groups.json)
 
 ## Week 3 Phase 3
 

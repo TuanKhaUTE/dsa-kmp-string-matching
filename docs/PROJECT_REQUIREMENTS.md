@@ -29,6 +29,8 @@ Tài liệu này ghi yêu cầu R1-R6 theo brief do em cung cấp và đối chi
 
 ## Sáu yêu cầu bắt buộc
 
+Ma trận bên dưới giữ bối cảnh Week 2. [Audit Phase 4](reports/week-3/PHASE4_AUDIT.md) cập nhật R1–R6 sau khi đối chiếu source và raw CSV Week 3.
+
 | Mã | Yêu cầu | Tình trạng baseline / bằng chứng còn cần |
 |---|---|---|
 | R1 | KMP tìm mọi vị trí kể cả overlap; phân tích `O(n+m+occ)`; đối chiếu oracle độc lập và random cases có thống kê thực tế. | Baseline source giữ nguyên; original suite 17/17; trace assertions; 10.000 original + 10.000 match-rich differential cases và 10.000 LPS properties PASS tại [Phase 3 evidence](evidence/week-2/phase3-validation-2026-12-14.txt). |

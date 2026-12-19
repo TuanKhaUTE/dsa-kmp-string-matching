@@ -2,8 +2,8 @@
 
 **Sinh viên:** Trần Tuấn Kha (23110028)<br>
 **Đề tài:** KMP String Matching<br>
-**Ngày cập nhật:** 18/12/2026<br>
-**Trạng thái:** Week 1 được duyệt theo phản hồi sinh viên cung cấp. Week 2 đã closeout kỹ thuật. Week 3 Phase 1–3 đã hoàn tất phần kỹ thuật.
+**Ngày cập nhật:** 19/12/2026<br>
+**Trạng thái:** Week 1 được duyệt theo phản hồi sinh viên cung cấp. Week 2 đã closeout kỹ thuật. Week 3 Phase 1–4 đã có kiểm toán kỹ thuật.
 
 ## Mục tiêu
 
@@ -57,6 +57,7 @@ Core source/tests/build script/evidence và complexity draft hiện có. Các l�
 - So empirical results với lý thuyết, giữ riêng `O(m*occ)` và `O(m*c)`.
 - Báo cáo nộp cuối tuần còn chờ. Giờ sinh viên và teach-back cá nhân chưa xác nhận.
 - Phase 3 đã triển khai kernel giảm so sánh lặp, chạy 622 cặp và kiểm tra dữ liệu. Xem [báo cáo kỹ thuật](reports/week-3/PHASE3.md). Giờ làm, reflection và teach-back cá nhân chờ em xác nhận.
+- Phase 4 đã kiểm toán source, Git và ba bộ benchmark, sửa hai lỗi biên, chuẩn bị [teach-back](reports/week-3/TEACHBACK_GUIDE.md) và [evidence index](reports/week-3/WEEK3_EVIDENCE_INDEX.md). ASan/UBSan bị chặn bởi runtime, WSL bị từ chối truy cập. Báo cáo nộp Week 3 chưa tạo.
 
 ## Week 4 — corpus, tổng hợp và bảo vệ (chưa bắt đầu)
 

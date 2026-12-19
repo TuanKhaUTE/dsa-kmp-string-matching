@@ -192,3 +192,11 @@ Thêm một mục mới cho từng tương tác đáng kể: ngày thực tế; 
 - **Output AI:** Phân tích phép so sánh lặp trong source, nêu ba hướng tối ưu, viết hướng dẫn và công cụ kiểm tra. Giữ nguyên kernel Before. Không viết kernel After.
 - **Kiểm tra:** G++ 16.2.0 chạy 20.000 differential cases baseline, 10.000 LPS properties và regression các tuần. Hai test validator dùng fixture trong bộ nhớ. Nhánh After chỉ được compile riêng, chưa link hoặc chạy. ASan/UBSan thiếu runtime.
 - **Giới hạn:** Chưa chạy benchmark cặp, chưa có speedup hay kết luận tối ưu. [Log](docs/evidence/week-3/phase3-preparation-2026-12-18.txt) ghi output công cụ. Em tự viết After, kiểm tra, giải thích và xác nhận giờ làm, reflection khi hoàn thành.
+
+## 2026-12-19 — Week 3 Phase 4 audit
+
+- **Yêu cầu:** Kiểm toán source, rubric, Git, nghiên cứu và raw CSV; thử sanitizer, chuẩn bị hướng dẫn teach-back và evidence index.
+- **Output AI:** Codex viết helper C++ và Python tính lại FNV, oracle, comparisons, hash diagnostics và thống kê. Dùng chung generator dự án. Codex sửa kiểm tra offset byte vượt INT_MAX và oracle pattern rỗng, thêm test và tài liệu.
+- **Điểm cần sửa:** Helper ban đầu xuất hash thập phân trong khi manifest byte dùng hex, tạo báo lỗi giả. Sửa định dạng và đối chiếu lại 715 fingerprints. Protocol ghi nhầm Table 1, đã đối chiếu bài gốc và sửa thành Table 3 cho exact matching phân bố đều.
+- **Kiểm tra:** [Audit nhóm](docs/evidence/week-3/phase4-benchmark-audit-groups.json) PASS cho 93, 600 và 622 ca; [regression](docs/evidence/week-3/phase4-audit-final-2026-12-19.txt) PASS. ASan/UBSan thiếu runtime và WSL trả E_ACCESSDENIED. Không chạy lại timing lịch sử.
+- **Phần cá nhân:** Test, trace tham khảo và phân tích do AI/công cụ hỗ trợ. Giờ làm, reflection, tự kiểm tra và teach-back vẫn cần sinh viên xác nhận. Chưa tạo Word hoặc portal cuối Week 3.
