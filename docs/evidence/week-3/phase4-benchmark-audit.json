@@ -1,0 +1,195 @@
+{
+  "status": "FAIL",
+  "errors": [
+    "week2 0 fingerprint text_checksum_fnv1a64",
+    "week2 0 fingerprint pattern_checksum_fnv1a64",
+    "week2 1 fingerprint text_checksum_fnv1a64",
+    "week2 1 fingerprint pattern_checksum_fnv1a64",
+    "week2 2 fingerprint text_checksum_fnv1a64",
+    "week2 2 fingerprint pattern_checksum_fnv1a64",
+    "week2 3 fingerprint text_checksum_fnv1a64",
+    "week2 3 fingerprint pattern_checksum_fnv1a64",
+    "week2 4 fingerprint text_checksum_fnv1a64",
+    "week2 4 fingerprint pattern_checksum_fnv1a64",
+    "week2 5 fingerprint text_checksum_fnv1a64",
+    "week2 5 fingerprint pattern_checksum_fnv1a64",
+    "week2 6 fingerprint text_checksum_fnv1a64",
+    "week2 6 fingerprint pattern_checksum_fnv1a64",
+    "week2 7 fingerprint text_checksum_fnv1a64",
+    "week2 7 fingerprint pattern_checksum_fnv1a64",
+    "week2 8 fingerprint text_checksum_fnv1a64",
+    "week2 8 fingerprint pattern_checksum_fnv1a64",
+    "week2 9 fingerprint text_checksum_fnv1a64",
+    "week2 9 fingerprint pattern_checksum_fnv1a64",
+    "week2 10 fingerprint text_checksum_fnv1a64",
+    "week2 10 fingerprint pattern_checksum_fnv1a64",
+    "week2 11 fingerprint text_checksum_fnv1a64",
+    "week2 11 fingerprint pattern_checksum_fnv1a64",
+    "week2 12 fingerprint text_checksum_fnv1a64",
+    "week2 12 fingerprint pattern_checksum_fnv1a64",
+    "week2 13 fingerprint text_checksum_fnv1a64",
+    "week2 13 fingerprint pattern_checksum_fnv1a64",
+    "week2 14 fingerprint text_checksum_fnv1a64",
+    "week2 14 fingerprint pattern_checksum_fnv1a64",
+    "week2 15 fingerprint text_checksum_fnv1a64",
+    "week2 15 fingerprint pattern_checksum_fnv1a64",
+    "week2 16 fingerprint text_checksum_fnv1a64",
+    "week2 16 fingerprint pattern_checksum_fnv1a64",
+    "week2 17 fingerprint text_checksum_fnv1a64",
+    "week2 17 fingerprint pattern_checksum_fnv1a64",
+    "week2 18 fingerprint text_checksum_fnv1a64",
+    "week2 18 fingerprint pattern_checksum_fnv1a64",
+    "week2 19 fingerprint text_checksum_fnv1a64",
+    "week2 19 fingerprint pattern_checksum_fnv1a64",
+    "week2 20 fingerprint text_checksum_fnv1a64",
+    "week2 20 fingerprint pattern_checksum_fnv1a64",
+    "week2 21 fingerprint text_checksum_fnv1a64",
+    "week2 21 fingerprint pattern_checksum_fnv1a64",
+    "week2 22 fingerprint text_checksum_fnv1a64",
+    "week2 22 fingerprint pattern_checksum_fnv1a64",
+    "week2 23 fingerprint text_checksum_fnv1a64",
+    "week2 23 fingerprint pattern_checksum_fnv1a64",
+    "week2 24 fingerprint text_checksum_fnv1a64",
+    "week2 24 fingerprint pattern_checksum_fnv1a64",
+    "week2 25 fingerprint text_checksum_fnv1a64",
+    "week2 25 fingerprint pattern_checksum_fnv1a64",
+    "week2 26 fingerprint text_checksum_fnv1a64",
+    "week2 26 fingerprint pattern_checksum_fnv1a64",
+    "week2 27 fingerprint text_checksum_fnv1a64",
+    "week2 27 fingerprint pattern_checksum_fnv1a64",
+    "week2 28 fingerprint text_checksum_fnv1a64",
+    "week2 28 fingerprint pattern_checksum_fnv1a64",
+    "week2 29 fingerprint text_checksum_fnv1a64",
+    "week2 29 fingerprint pattern_checksum_fnv1a64",
+    "week2 30 fingerprint text_checksum_fnv1a64",
+    "week2 30 fingerprint pattern_checksum_fnv1a64",
+    "week2 31 fingerprint text_checksum_fnv1a64",
+    "week2 31 fingerprint pattern_checksum_fnv1a64",
+    "week2 32 fingerprint text_checksum_fnv1a64",
+    "week2 32 fingerprint pattern_checksum_fnv1a64",
+    "week2 33 fingerprint text_checksum_fnv1a64",
+    "week2 33 fingerprint pattern_checksum_fnv1a64",
+    "week2 34 fingerprint text_checksum_fnv1a64",
+    "week2 34 fingerprint pattern_checksum_fnv1a64",
+    "week2 35 fingerprint text_checksum_fnv1a64",
+    "week2 35 fingerprint pattern_checksum_fnv1a64",
+    "week2 36 fingerprint text_checksum_fnv1a64",
+    "week2 36 fingerprint pattern_checksum_fnv1a64",
+    "week2 37 fingerprint text_checksum_fnv1a64",
+    "week2 37 fingerprint pattern_checksum_fnv1a64",
+    "week2 38 fingerprint text_checksum_fnv1a64",
+    "week2 38 fingerprint pattern_checksum_fnv1a64",
+    "week2 39 fingerprint text_checksum_fnv1a64",
+    "week2 39 fingerprint pattern_checksum_fnv1a64",
+    "week2 40 fingerprint text_checksum_fnv1a64",
+    "week2 40 fingerprint pattern_checksum_fnv1a64",
+    "week2 41 fingerprint text_checksum_fnv1a64",
+    "week2 41 fingerprint pattern_checksum_fnv1a64",
+    "week2 42 fingerprint text_checksum_fnv1a64",
+    "week2 42 fingerprint pattern_checksum_fnv1a64",
+    "week2 43 fingerprint text_checksum_fnv1a64",
+    "week2 43 fingerprint pattern_checksum_fnv1a64",
+    "week2 44 fingerprint text_checksum_fnv1a64",
+    "week2 44 fingerprint pattern_checksum_fnv1a64",
+    "week2 45 fingerprint text_checksum_fnv1a64",
+    "week2 45 fingerprint pattern_checksum_fnv1a64",
+    "week2 46 fingerprint text_checksum_fnv1a64",
+    "week2 46 fingerprint pattern_checksum_fnv1a64",
+    "week2 47 fingerprint text_checksum_fnv1a64",
+    "week2 47 fingerprint pattern_checksum_fnv1a64",
+    "week2 48 fingerprint text_checksum_fnv1a64",
+    "week2 48 fingerprint pattern_checksum_fnv1a64",
+    "week2 49 fingerprint text_checksum_fnv1a64",
+    "week2 49 fingerprint pattern_checksum_fnv1a64"
+  ],
+  "error_count": 2630,
+  "fingerprints": 715,
+  "week2": {
+    "cases": 93,
+    "raw": 2511,
+    "medians": 279,
+    "wins": {
+      "naive": 54,
+      "best_Naive": 37,
+      "best_Rabin-Karp": 41,
+      "kmp": 39,
+      "best_KMP": 15
+    }
+  },
+  "research": {
+    "cases": 600,
+    "raw": 16200,
+    "medians": 1800,
+    "wins": {
+      "kmp_vs_naive": 97,
+      "best_rabin_karp": 363,
+      "naive_vs_kmp": 503,
+      "best_naive": 174,
+      "best_kmp": 63,
+      "kmp_vs_naive_mean": 103,
+      "kmp_vs_naive_group_mean": 5
+    }
+  },
+  "optimization": {
+    "cases": 622,
+    "raw": 11196,
+    "summary": 622,
+    "groups": {
+      "research": {
+        "cases": 600,
+        "status": {
+          "slower": 55,
+          "near": 75,
+          "faster": 470
+        },
+        "median_speedup": 1.0631644723276876
+      },
+      "random": {
+        "cases": 4,
+        "status": {
+          "near": 2,
+          "faster": 2
+        },
+        "median_speedup": 1.012
+      },
+      "adversarial": {
+        "cases": 4,
+        "status": {
+          "near": 2,
+          "slower": 1,
+          "faster": 1
+        },
+        "median_speedup": 1.0
+      },
+      "repeated_prefix": {
+        "cases": 4,
+        "status": {
+          "faster": 4
+        },
+        "median_speedup": 1.1429028697571746
+      },
+      "dense": {
+        "cases": 4,
+        "status": {
+          "slower": 2,
+          "near": 2
+        },
+        "median_speedup": 0.9716300393931774
+      },
+      "edge": {
+        "cases": 6,
+        "status": {
+          "faster": 4,
+          "near": 1,
+          "slower": 1
+        },
+        "median_speedup": 1.1715686274509804
+      }
+    },
+    "median_speedup": 1.0623316737567596,
+    "comparisons_before": 723690478,
+    "comparisons_after": 669037259,
+    "fallbacks": 67689247,
+    "comparison_reduction_pct": 7.552015766607889
+  }
+}
