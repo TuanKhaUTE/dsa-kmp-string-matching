@@ -20,6 +20,13 @@ def read(path):
         return list(csv.DictReader(stream))
 
 
+def fnv_bytes(data):
+    value = 14695981039346656037
+    for byte in data:
+        value = ((value ^ byte) * 1099511628211) & ((1 << 64) - 1)
+    return f"{value:016x}"
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--fingerprints", type=Path, required=True)
@@ -111,7 +118,9 @@ def main():
             fp = check_fingerprint(name, case, row)
             if name == "week2" and fp:
                 check(int(summary[case, "KMP"]["match_count"]) == int(fp["matches"]), f"week2 summary matches {case}")
-                check(len(bytes.fromhex(row["pattern_hex"])) == int(row["pattern_length"]), f"week2 pattern length {case}")
+                pattern = bytes.fromhex(row["pattern_hex"])
+                check(len(pattern) == int(row["pattern_length"]), f"week2 pattern length {case}")
+                check(fnv_bytes(pattern) == row["pattern_checksum_fnv1a64"], f"week2 pattern hex {case}")
         return manifest, medians, means, len(raw)
 
     w2, w2med, _, w2raw = timed_suite("week2", EVIDENCE / "week-2/benchmark-full", "input_manifest.csv", ("KMP", "Naive", "Rabin-Karp"), 93, 1)
@@ -199,10 +208,30 @@ def main():
     rwins["kmp_vs_naive_group_mean"] = sum(
         sum(rmean[i, "kmp"] for i in range(j, j + 10)) < sum(rmean[i, "naive"] for i in range(j, j + 10))
         for j in range(0, 600, 10))
+    week2_groups = {}
+    for family in sorted({r["family"] for r in w2.values()}):
+        ids = [i for i, r in w2.items() if r["family"] == family]
+        week2_groups[family] = {
+            "cases": len(ids),
+            "kmp_faster_than_naive": sum(w2med[i, "KMP"] < w2med[i, "Naive"] for i in ids),
+            "naive_faster_than_kmp": sum(w2med[i, "Naive"] < w2med[i, "KMP"] for i in ids),
+            "median_of_medians_ns": {alg: statistics.median(w2med[i, alg] for i in ids)
+                                     for alg in ("KMP", "Naive", "Rabin-Karp")}}
+    research_groups = {}
+    for alphabet in sorted({int(r["alphabet"]) for r in research.values()}):
+        ids = [i for i, r in research.items() if int(r["alphabet"]) == alphabet]
+        research_groups[str(alphabet)] = {
+            "cases": len(ids),
+            "kmp_faster_than_naive": sum(rmed[i, "kmp"] < rmed[i, "naive"] for i in ids),
+            "median_naive_over_kmp": statistics.median(rmed[i, "naive"] / rmed[i, "kmp"] for i in ids)}
+    dna = [r for r in w2.values() if r["family"] == "dna"]
+    check(len(dna) == 5 and len({r["dna_corpus_checksum_fnv1a64"] for r in dna}) == 1, "DNA corpus identity")
+    check(len({r["text_checksum_fnv1a64"] for r in dna}) == 1, "DNA text identity")
+    check(len({(r["alphabet"], r["pattern_length"]) for r in research.values()}) == 60, "research grid")
     result = {"status": "PASS" if not errors else "FAIL", "errors": errors[:100], "error_count": len(errors),
               "fingerprints": len(fingerprints),
-              "week2": {"cases": len(w2), "raw": w2raw, "medians": len(w2med), "wins": dict(w2wins)},
-              "research": {"cases": len(research), "raw": rraw, "medians": len(rmed), "wins": dict(rwins)},
+              "week2": {"cases": len(w2), "raw": w2raw, "medians": len(w2med), "wins": dict(w2wins), "groups": week2_groups},
+              "research": {"cases": len(research), "raw": rraw, "medians": len(rmed), "wins": dict(rwins), "alphabets": research_groups},
               "optimization": {"cases": len(manifest), "raw": len(raw), "summary": len(summary),
                                "groups": group_stats, "median_speedup": statistics.median(all_speeds),
                                "comparisons_before": cmp_before, "comparisons_after": cmp_after,

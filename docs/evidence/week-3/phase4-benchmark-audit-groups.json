@@ -1,0 +1,198 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "error_count": 0,
+  "fingerprints": 715,
+  "week2": {
+    "cases": 93,
+    "raw": 2511,
+    "medians": 279,
+    "wins": {
+      "naive": 54,
+      "best_Naive": 37,
+      "best_Rabin-Karp": 41,
+      "kmp": 39,
+      "best_KMP": 15
+    },
+    "groups": {
+      "dense_output": {
+        "cases": 16,
+        "kmp_faster_than_naive": 15,
+        "naive_faster_than_kmp": 1,
+        "median_of_medians_ns": {
+          "KMP": 569550.0,
+          "Naive": 1394100.0,
+          "Rabin-Karp": 1543400.0
+        }
+      },
+      "dna": {
+        "cases": 5,
+        "kmp_faster_than_naive": 0,
+        "naive_faster_than_kmp": 5,
+        "median_of_medians_ns": {
+          "KMP": 5342400,
+          "Naive": 4227700,
+          "Rabin-Karp": 2850900
+        }
+      },
+      "near_worst_case": {
+        "cases": 12,
+        "kmp_faster_than_naive": 12,
+        "naive_faster_than_kmp": 0,
+        "median_of_medians_ns": {
+          "KMP": 318850.0,
+          "Naive": 2615650.0,
+          "Rabin-Karp": 173550.0
+        }
+      },
+      "random": {
+        "cases": 48,
+        "kmp_faster_than_naive": 0,
+        "naive_faster_than_kmp": 48,
+        "median_of_medians_ns": {
+          "KMP": 135500.0,
+          "Naive": 87700.0,
+          "Rabin-Karp": 169900.0
+        }
+      },
+      "repeated_prefix_no_match": {
+        "cases": 12,
+        "kmp_faster_than_naive": 12,
+        "naive_faster_than_kmp": 0,
+        "median_of_medians_ns": {
+          "KMP": 392050.0,
+          "Naive": 4879500.0,
+          "Rabin-Karp": 355100.0
+        }
+      }
+    }
+  },
+  "research": {
+    "cases": 600,
+    "raw": 16200,
+    "medians": 1800,
+    "wins": {
+      "kmp_vs_naive": 97,
+      "best_rabin_karp": 363,
+      "naive_vs_kmp": 503,
+      "best_naive": 174,
+      "best_kmp": 63,
+      "kmp_vs_naive_mean": 103,
+      "kmp_vs_naive_group_mean": 5
+    },
+    "alphabets": {
+      "2": {
+        "cases": 60,
+        "kmp_faster_than_naive": 29,
+        "median_naive_over_kmp": 0.998096609039413
+      },
+      "4": {
+        "cases": 60,
+        "kmp_faster_than_naive": 1,
+        "median_naive_over_kmp": 0.8220573881032979
+      },
+      "6": {
+        "cases": 60,
+        "kmp_faster_than_naive": 0,
+        "median_naive_over_kmp": 0.782610113788696
+      },
+      "8": {
+        "cases": 60,
+        "kmp_faster_than_naive": 1,
+        "median_naive_over_kmp": 0.7903880495448328
+      },
+      "10": {
+        "cases": 60,
+        "kmp_faster_than_naive": 1,
+        "median_naive_over_kmp": 0.7780993505423113
+      },
+      "20": {
+        "cases": 60,
+        "kmp_faster_than_naive": 1,
+        "median_naive_over_kmp": 0.854416365288132
+      },
+      "40": {
+        "cases": 60,
+        "kmp_faster_than_naive": 3,
+        "median_naive_over_kmp": 0.9284619295669293
+      },
+      "80": {
+        "cases": 60,
+        "kmp_faster_than_naive": 10,
+        "median_naive_over_kmp": 0.9673946692829066
+      },
+      "160": {
+        "cases": 60,
+        "kmp_faster_than_naive": 19,
+        "median_naive_over_kmp": 0.9872973408492953
+      },
+      "320": {
+        "cases": 60,
+        "kmp_faster_than_naive": 32,
+        "median_naive_over_kmp": 1.0007543504677006
+      }
+    }
+  },
+  "optimization": {
+    "cases": 622,
+    "raw": 11196,
+    "summary": 622,
+    "groups": {
+      "research": {
+        "cases": 600,
+        "status": {
+          "slower": 55,
+          "near": 75,
+          "faster": 470
+        },
+        "median_speedup": 1.0631644723276876
+      },
+      "random": {
+        "cases": 4,
+        "status": {
+          "near": 2,
+          "faster": 2
+        },
+        "median_speedup": 1.012
+      },
+      "adversarial": {
+        "cases": 4,
+        "status": {
+          "near": 2,
+          "slower": 1,
+          "faster": 1
+        },
+        "median_speedup": 1.0
+      },
+      "repeated_prefix": {
+        "cases": 4,
+        "status": {
+          "faster": 4
+        },
+        "median_speedup": 1.1429028697571746
+      },
+      "dense": {
+        "cases": 4,
+        "status": {
+          "slower": 2,
+          "near": 2
+        },
+        "median_speedup": 0.9716300393931774
+      },
+      "edge": {
+        "cases": 6,
+        "status": {
+          "faster": 4,
+          "near": 1,
+          "slower": 1
+        },
+        "median_speedup": 1.1715686274509804
+      }
+    },
+    "median_speedup": 1.0623316737567596,
+    "comparisons_before": 723690478,
+    "comparisons_after": 669037259,
+    "fallbacks": 67689247,
+    "comparison_reduction_pct": 7.552015766607889
+  }
+}
