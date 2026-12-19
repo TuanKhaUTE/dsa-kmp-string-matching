@@ -8,6 +8,14 @@ int main() {
     using namespace research;
     using namespace symbol_search;
     try {
+        Input empty{};
+        empty.text = {1, 2, 3};
+        if (!oracle(empty).empty()) throw std::runtime_error("empty pattern oracle");
+        empty.pattern = {1, 2, 3, 4};
+        if (!oracle(empty).empty()) throw std::runtime_error("long pattern oracle");
+        empty.text = {1, 1, 1};
+        empty.pattern = {1, 1};
+        if (oracle(empty) != Positions{0, 1}) throw std::runtime_error("overlap oracle");
         constexpr int ids[] = {0, 9, 10, 99, 100, 599};
         constexpr int lengths[] = {32, 32, 32, 32, 64, 1024};
         constexpr int alphabets[] = {2, 2, 4, 320, 2, 320};

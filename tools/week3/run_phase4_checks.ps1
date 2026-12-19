@@ -11,6 +11,8 @@ Push-Location $root
 try {
     Write-Output "UTC start: $([DateTime]::UtcNow.ToString('o'))"
     Write-Output "Source HEAD: $((& git rev-parse HEAD).Trim())"
+    Write-Output "Working source blobs:"
+    & git hash-object src/rabin_karp.cpp src/research_data.cpp
     Write-Output "Compiler: $((& $compilerPath --version | Select-Object -First 1).Trim())"
     & .\tools\week3\prepare_optimization.ps1 -Compiler $compilerPath -StudentSource src/student_kmp.cpp -Regression
     if ($LASTEXITCODE -ne 0) { throw "Regression failed" }

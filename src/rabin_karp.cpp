@@ -2,6 +2,8 @@
 #include "rabin_karp_internal.h"
 
 #include <cstdint>
+#include <limits>
+#include <stdexcept>
 #include <vector>
 
 namespace {
@@ -17,6 +19,13 @@ std::uint64_t byteCode(char value) {
 }  // namespace
 
 namespace rabin_karp_internal {
+
+int checkedByteOffset(std::size_t offset) {
+    if (offset > static_cast<std::size_t>(std::numeric_limits<int>::max())) {
+        throw std::overflow_error("byte match offset exceeds int range");
+    }
+    return static_cast<int>(offset);
+}
 
 std::vector<int> searchWithBase(const std::string& text,
                                const std::string& pattern,
@@ -69,7 +78,7 @@ std::vector<int> searchWithBase(const std::string& text,
             }
 
             if (offset == patternLength) {
-                matches.push_back(static_cast<int>(start));
+                matches.push_back(checkedByteOffset(start));
             } else if (stats != nullptr) {
                 ++stats->false_collision_count;
             }

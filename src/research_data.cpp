@@ -88,6 +88,7 @@ std::uint64_t positionChecksum(const symbol_search::Positions& values) {
 
 symbol_search::Positions oracle(const Input& input) {
     symbol_search::Positions matches;
+    if (input.pattern.empty() || input.pattern.size() > input.text.size()) return matches;
     auto begin = input.text.begin();
     while (begin != input.text.end()) {
         auto found = std::search(begin, input.text.end(),
