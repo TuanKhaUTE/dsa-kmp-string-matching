@@ -1,5 +1,53 @@
 # Ôn tập teach-back Week 3
 
+## Ví dụ tính từng bước và kiểm tra bằng chương trình
+
+Chạy `python tools/week3/check_worked_examples.py`. Script mô phỏng đúng thứ tự biểu thức so sánh của Before và After, kiểm tra LPS, overlap và trace Week 1. Đây là ví dụ tham khảo do công cụ tính.
+
+Với pattern `ababaca`, bắt đầu LPS[0] = 0:
+
+| i | Prefix đang xét | border trước | Diễn biến | LPS[i] |
+|---:|---|---:|---|---:|
+| 1 | ab | 0 | b khác a | 0 |
+| 2 | aba | 0 | a bằng a | 1 |
+| 3 | abab | 1 | b bằng b | 2 |
+| 4 | ababa | 2 | a bằng a | 3 |
+| 5 | ababac | 3 | c khác b; lùi 3 → 1 → 0, c khác a | 0 |
+| 6 | ababaca | 0 | a bằng a | 1 |
+
+Với text `abababxababaca`, ký hiệu `j=T/F` là so sánh text[i] với pattern[j] cho kết quả đúng/sai. Hai lần ghi cùng j ở Before là hai biểu thức nguồn khác nhau.
+
+| i | Symbol | Before | After | matched cuối bước |
+|---:|:---:|---|---|---:|
+| 0 | a | 0=T | 0=T | 1 |
+| 1 | b | 1=T, 1=T | 1=T | 2 |
+| 2 | a | 2=T, 2=T | 2=T | 3 |
+| 3 | b | 3=T, 3=T | 3=T | 4 |
+| 4 | a | 4=T, 4=T | 4=T | 5 |
+| 5 | b | 5=F, 3=T, 3=T | 5=F, 3=T | 4 |
+| 6 | x | 4=F, 2=F, 0=F | 4=F, 2=F, 0=F | 0 |
+| 7 | a | 0=T | 0=T | 1 |
+| 8 | b | 1=T, 1=T | 1=T | 2 |
+| 9 | a | 2=T, 2=T | 2=T | 3 |
+| 10 | b | 3=T, 3=T | 3=T | 4 |
+| 11 | a | 4=T, 4=T | 4=T | 5 |
+| 12 | c | 5=T, 5=T | 5=T | 6 |
+| 13 | a | 6=T, 6=T | 6=T | 1, ghi match 7 |
+
+Tổng phần search: Before 28, After 17 phép so sánh nguồn. Không tính LPS; đây không phải số lệnh CPU. Script cũng kiểm tra overlap `aaaaa/aaa` cho [0,1,2] và ví dụ Week 1 `abacab/abacababcabacab` cho [0,9].
+
+### Vì sao đúng
+
+Trước mỗi symbol, matched là độ dài prefix bằng suffix đã đọc. Khi lệch, LPS giữ border dài nhất còn có thể khớp, các border ngắn hơn được thử tiếp; không cần đọc lại text. Chỉ ghi khi matched bằng m nên không ghi sai. Sau match, giữ LPS cuối để không bỏ sót overlap. Mỗi lần tăng matched đi với một symbol; mỗi fallback giảm ít nhất một, nên tổng fallback không quá n. After có tối đa n + n phép so sánh search. LPS O(m), search O(n), output O(occ); tổng O(n+m+occ), bộ nhớ phụ O(m).
+
+### Đọc Git diff và benchmark
+
+- [Kernel After](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/49ecd083f35bd6e2b533ee4a9551b513435d4695): gộp phép thử vào một vòng; giữ fallback và overlap.
+- [Bộ đếm, test](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/1b7f88d3669383fbe77a13d6d6044244889d9fe9): đếm riêng để không làm lệch timing.
+- [Dữ liệu đo](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/c67edccb7bfb04d087bb7dc070dd699ec0c0c655): 622 cặp, 9 lượt mỗi bản; 481 nhanh, 82 gần, 59 chậm theo ngưỡng 2%.
+- [Sửa biên](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/7e71d77f782aa83a3f25609c26595479e29bf757): oracle rỗng và offset vượt int.
+- Median speedup 1,062 là tỷ số Before/After. Ít so sánh hơn không bảo đảm nhanh hơn; compiler và cache có thể ảnh hưởng. Chưa có profiler để quy nguyên nhân từng ca.
+
 Tài liệu ôn tập do Codex chuẩn bị. Em dùng ví dụ để tự vẽ bảng, giải thích lại và ghi phần xác nhận cá nhân riêng khi đã thực hiện. Các bảng dưới đây là ví dụ tham khảo do công cụ tính.
 
 ## Before và After

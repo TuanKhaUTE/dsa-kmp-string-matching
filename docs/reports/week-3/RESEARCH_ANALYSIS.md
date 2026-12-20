@@ -13,6 +13,8 @@ Theo median 9 lượt, KMP nhanh hơn Naive ở **97/600** case. Theo mean 9 lư
 | rabin_karp | 363 |
 | tie | 0 |
 
+Mỗi input được chèn 100 bản pattern. Manifest cho thấy cả 600 input đều có đúng 100 match theo oracle; dữ liệu khác có thể có match tự nhiên hoặc overlap.
+
 ## Theo alphabet
 
 Tỷ số là thời gian Naive / KMP. Giá trị trên 1 nghĩa là KMP nhanh hơn.

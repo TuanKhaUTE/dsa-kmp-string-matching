@@ -40,6 +40,8 @@ Tổng phép so sánh nguồn giảm từ 723.690.478 xuống 669.037.259, tươ
 
 Giữ After làm phương án thử nghiệm vì đa số ca nhanh hơn và hợp đồng giữ nguyên. Cần đo thêm trên máy khác trước khi khẳng định lợi ích ổn định. Chưa thay Before hoặc triển khai Phase 4.
 
+Speedup là tỷ số thời gian. Với tỷ số s, mức giảm runtime tương ứng là 100 × (1 − 1/s)%. Median tỷ số không phải tỷ lệ giảm tổng thời gian. Bộ đếm so sánh symbol ở mức source, không đo lệnh CPU.
+
 ## 4. Tái lập
 
 ```powershell

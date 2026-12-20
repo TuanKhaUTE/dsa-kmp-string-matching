@@ -61,6 +61,8 @@ ASan/UBSan **BLOCKED**. G++ 16.2.0 báo thiếu `-lasan` và `-lubsan` khi link.
 
 ## 6. Đối chiếu rubric và yêu cầu
 
+**Đính chính 20/12:** R1–R6 dưới đây là nhãn yêu cầu nội bộ của baseline audit, không phải R1–R6 ở mục 3.3 của PDF. Rubric gốc dùng R1–R6 cho dấu hiệu cần hỏi thêm. Xem [mapping đã sửa](../../RUBRIC_CHECKLIST.md) và [finalization](FINALIZATION.md). Các trạng thái lịch sử dưới đây không phải điểm rubric.
+
 | Mục | Trạng thái | Bằng chứng và phần còn lại |
 |---|---|---|
 | A1 | COMPLETE | Lịch sử có ngày UTC, hand trace Week 1, test và dữ liệu Week 2–3, [timeline](WEEK3_EVIDENCE_INDEX.md). Giờ cá nhân chưa xác nhận. |
