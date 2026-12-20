@@ -1,0 +1,16 @@
+Week 3 finalization validation, 2026-12-20 UTC
+Source checkpoint: 99905e268d5121ca925769b4eaf40caa17c0741e
+python tools/week3/check_worked_examples.py: PASS
+  LPS ababaca = [0,0,1,2,3,0,1]
+  text abababxababaca -> [7]; Before 28, After 17 source comparisons
+  overlap aaaaa/aaa -> [0,1,2]; Week 1 trace -> [0,9]
+python tools/week3/validate_phase3_docs.py: PASS
+  Markdown files=46 local_links=238 commit_links=3 SVG=valid
+  source_blob=ea94dd13957828f6e2df4e0cc49616a469d78070
+Full SHA GitHub permalinks checked against local Git objects: 82, errors 0.
+Research manifest: 600 inputs, each 100 planted offsets and 100 observed matches.
+git diff --check: PASS (after removing trailing blank line).
+git diff --name-only -- baseline docs/evidence src: no tracked changes before new log.
+git ls-remote: failed in sandbox (getaddrinfo thread failed to start).
+No full benchmark rerun. ASan/UBSan not run in this documentation pass.
+Checks performed by AI/tools; student verification and hours pending.

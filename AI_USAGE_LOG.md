@@ -200,3 +200,10 @@ Thêm một mục mới cho từng tương tác đáng kể: ngày thực tế; 
 - **Điểm cần sửa:** Helper ban đầu xuất hash thập phân trong khi manifest byte dùng hex, tạo báo lỗi giả. Sửa định dạng và đối chiếu lại 715 fingerprints. Protocol ghi nhầm Table 1, đã đối chiếu bài gốc và sửa thành Table 3 cho exact matching phân bố đều.
 - **Kiểm tra:** [Audit nhóm](docs/evidence/week-3/phase4-benchmark-audit-groups.json) PASS cho 93, 600 và 622 ca; [regression](docs/evidence/week-3/phase4-audit-final-2026-12-19.txt) PASS. ASan/UBSan thiếu runtime và WSL trả E_ACCESSDENIED. Không chạy lại timing lịch sử.
 - **Phần cá nhân:** Test, trace tham khảo và phân tích do AI/công cụ hỗ trợ. Giờ làm, reflection, tự kiểm tra và teach-back vẫn cần sinh viên xác nhận. Chưa tạo Word hoặc portal cuối Week 3.
+## 2026-12-20 — Chuẩn bị hồ sơ Week 3
+
+- **Yêu cầu:** Đọc rubric gốc, sửa mapping, soát thuật ngữ và evidence, chuẩn bị report/reflection/AI draft và ví dụ teach-back.
+- **Công cụ và output:** Codex trích text PDF, đọc source và lịch sử, chỉnh tài liệu, viết script kiểm tra trace. R1–R6 trong PDF là red flags mục 3.3; nhãn yêu cầu nội bộ được ghi riêng. Không tải PDF lên repo.
+- **Điểm sửa:** Làm rõ 100 bản chèn trong mỗi input, 97/600 so với 3/600, speedup và runtime, so sánh source và lệnh CPU. Sửa tham chiếu Table 3.
+- **Kiểm chứng:** Script đối chiếu LPS, overlap và trace Before/After (28/17 phép so sánh nguồn). Đọc manifest: 600/600 input có 100 match. Không chạy lại benchmark. Kiểm tra link và Git diff theo log finalization.
+- **Phần cá nhân:** Reflection và khai báo là bản nháp. Em cần tự sửa, xác nhận giờ, tự trace và teach-back. Chưa ghi nhận human verification.
