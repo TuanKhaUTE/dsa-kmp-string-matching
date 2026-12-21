@@ -1,5 +1,9 @@
 # Chỉ mục evidence Week 3
 
+## Cập nhật 21/12
+
+[Work log và 27 SHA đến 20/12](WEEK3_WORK_LOG.md) ghi timestamp UTC, thay đổi và giờ cá nhân còn chờ. [Giải thích diff](GIT_DIFF_EXPLANATION.md), [report draft](REPORT_DRAFT.md), [reflection](REFLECTION_DRAFT.md), [AI declaration](AI_DECLARATION_DRAFT.md), [teach-back](TEACHBACK_GUIDE.md). Các commit finalization mới được kiểm tra qua Git history; không sửa benchmark lịch sử.
+
 ## Bổ sung 20/12 — chuẩn bị hồ sơ
 
 Checkpoint trước finalization: [99905e2](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/99905e268d5121ca925769b4eaf40caa17c0741e), 110 commit. Bảng bên dưới là timeline 19 commit trước Phase 4; Phase 4 thêm 6 commit.

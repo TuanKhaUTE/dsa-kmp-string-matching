@@ -6,6 +6,8 @@ Tuần này em mở rộng tìm kiếm từ byte sang symbol để thử alphabe
 
 ## 2. Tiến độ
 
+Timeline đầy đủ 27 commit đến 20/12 và giờ chưa xác nhận: [work log](WEEK3_WORK_LOG.md). Các diff quan trọng và cách kiểm tra: [giải thích Git diff](GIT_DIFF_EXPLANATION.md). Công việc ngày 21/12 là hoàn thiện bản nháp, chưa có giờ cá nhân xác nhận.
+
 | Ngày UTC | Công việc và kết quả | Evidence |
 |---|---|---|
 | 17/12 | Bổ sung API symbol `uint16_t`, test biên và differential; chạy 600 input research. | [Phase 1](PHASE1.md), [Phase 2](PHASE2.md) |
@@ -47,6 +49,10 @@ Ngoài 600 input research có 22 ca random, adversarial, repeated, dense và edg
 
 Ngưỡng nhanh/chậm là thay đổi thời gian trên 2%. Speedup 1,062 là tỷ số, không phải giảm runtime 6,2%. So sánh symbol ở mức source giảm từ 723.690.478 xuống 669.037.259, khoảng 7,552%; fallback của cả hai là 67.689.247. Đây không phải số lệnh CPU. Ca 399 nhanh hơn khoảng 1,401 lần; ca 561 có tỷ số 0,731. Compiler, nhánh và cache có thể ảnh hưởng nhưng chưa có profiler để xác định nguyên nhân từng ca. [Bảng và biểu đồ](PHASE3.md).
 
+![Speedup theo alphabet](../../evidence/week-3/optimization-analysis/speedup.svg)
+
+Biểu đồ cho thấy alphabet 2 có median 0,972, trong khi alphabet 20 đạt 1,110. Hai nhóm có cùng 60 case. Em cần xem đây là kết quả của lượt đo này; ngưỡng 2% dùng để mô tả, chưa phải kiểm định thống kê.
+
 ## 6. Kiểm thử và lỗi phát hiện
 
 Baseline 17/17 và validation 5/5 PASS; Week 2 core 26/26, gồm 20.000 differential và 10.000 LPS properties. Week 3 có 20.000 differential symbol, 10.000 LPS properties và 20.000 differential After. Có test overlap, alphabet cao, collision và input rỗng. Audit kiểm tra lại 715 fingerprints và thống kê CSV. [Log](../../evidence/week-3/phase4-audit-final-2026-12-19.txt).
@@ -55,12 +61,31 @@ Trong audit, oracle research xử lý sai pattern rỗng nên được thêm gua
 
 ## 7. Liên hệ DSA và giới hạn
 
+### Ví dụ kiểm tra
+
+Với pattern `ababaca`, LPS là `[0,0,1,2,3,0,1]`. Trong text `abababxababaca`, tại index 5, matched lùi 5 → 3 rồi khớp b; tại index 6 lùi 4 → 2 → 0. Kết quả là `[7]`. Mô phỏng source đếm Before 28 và After 17 phép so sánh search, chưa tính LPS. Với `aaaaa/aaa`, reset theo LPS giữ các match `[0,1,2]`. [Ví dụ và cách kiểm tra](TEACHBACK_GUIDE.md).
+
 Project 17 trong Appendix A yêu cầu String algorithms: prefix function, O(n+m), naive worst case. LPS lưu thông tin để tránh quay lại text; Naive cho thấy chi phí khi prefix dài lặp lại. Rolling hash dùng cập nhật cửa sổ và xác minh collision. Kết quả đo cho thấy cận tốt không bảo đảm nhanh hơn trên mọi input. Kết quả phụ thuộc máy, compiler và phân phối dữ liệu; chưa có hardware profiling.
 
-## 8. Kế hoạch Week 4
+## 8. Reflection — bản nháp chờ em xác nhận
+
+Em thấy bất ngờ khi Naive nhanh hơn KMP ở 503/600 input. Với nhiều symbol khác nhau, Naive có thể gặp mismatch sớm. KMP vẫn có lợi thế ở trường hợp prefix lặp, nhưng thời gian còn gồm dựng LPS và điều khiển nhánh. Em cần giải thích sự khác nhau giữa 97/600 của dự án và 3/600 của bài báo theo đúng cách đo.
+
+Em thấy việc giảm 7,552% so sánh nguồn vẫn có thể đi cùng 59 ca chậm hơn. Compiler có thể đã bỏ so sánh lặp trong Before; chưa có profiler để xác định nguyên nhân. Hai lỗi oracle rỗng và offset nhắc em kiểm tra contract và giới hạn kiểu dữ liệu. Em cần đọc và chỉnh đoạn này theo trải nghiệm thật trước khi xác nhận.
+
+## 9. Kế hoạch Week 4
 
 Em sẽ rà lại mapping, hoàn thiện báo cáo và giới hạn, kiểm tra AI log, tự làm teach-back và chuẩn bị câu hỏi defense. Em sẽ ghi reflection và giờ thực tế sau khi xác nhận. Nếu có thêm thời gian, em muốn đo trên môi trường khác và chạy sanitizer khi runtime phù hợp.
 
-## 9. Teach-back cá nhân
+## 10. Teach-back cá nhân
 
 **Chờ em tự thực hiện và xác nhận.** [Guide](TEACHBACK_GUIDE.md) có ví dụ tham khảo do công cụ kiểm tra. Em cần tự vẽ trace, giải thích fallback và trả lời câu hỏi bằng lời của mình. Reflection và khai báo AI ở các bản nháp riêng.
+
+Reflection cần em đọc và chỉnh theo trải nghiệm thật: [bản nháp](REFLECTION_DRAFT.md). Khai báo riêng: [AI declaration](AI_DECLARATION_DRAFT.md). Evidence tổng hợp: [index](WEEK3_EVIDENCE_INDEX.md).
+
+## 11. Evidence cố định
+
+- [Kernel Before](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/99905e268d5121ca925769b4eaf40caa17c0741e/src/symbol_search.cpp) và [After](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/99905e268d5121ca925769b4eaf40caa17c0741e/src/student_kmp.cpp).
+- [Research raw và metadata](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/tree/99905e268d5121ca925769b4eaf40caa17c0741e/docs/evidence/week-3/research-full).
+- [Optimization raw và metadata](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/tree/99905e268d5121ca925769b4eaf40caa17c0741e/docs/evidence/week-3/optimization-full) và [biểu đồ](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/99905e268d5121ca925769b4eaf40caa17c0741e/docs/evidence/week-3/optimization-analysis/speedup.svg).
+- [Audit](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/99905e268d5121ca925769b4eaf40caa17c0741e/docs/reports/week-3/PHASE4_AUDIT.md) và [rubric mapping](../../RUBRIC_CHECKLIST.md).

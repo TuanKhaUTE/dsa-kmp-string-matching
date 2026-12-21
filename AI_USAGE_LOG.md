@@ -207,3 +207,9 @@ Thêm một mục mới cho từng tương tác đáng kể: ngày thực tế; 
 - **Điểm sửa:** Làm rõ 100 bản chèn trong mỗi input, 97/600 so với 3/600, speedup và runtime, so sánh source và lệnh CPU. Sửa tham chiếu Table 3.
 - **Kiểm chứng:** Script đối chiếu LPS, overlap và trace Before/After (28/17 phép so sánh nguồn). Đọc manifest: 600/600 input có 100 match. Không chạy lại benchmark. Kiểm tra link và Git diff theo log finalization.
 - **Phần cá nhân:** Reflection và khai báo là bản nháp. Em cần tự sửa, xác nhận giờ, tự trace và teach-back. Chưa ghi nhận human verification.
+## 2026-12-21 — Hoàn thiện nội dung học thuật Week 3
+
+- **Yêu cầu:** Đối chiếu rubric và feedback có sẵn, đọc diff, hoàn thiện timeline, bài tự luyện, reflection và report draft.
+- **Output:** Codex tổng hợp 27 commit theo UTC, giải thích diff, bổ sung ví dụ tự luyện và đáp án riêng, cập nhật báo cáo và biểu đồ. Không tạo Word hay nộp portal.
+- **Kiểm tra:** Chạy script worked examples và validator Markdown; kiểm tra manifest và source qua Git. Không chạy lại benchmark. Tìm Gmail theo KMP, tên giảng viên và DSA không thấy thư phù hợp; feedback gốc chưa xác minh.
+- **Giới hạn:** Reflection là bản nháp để em sửa theo trải nghiệm. Giờ thực tế, teach-back và xác nhận cá nhân vẫn chờ em.
