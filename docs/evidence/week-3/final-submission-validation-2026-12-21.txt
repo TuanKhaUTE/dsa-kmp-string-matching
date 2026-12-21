@@ -1,0 +1,26 @@
+Week 3 final submission validation
+Date UTC 2026-12-21
+Starting HEAD 0192de989c503a0364afbf575dacf9afa36f10c9
+
+PASS tools/week3/validate_phase3_docs.py
+Markdown files 50, local links 287, commit links 3, SVG valid.
+Benchmark source blob ea94dd13957828f6e2df4e0cc49616a469d78070.
+PASS tools/week3/check_worked_examples.py
+Pattern ababaca, LPS [0,0,1,2,3,0,1], match [7], Before 28 and After 17 search comparisons.
+PASS independent saved-data audit using build/week3/phase4-fingerprints.csv
+715 fingerprints, zero errors. Week 2 93 cases / 2511 raw / 279 medians.
+Research 600 cases / 16200 raw / 1800 medians. KMP faster than Naive 97 cases.
+Optimization 622 cases / 11196 raw / 622 summaries, median speedup 1.06233167375676.
+Search comparisons 723690478 -> 669037259.
+No timing benchmarks rerun and no historical CSV overwritten.
+
+PASS DOCX ZIP and XML parsing, black text, Times New Roman, no header/footer.
+Three tables and two inline images (university logo and benchmark chart).
+PASS 23 pinned GitHub path/commit references checked against local Git objects.
+Microsoft Word exported the official DOCX to PDF for layout review.
+Five pages rendered and visually inspected. Cover, tables and chart readable.
+The bundled renderer could not use LibreOffice on this host. Word export was used.
+ASan/UBSan remain unavailable in the installed toolchain. Historical regression
+results are recorded in phase4-audit-final-2026-12-19.txt.
+Student confirmed self-study, reflection and teach-back. Hours and oral defense
+results were not supplied. Portal has not been submitted.
