@@ -1,5 +1,7 @@
 # Khai báo AI Week 3 — bản nháp
 
+**Bản nháp lịch sử.** Khai báo dùng cho portal nằm tại [WEEK3_AI_DECLARATION.txt](../../../WEEK3_AI_DECLARATION.txt).
+
 - Công cụ: Codex / ChatGPT; ngày 17–20/12/2026 theo lịch sử và log.
 - Yêu cầu: mở rộng symbol, lập và chạy research, tối ưu KMP, kiểm thử, audit và chuẩn bị hồ sơ.
 - Output: Codex hỗ trợ thiết kế API, viết kernel và test, generator, runner, validator, triển khai After, phân tích CSV và soạn tài liệu. Baseline và attribution được giữ riêng.

@@ -1,5 +1,13 @@
 # Chỉ mục evidence Week 3
 
+## Hồ sơ nộp Week 3
+
+- [Báo cáo chính thức](REPORT.md) và [Word](DSA_Week3_ProgressReport_KMP.docx)
+- [Portal](../../../WEEK3_PORTAL_SUBMISSION.txt) và [khai báo AI](../../../WEEK3_AI_DECLARATION.txt)
+- [Reflection](REFLECTION.md), [teach-back](TEACHBACK_GUIDE.md), [work log](WEEK3_WORK_LOG.md)
+- [Kiểm tra hồ sơ và bố cục Word](../../evidence/week-3/final-submission-validation-2026-12-21.txt)
+- Sinh viên xác nhận hoàn thành tự học, reflection và teach-back. Giờ thực tế còn chờ điền.
+
 ## Cập nhật 21/12
 
 [Work log và 27 SHA đến 20/12](WEEK3_WORK_LOG.md) ghi timestamp UTC, thay đổi và giờ cá nhân còn chờ. [Giải thích diff](GIT_DIFF_EXPLANATION.md), [report draft](REPORT_DRAFT.md), [reflection](REFLECTION_DRAFT.md), [AI declaration](AI_DECLARATION_DRAFT.md), [teach-back](TEACHBACK_GUIDE.md). Các commit finalization mới được kiểm tra qua Git history; không sửa benchmark lịch sử.

@@ -1,5 +1,7 @@
 # Ôn tập teach-back Week 3
 
+Sinh viên xác nhận đã hoàn thành tự học, reflection và teach-back, có thể tự triển khai lại thuật toán theo yêu cầu GVHD. Các ví dụ dưới đây là tài liệu ôn tập đã được công cụ kiểm tra. Kết quả oral defense chưa được cung cấp.
+
 ## Ví dụ tính từng bước và kiểm tra bằng chương trình
 
 Chạy `python tools/week3/check_worked_examples.py`. Script mô phỏng đúng thứ tự biểu thức so sánh của Before và After, kiểm tra LPS, overlap và trace Week 1. Đây là ví dụ tham khảo do công cụ tính.

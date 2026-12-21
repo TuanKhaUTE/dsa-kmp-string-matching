@@ -213,3 +213,9 @@ Thêm một mục mới cho từng tương tác đáng kể: ngày thực tế; 
 - **Output:** Codex tổng hợp 27 commit theo UTC, giải thích diff, bổ sung ví dụ tự luyện và đáp án riêng, cập nhật báo cáo và biểu đồ. Không tạo Word hay nộp portal.
 - **Kiểm tra:** Chạy script worked examples và validator Markdown; kiểm tra manifest và source qua Git. Không chạy lại benchmark. Tìm Gmail theo KMP, tên giảng viên và DSA không thấy thư phù hợp; feedback gốc chưa xác minh.
 - **Giới hạn:** Reflection là bản nháp để em sửa theo trải nghiệm. Giờ thực tế, teach-back và xác nhận cá nhân vẫn chờ em.
+## 2026-12-21 — Hồ sơ chính thức Week 3
+
+- **Yêu cầu:** Hoàn thiện Word, nội dung portal, reflection, teach-back và khai báo AI. Sinh viên xác nhận đã hoàn thành tự học, reflection, teach-back và có thể tự triển khai lại thuật toán.
+- **Output:** Codex biên tập báo cáo, khai báo và dựng Word từ dữ liệu đã lưu. Logo lấy từ Word Week 2. Biểu đồ dùng số liệu optimization đã lưu.
+- **Kiểm tra:** Đối chiếu rubric PDF, source, link và cấu trúc Word. Bộ render Documents thiếu LibreOffice. Word xuất bản PDF kiểm tra bố cục. Không chạy lại benchmark.
+- **Giới hạn:** Giờ làm thực tế và kết quả oral defense chưa được cung cấp. Nội dung reflection được biên tập từ kết quả kỹ thuật, sinh viên xác nhận việc hoàn thành reflection ở mức tổng quát.

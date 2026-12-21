@@ -1,5 +1,7 @@
 # Reflection Week 3 — bản nháp cần em sửa
 
+**Bản nháp lịch sử.** Xem [reflection Week 3](REFLECTION.md) và xác nhận của sinh viên trong báo cáo chính thức.
+
 Em bất ngờ khi Naive nhanh hơn KMP ở 503/600 input theo median. Với dữ liệu ngẫu nhiên, Naive thường gặp mismatch sớm nên ít phải so sánh. KMP có chi phí dựng LPS và xử lý nhánh; lợi thế về cận tệ nhất không quyết định thời gian của từng input.
 
 Kết quả 97/600 khác 3/600 trong bài báo. Em cần phân biệt cách sinh dữ liệu, thứ tự đo, cách tổng hợp và chi phí cấp phát output. Những khác biệt này có thể ảnh hưởng kết quả, nhưng thí nghiệm chưa tách riêng từng yếu tố để kết luận nguyên nhân.

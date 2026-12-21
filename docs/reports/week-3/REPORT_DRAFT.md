@@ -1,5 +1,7 @@
 # Week 3 — KMP String Matching
 
+**Bản nháp lịch sử.** Báo cáo chính thức nằm tại [REPORT.md](REPORT.md) và [Word](DSA_Week3_ProgressReport_KMP.docx). Sinh viên đã xác nhận hoàn thành tự học, reflection và teach-back.
+
 ## 1. Mục tiêu
 
 Tuần này em mở rộng tìm kiếm từ byte sang symbol để thử alphabet 320, đối chiếu một kết quả thực nghiệm của Amir và cộng sự, rồi đánh giá một cách giảm so sánh lặp trong KMP. Em giữ baseline của nhóm trước và dữ liệu Week 1–2 để có thể xem lại từng thay đổi. Phần triển khai và chạy kiểm tra có Codex hỗ trợ; nguồn gốc và cách kiểm tra được ghi ở AI Usage Log.

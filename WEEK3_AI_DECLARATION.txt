@@ -1,0 +1,8 @@
+KHAI BÁO AI WEEK 3
+
+Công cụ: Codex / ChatGPT.
+Yêu cầu: Mở rộng symbol, thực hiện research, tối ưu KMP, kiểm thử và chuẩn bị hồ sơ.
+Đầu ra: Codex thiết kế và viết kernel, test, generator, runner, validator, After và tài liệu; công cụ chạy benchmark và phân tích CSV. Baseline giữ attribution nhóm trước.
+Điều chỉnh: Sửa oracle pattern rỗng, kiểm tra offset vượt INT_MAX, sửa định dạng hash và làm rõ 100 bản chèn, speedup, so sánh source.
+Kiểm chứng: Chạy differential, LPS, collision, regression và tính lại thống kê, fingerprint từ raw. ASan/UBSan chưa chạy do thiếu runtime.
+Phần cá nhân: Sinh viên xác nhận đã hoàn thành tự học, reflection và teach-back, có thể tự triển khai lại thuật toán. Giờ làm thực tế chờ sinh viên điền.

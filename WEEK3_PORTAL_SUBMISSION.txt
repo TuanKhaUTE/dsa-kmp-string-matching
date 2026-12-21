@@ -1,0 +1,83 @@
+WEEK 3 PROGRESS REPORT
+COURSE NAME: DATA STRUCTURES & ALGORITHMS
+KNUTH–MORRIS–PRATT STRING MATCHING
+
+Sinh viên: Trần Tuấn Kha – 23110028
+GVHD: Huỳnh Xuân Phụng
+Repository: https://github.com/TuanKhaUTE/dsa-kmp-string-matching
+Checkpoint kỹ thuật: 0192de989c503a0364afbf575dacf9afa36f10c9
+
+1. MỤC TIÊU VÀ TIẾN ĐỘ
+
+Tuần 3 em mở rộng tìm kiếm sang alphabet 320, đối chiếu thí nghiệm của Amir và cộng sự và đo một phương án giảm so sánh lặp trong KMP. Em giữ baseline và evidence của Week 1–2. Phạm vi Codex hỗ trợ được ghi trong khai báo AI riêng.
+
+17/12 UTC: thêm API symbol uint16_t, test biên và differential, chạy 600 input research.
+18/12 UTC: chuẩn bị harness, triển khai After, đo 622 cặp và phân tích.
+19/12 UTC: audit CSV, sửa oracle và kiểm tra byte offset, chạy regression.
+20–21/12 UTC: đối chiếu rubric, hoàn thiện ví dụ, tài liệu và evidence.
+Giờ làm thực tế: em sẽ điền theo ngày sau khi xác nhận. Timestamp Git ghi thời điểm commit.
+
+Timeline: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/0192de989c503a0364afbf575dacf9afa36f10c9/docs/reports/week-3/WEEK3_WORK_LOG.md
+
+2. THUẬT TOÁN VÀ ĐỘ PHỨC TẠP
+
+API byte của baseline giữ nguyên. API mới lưu mỗi symbol bằng uint16_t, trả vị trí symbol kiểu size_t. Pattern rỗng hoặc dài hơn text trả danh sách rỗng. Kết quả tăng dần và giữ overlap.
+
+LPS lưu độ dài prefix proper dài nhất cũng là suffix của từng prefix. Trước khi đọc symbol tiếp theo, matched là độ dài prefix đang bằng suffix đã đọc. Khi lệch, matched chuyển về lps[matched-1] để thử lại cùng symbol. Khi đủ pattern, thuật toán ghi vị trí rồi giữ border theo LPS.
+
+Before có thể so cùng cặp ở while và if. After so một lần mỗi lần thử. Mỗi fallback giảm matched ít nhất một, mỗi lần tăng gắn với một symbol text. Vì vậy số fallback f không vượt n, số so sánh search của After là n+f ≤ 2n. Dựng LPS O(m), quét O(n), ghi output O(occ). Tổng O(n+m+occ), bộ nhớ phụ O(m), output O(occ).
+
+Naive thử từng cửa sổ, tệ nhất O((n-m+1)m) với 0 < m ≤ n. Rabin–Karp cập nhật hash và xác minh symbol khi hash trùng. Với c false collisions, cận O(n+m+m·occ+m·c).
+
+Source Before: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/99905e268d5121ca925769b4eaf40caa17c0741e/src/symbol_search.cpp
+Source After: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/99905e268d5121ca925769b4eaf40caa17c0741e/src/student_kmp.cpp
+
+3. RESEARCH REPRODUCTION
+
+Em đối chiếu Amir et al. (2024), https://doi.org/10.1007/s42979-024-02679-7. Text dài 1.000.000 symbol. Pattern dài 32, 64, 128, 256, 512, 1024. Alphabet gồm 2, 4, 6, 8, 10, 20, 40, 80, 160, 320. Mỗi tổ hợp có 10 input, tổng 600. Mỗi input được chèn 100 bản pattern. Oracle đếm đúng 100 match trên từng input đã lưu.
+
+KMP, Naive và Rabin–Karp chạy trên cùng input với một lượt làm nóng và 9 lượt đo mỗi thuật toán. Thứ tự được xoay theo lượt. Có 16.200 dòng raw và 1.800 dòng summary. Theo median, KMP nhanh hơn Naive ở 97/600 input, trong khi bài báo nêu 3/600. Theo mean 9 lượt là 103/600; theo mean 10 input là 5/60 tổ hợp. Đây là tái lập có điều chỉnh về generator, biểu diễn, thứ tự và cách tổng hợp thời gian. Chưa tách riêng tác động của từng yếu tố.
+
+Protocol: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/0192de989c503a0364afbf575dacf9afa36f10c9/docs/reports/week-3/RESEARCH_PROTOCOL.md
+Phân tích: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/0192de989c503a0364afbf575dacf9afa36f10c9/docs/reports/week-3/RESEARCH_ANALYSIS.md
+Raw: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/tree/0192de989c503a0364afbf575dacf9afa36f10c9/docs/evidence/week-3/research-full
+
+4. TỐI ƯU BEFORE VÀ AFTER
+
+Hai bản chạy trên cùng input, 9 lượt mỗi bản. Timer gồm dựng LPS và tạo output. Bộ đếm chạy riêng. Tổng 622 cặp, 11.196 dòng raw. Speedup bằng median Before chia median After.
+
+Nhóm | Số ca | Nhanh | Gần bằng | Chậm | Median speedup
+Research | 600 | 470 | 75 | 55 | 1,063
+Random | 4 | 2 | 2 | 0 | 1,012
+Adversarial | 4 | 1 | 2 | 1 | 1,000
+Repeated | 4 | 4 | 0 | 0 | 1,143
+Dense | 4 | 0 | 2 | 2 | 0,972
+Edge | 6 | 4 | 1 | 1 | 1,172
+Tổng | 622 | 481 | 82 | 59 | 1,0623
+
+Ngưỡng phân loại là 2% thời gian. Với speedup s, mức giảm thời gian là 100 × (1 − 1/s)%. Median speedup không phải mức giảm tổng runtime. So sánh symbol ở mức source giảm từ 723.690.478 xuống 669.037.259, khoảng 7,552%. Fallback của hai bản đều là 67.689.247. Ca 399 có speedup 1,401, ca 561 có 0,731. Compiler, nhánh và cache có thể ảnh hưởng, chưa có profiling để quy nguyên nhân từng ca chậm.
+
+Biểu đồ: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/0192de989c503a0364afbf575dacf9afa36f10c9/docs/evidence/week-3/optimization-analysis/speedup.svg
+Raw: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/tree/0192de989c503a0364afbf575dacf9afa36f10c9/docs/evidence/week-3/optimization-full
+
+5. TEST VÀ AUDIT
+
+Baseline 17/17 và validation 5/5 PASS. Week 2 core 26/26, 20.000 differential và 10.000 LPS. Week 3 có 20.000 differential symbol, 10.000 LPS và 20.000 differential After. Audit kiểm tra 715 fingerprint và thống kê CSV. ASan/UBSan chưa chạy được do thiếu runtime.
+
+Audit phát hiện oracle chưa chặn pattern rỗng và offset byte có thể vượt INT_MAX. Guard và checkedByteOffset được thêm cùng test biên. Chưa thử text nhiều GiB.
+Audit: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/0192de989c503a0364afbf575dacf9afa36f10c9/docs/reports/week-3/PHASE4_AUDIT.md
+Diff: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/commit/7e71d77f782aa83a3f25609c26595479e29bf757
+
+6. TEACH-BACK VÀ LIÊN HỆ DSA
+
+Em đã hoàn thành tự học, reflection và teach-back, và có thể tự triển khai lại thuật toán theo yêu cầu GVHD. Với pattern ababaca, LPS là [0,0,1,2,3,0,1]. Trong text abababxababaca, tại index 5 matched lùi 5 → 3 rồi khớp b, tại index 6 lùi 4 → 2 → 0. Kết quả [7]. Mô phỏng search đếm Before 28, After 17 phép so sánh. Với aaaaa/aaa, kết quả [0,1,2] nhờ reset theo LPS.
+
+Project 17 liên hệ prefix function, O(n+m) và naive worst case. Kết quả thực nghiệm cho thấy cận tuyến tính chưa bảo đảm KMP nhanh hơn trên mọi input.
+
+7. REFLECTION VÀ GIỚI HẠN
+
+Điểm đáng chú ý là Naive nhanh hơn KMP ở 503/600 input. Naive có thể gặp mismatch sớm, còn KMP cần dựng LPS. Sau tối ưu vẫn có 59 ca chậm hơn. Số so sánh nguồn giảm chưa cho biết số lệnh CPU giảm bao nhiêu. Em cần xem số đo cùng điều kiện chạy và kiểm tra thêm trên môi trường khác nếu có điều kiện.
+
+Kết quả phụ thuộc máy, compiler và dữ liệu. ASan/UBSan chưa chạy được. Kế hoạch Week 4 là rà lại báo cáo, mapping, giới hạn và chuẩn bị defense.
+
+Evidence và lịch sử: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/0192de989c503a0364afbf575dacf9afa36f10c9/docs/reports/week-3/WEEK3_EVIDENCE_INDEX.md

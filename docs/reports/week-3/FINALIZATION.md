@@ -1,5 +1,7 @@
 # Chuẩn bị hồ sơ Week 3 — 20/12/2026
 
+**Cập nhật 21/12** Sinh viên xác nhận hoàn thành tự học, reflection và teach-back, có thể tự triển khai lại thuật toán. [Báo cáo](REPORT.md), [Word](DSA_Week3_ProgressReport_KMP.docx), [portal](../../../WEEK3_PORTAL_SUBMISSION.txt), [reflection](REFLECTION.md) và [khai báo AI](../../../WEEK3_AI_DECLARATION.txt) đã được chuẩn bị. Giờ làm và kết quả oral defense còn chờ. Các trạng thái ở phần lịch sử bên dưới phản ánh ngày 20/12.
+
 ## Nguồn và phạm vi
 
 Đối chiếu trực tiếp PDF rubric 12 trang, mục 3.1–3.3 và Appendix A/B. PDF nằm ngoài repository và không được đưa lên GitHub. [Checklist](../../RUBRIC_CHECKLIST.md) ghi nguyên văn tên tiêu chí A, mô tả mức Excellent và các red flags R. Nhãn R trong baseline audit là nhãn yêu cầu nội bộ, không phải red flags của PDF. Báo cáo Phase 4 dùng nhãn nội bộ; dùng checklist mới khi đối chiếu rubric.

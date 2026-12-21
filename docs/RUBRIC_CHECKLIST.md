@@ -1,8 +1,22 @@
 # Đối chiếu rubric Week 1–3
 
+## Cập nhật hồ sơ Week 3 ngày 21/12
+
+| Mục | Trạng thái và evidence |
+|---|---|
+| A1 | Có timeline, diff, trace và log kiểm thử. [Work log](reports/week-3/WEEK3_WORK_LOG.md) còn chờ giờ thực tế. |
+| A2 | Sinh viên xác nhận hoàn thành tự học và teach-back, có thể tự triển khai lại thuật toán. [Giải thích](reports/week-3/REPORT.md), [guide](reports/week-3/TEACHBACK_GUIDE.md). Kết quả oral defense chưa được cung cấp. |
+| A3 | Sinh viên xác nhận hoàn thành reflection. [Reflection](reports/week-3/REFLECTION.md), [AI log](../AI_USAGE_LOG.md) và [khai báo](../WEEK3_AI_DECLARATION.txt) ghi phạm vi hỗ trợ. |
+| A4 | [Report](reports/week-3/REPORT.md) liên hệ Project 17 với prefix function, O(n+m) và naive worst case. Syllabus chính thức còn chờ đối chiếu. |
+| A5 | [Word](reports/week-3/DSA_Week3_ProgressReport_KMP.docx) và [portal](../WEEK3_PORTAL_SUBMISSION.txt) đã chuẩn bị. Thời điểm nộp và giờ làm chưa xác nhận. |
+
+R1–R6 mục 3.3 là dấu hiệu để hỏi thêm. Lịch sử có diff trung gian và attribution, source được đối chiếu với báo cáo và test, sinh viên đã xác nhận teach-back. Chưa có dữ liệu các nhóm khác để đánh giá R4. Việc chấm và kiểm tra cá nhân thuộc GVHD.
+
+## Mapping theo rubric gốc (đối chiếu trước xác nhận cuối)
+
 Nguồn gốc: `rubric.pdf` do giảng viên cung cấp, mục 3.1–3.3 và Appendix A. PDF không được đưa lên repo. Các nhãn A và R dưới đây theo PDF. R là **red flags để hỏi thêm**, không phải yêu cầu chức năng hoặc điểm. Các nhãn R1–R6 từng dùng trong BASELINE_AUDIT là nhãn yêu cầu nội bộ; xem phần cuối.
 
-## Mục 3.2 — tiêu chí báo cáo tuần
+### Mục 3.2 — tiêu chí báo cáo tuần
 
 | Nguyên văn tên tiêu chí và yêu cầu mức Excellent | Công việc và kết quả | Evidence | Trạng thái / còn thiếu |
 |---|---|---|---|
@@ -14,7 +28,7 @@ Nguồn gốc: `rubric.pdf` do giảng viên cung cấp, mục 3.1–3.3 và App
 
 A1/A4/A5 chấm theo nhóm; A2/A3 chấm cá nhân. Mục 3.1 yêu cầu mỗi tuần có phần chung và teach-back riêng, link repository tại trạng thái tuần đó.
 
-## Mục 3.3 — red flags và câu hỏi tiếp theo
+### Mục 3.3 — red flags và câu hỏi tiếp theo
 
 | Nguyên văn | Đối chiếu evidence | Còn cần |
 |---|---|---|
@@ -27,7 +41,7 @@ A1/A4/A5 chấm theo nhóm; A2/A3 chấm cá nhân. Mục 3.1 yêu cầu mỗi t
 
 R7 hỏi tính nhất quán thời gian AI log với commit; R8 hỏi lỗi hoặc thử nghiệm thất bại. [Audit](reports/week-3/PHASE4_AUDIT.md) ghi lỗi định dạng hash và sửa source. Các dấu hiệu chỉ dẫn tới câu hỏi thêm, không tự động trừ điểm.
 
-## Mục 3.1 — yêu cầu theo tuần
+### Mục 3.1 — yêu cầu theo tuần
 
 | Tuần | Yêu cầu | Evidence / phần còn thiếu |
 |---|---|---|
@@ -36,10 +50,10 @@ R7 hỏi tính nhất quán thời gian AI log với commit; R8 hỏi lỗi ho�
 | 3 | Features, harness, varied/adversarial inputs, empirical vs theoretical, optimization có dữ liệu; bảng/plot, surprises, edge cases | [Phase 3](reports/week-3/PHASE3.md), [audit](reports/week-3/PHASE4_AUDIT.md); 600 research, 622 cặp tối ưu. Bản nháp và teach-back cá nhân còn chờ. |
 | 4 | Final report, clean repo, final complexity, limitations, AI log, 10 Q&A tự chuẩn bị, reflection, self-quiz, điều sẽ đổi nếu thêm 2 tuần, mapping mọi yêu cầu tới code | Chỉ lập kế hoạch; chưa thực hiện Week 4. |
 
-## Appendix A — Project 17
+### Appendix A — Project 17
 
 Nguyên văn: “KMP matching | String algorithms | prefix function, O(n+m), naive worst case | STRING”. [LPS và Naive](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/99905e268d5121ca925769b4eaf40caa17c0741e/src/symbol_search.cpp) thể hiện prefix và chi phí thử cửa sổ; [After](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/99905e268d5121ca925769b4eaf40caa17c0741e/src/student_kmp.cpp) quét theo failure links. Syllabus chính thức chưa được cung cấp.
 
-## Nhãn yêu cầu nội bộ trước đây
+### Nhãn yêu cầu nội bộ trước đây
 
 R1 KMP/overlap; R2 so sánh KMP/Naive; R3 Rabin–Karp/collision; R4 LPS properties; R5 nghiên cứu; R6 DNA. Đây là nhãn theo [baseline audit](BASELINE_AUDIT.md), không phải R1–R6 của rubric gốc. [Phase 4 audit](reports/week-3/PHASE4_AUDIT.md) là bản lịch sử có nhãn cũ.
