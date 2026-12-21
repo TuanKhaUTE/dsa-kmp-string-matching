@@ -115,4 +115,15 @@ Alphabet 320 cần ít nhất 320 giá trị khác nhau. Một byte chỉ có 25
 
 ## Phần em tự hoàn thành
 
+### Bài tự luyện mới
+
+Với text `aababaabaa` và pattern `aabaa`, em tự tính LPS, ghi các lần thử tại index 4, rồi tìm mọi vị trí match. Ghi trạng thái matched sau mỗi bước. Tự làm trước khi mở đáp án ở cuối tài liệu.
+
+<details>
+<summary>Đáp án tham khảo — mở sau khi tự làm</summary>
+
+LPS `[0,1,0,1,2]`. Tại index 4, b khác pattern[4]=a; lùi 4 → 1 → 0, b vẫn không khớp. Matched sau bước này bằng 0. Từ index 5 đến 9 khớp đủ, ghi vị trí 5 và reset matched về 2. Kết quả `[5]`. Script kiểm tra: `python tools/week3/check_worked_examples.py`.
+
+</details>
+
 Em tự trace một input khác, giải thích invariant và trả lời câu hỏi không dùng gợi ý. Ghi ngày, phần đã kiểm tra và reflection bằng lời của em khi thực hiện. Hiện chưa có xác nhận teach-back hoặc giờ làm cá nhân.

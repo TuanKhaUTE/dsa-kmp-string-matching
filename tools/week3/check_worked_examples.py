@@ -67,6 +67,13 @@ def main():
     assert lps_of("abacab")[0] == [0, 0, 1, 0, 1, 2]
     assert search("abacababcabacab", "abacab", True)[0] == [0, 9]
     assert search("abc", "", True)[0] == []
+    # Separate practice exercise and answer key in TEACHBACK_GUIDE.md.
+    practice_lps, _ = lps_of("aabaa")
+    practice_matches, practice_rows = search("aababaabaa", "aabaa", True)
+    assert practice_lps == [0, 1, 0, 1, 2]
+    assert practice_matches == [5]
+    assert [j for j, _ in practice_rows[4]["attempts"]] == [4, 1, 0]
+    print("Practice exercise PASS")
     print(json.dumps({"pattern": pattern, "text": text, "lps": lps,
                       "lps_steps": steps, "matches": after,
                       "before_comparisons": sum(len(x["attempts"]) for x in b),
