@@ -1,0 +1,50 @@
+Week 3 Linux sanitizer execution log
+Source commit: 3b117a614d72f7694db2a9fa164608d5a1a8862a
+GitHub Actions run: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/actions/runs/50955220486
+Job: 157304127584
+Extracted from the GitHub Actions job log, from UTC_START through SUITE_FAILURES.
+The leak probe intentionally leaks 123 bytes. Its exit 1 is expected.
+
+
+2026-12-22T02:34:37.4510573Z UTC_START=2026-12-22T02:34:37Z
+2026-12-22T02:34:37.4518910Z Linux 7.0.0-1020-azure x86_64
+2026-12-22T02:34:37.4521248Z COMMAND g++ --version
+2026-12-22T02:34:37.5056567Z g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+2026-12-22T02:34:37.5058636Z Copyright (C) 2023 Free Software Foundation, Inc.
+2026-12-22T02:34:37.5061693Z This is free software; see the source for copying conditions.  There is NO
+2026-12-22T02:34:37.5064737Z warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+2026-12-22T02:34:37.5066060Z
+2026-12-22T02:34:37.5066694Z EXIT_CODE=0
+2026-12-22T02:34:37.5067888Z ASAN_OPTIONS=detect_leaks=1:halt_on_error=1
+2026-12-22T02:34:37.5069439Z UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+2026-12-22T02:34:37.5077293Z COMMAND g++ -std=c++17 -O1 -g -Wall -Wextra -Wpedantic -fno-omit-frame-pointer -fsanitize=address\,undefined -fno-sanitize-recover=all -no-pie -Iinclude -Itools/week3 /tmp/tmp.wlwJb5CDHj/leak_probe.cpp -o /tmp/tmp.wlwJb5CDHj/leak_probe
+2026-12-22T02:34:38.8212037Z EXIT_CODE=0
+2026-12-22T02:34:39.2816971Z COMMAND /tmp/tmp.wlwJb5CDHj/leak_probe
+2026-12-22T02:34:39.2817653Z
+2026-12-22T02:34:39.2846135Z =================================================================
+2026-12-22T02:34:39.2847084Z ==2642==ERROR: LeakSanitizer: detected memory leaks
+2026-12-22T02:34:39.2847542Z
+2026-12-22T02:34:39.2847996Z Direct leak of 123 byte(s) in 1 object(s) allocated from:
+2026-12-22T02:34:39.2849117Z     #0 0x7ffa6cafe6c8 in operator new[](unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:98
+2026-12-22T02:34:39.2850545Z     #1 0x4011e7 in main /tmp/tmp.wlwJb5CDHj/leak_probe.cpp:3
+2026-12-22T02:34:39.2851679Z     #2 0x7ffa6ba2a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+2026-12-22T02:34:39.2853073Z     #3 0x7ffa6ba2a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+2026-12-22T02:34:39.2854733Z     #4 0x401114 in _start (/tmp/tmp.wlwJb5CDHj/leak_probe+0x401114) (BuildId: e4d3b8a3203592823f53bcac8bc2cd614e20d4f3)
+2026-12-22T02:34:39.2855504Z
+2026-12-22T02:34:39.2855829Z SUMMARY: AddressSanitizer: 123 byte(s) leaked in 1 allocation(s).
+2026-12-22T02:34:39.2856729Z EXIT_CODE=1
+2026-12-22T02:34:39.2857262Z LEAK_DETECTION=available
+2026-12-22T02:34:39.2858943Z COMMAND g++ -std=c++17 -O1 -g -Wall -Wextra -Wpedantic -fno-omit-frame-pointer -fsanitize=address\,undefined -fno-sanitize-recover=all -no-pie -Iinclude -Itools/week3 src/symbol_search.cpp tests/week3_symbol_tests.cpp -o /tmp/tmp.wlwJb5CDHj/symbol_tests
+2026-12-22T02:34:41.7395968Z EXIT_CODE=0
+2026-12-22T02:34:41.7396811Z COMMAND /tmp/tmp.wlwJb5CDHj/symbol_tests
+2026-12-22T02:34:45.8215093Z [PASS] fixed, alphabet and collision tests
+2026-12-22T02:34:45.8215766Z [PASS] adversarial tests
+2026-12-22T02:34:45.8216329Z [PASS] differential=20000 LPS_properties=10000 seed=0x5745454b33504831
+2026-12-22T02:34:45.8281140Z EXIT_CODE=0
+2026-12-22T02:34:45.8283662Z COMMAND g++ -std=c++17 -O1 -g -Wall -Wextra -Wpedantic -fno-omit-frame-pointer -fsanitize=address\,undefined -fno-sanitize-recover=all -no-pie -Iinclude -Itools/week3 -DSTUDENT_KMP_READY src/symbol_search.cpp src/student_kmp.cpp src/research_data.cpp tests/week3_optimization_tests.cpp -o /tmp/tmp.wlwJb5CDHj/after_tests
+2026-12-22T02:34:48.4190456Z EXIT_CODE=0
+2026-12-22T02:34:48.4191191Z COMMAND /tmp/tmp.wlwJb5CDHj/after_tests
+2026-12-22T02:34:49.0972870Z PASS edge/adversarial and 20000 differential cases; seed=0x4f50545f54455354; After checked
+2026-12-22T02:34:49.1055206Z EXIT_CODE=0
+2026-12-22T02:34:49.1068705Z UTC_END=2026-12-22T02:34:49Z
+2026-12-22T02:34:49.1070347Z SUITE_FAILURES=0
