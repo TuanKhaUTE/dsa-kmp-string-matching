@@ -219,3 +219,10 @@ Thêm một mục mới cho từng tương tác đáng kể: ngày thực tế; 
 - **Output:** Codex biên tập báo cáo, khai báo và dựng Word từ dữ liệu đã lưu. Logo lấy từ Word Week 2. Biểu đồ dùng số liệu optimization đã lưu.
 - **Kiểm tra:** Đối chiếu rubric PDF, source, link và cấu trúc Word. Bộ render Documents thiếu LibreOffice. Word xuất bản PDF kiểm tra bố cục. Không chạy lại benchmark.
 - **Giới hạn:** Giờ làm thực tế và kết quả oral defense chưa được cung cấp. Nội dung reflection được biên tập từ kết quả kỹ thuật, sinh viên xác nhận việc hoàn thành reflection ở mức tổng quát.
+
+## 2026-12-22 — Sanitizer Linux Week 3
+
+- **Yêu cầu:** Chạy ASan/UBSan cho symbol và KMP After trên Linux GCC, lưu lệnh, exit code và output.
+- **Đầu ra:** Codex thêm workflow và script GitHub Actions, chạy trên Ubuntu 24.04 với GCC 13.3.0. Source thuật toán và benchmark giữ nguyên.
+- **Kiểm chứng:** [Log thực tế](docs/evidence/week-3/linux-sanitizers-2026-12-22.txt) ghi hai bộ test exit 0. Leak probe cố ý rò 123 byte, exit 1 và có báo cáo LeakSanitizer. [Lượt chạy](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/actions/runs/50955220486) thành công.
+- **Giới hạn:** Sanitizer kiểm tra các đường chạy đã thực hiện. Toolchain Windows trước đó thiếu runtime. Codex cập nhật báo cáo và khai báo, sinh viên chưa cung cấp giờ làm thực tế.

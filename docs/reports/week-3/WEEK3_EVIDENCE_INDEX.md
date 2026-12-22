@@ -6,6 +6,7 @@
 - [Portal](../../../WEEK3_PORTAL_SUBMISSION.txt) và [khai báo AI](../../../WEEK3_AI_DECLARATION.txt)
 - [Reflection](REFLECTION.md), [teach-back](TEACHBACK_GUIDE.md), [work log](WEEK3_WORK_LOG.md)
 - [Kiểm tra hồ sơ và bố cục Word](../../evidence/week-3/final-submission-validation-2026-12-21.txt)
+- [ASan/UBSan Linux và leak probe](../../evidence/week-3/linux-sanitizers-2026-12-22.txt) · [GitHub Actions](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/actions/runs/50955220486)
 - Sinh viên xác nhận hoàn thành tự học, reflection và teach-back. Giờ thực tế còn chờ điền.
 
 ## Cập nhật 21/12

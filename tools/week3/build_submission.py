@@ -184,7 +184,7 @@ def main():
     p = center("GVHD: Huỳnh Xuân Phụng")
     p.paragraph_format.space_before = Pt(24)
     center("Sinh viên: Trần Tuấn Kha – 23110028")
-    center("21/12/2026")
+    center("22/12/2026")
     doc.add_page_break()
     lines = REPORT.read_text(encoding="utf-8").splitlines()
     i = 1

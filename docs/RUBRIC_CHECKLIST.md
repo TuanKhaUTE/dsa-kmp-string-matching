@@ -2,6 +2,8 @@
 
 ## Cập nhật hồ sơ Week 3 ngày 21/12
 
+**Bổ sung 22/12 UTC** [ASan/UBSan Linux](evidence/week-3/linux-sanitizers-2026-12-22.txt) PASS cho symbol và KMP After. Leak probe phát hiện rò cố ý. Evidence hỗ trợ A1 và đối chiếu R3/R5.
+
 | Mục | Trạng thái và evidence |
 |---|---|
 | A1 | Có timeline, diff, trace và log kiểm thử. [Work log](reports/week-3/WEEK3_WORK_LOG.md) còn chờ giờ thực tế. |

@@ -57,7 +57,9 @@ Số so sánh symbol ở mức source giảm từ 723.690.478 xuống 669.037.25
 | Week 2 | Core 26/26, 20.000 differential, 10.000 LPS |
 | Week 3 | 20.000 differential symbol, 10.000 LPS, 20.000 differential After |
 | Benchmark audit | 715 fingerprint, kiểm tra thống kê và output |
-| Sanitizer | ASan và UBSan chưa chạy được do thiếu runtime |
+| Sanitizer Linux | GCC 13.3.0 trên Ubuntu 24.04, symbol và KMP After đều PASS, exit 0. Leak probe phát hiện 123 byte cố ý rò, exit 1 như dự kiến. |
+
+Ngày 22/12 UTC, Codex cấu hình GitHub Actions chạy với `-fsanitize=address,undefined -fno-sanitize-recover=all`. ASan bật `detect_leaks=1`. Hai bộ test kết thúc không có báo cáo lỗi sanitizer. [Lệnh và output](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/b65a5af86441317520d57eb98836e5a5a0f20da1/docs/evidence/week-3/linux-sanitizers-2026-12-22.txt) và [lượt chạy](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/actions/runs/50955220486) ghi kết quả thực tế. Toolchain Windows trước đó thiếu runtime.
 
 Audit phát hiện oracle nghiên cứu chưa chặn pattern rỗng và phép ép offset sang int có thể vượt giới hạn. Guard được thêm trước vòng tìm kiếm và helper kiểm tra INT_MAX trước khi ép kiểu. Test kiểm tra helper tại biên. Chưa chạy end to end với text nhiều GiB.
 
@@ -75,7 +77,7 @@ Em đã xác nhận hoàn thành tự học, reflection và teach-back. Em có t
 
 ## 8. Giới hạn và kế hoạch
 
-Kết quả phụ thuộc máy, compiler và dữ liệu. ASan/UBSan chưa chạy do thiếu runtime. Kế hoạch Week 4 gồm rà soát báo cáo cuối, mapping yêu cầu, giới hạn và chuẩn bị defense. Giờ làm thực tế được bổ sung khi có số liệu cá nhân.
+Kết quả phụ thuộc máy, compiler và dữ liệu. ASan/UBSan đã chạy trên hai bộ test Linux, gồm kiểm tra leak. Kết quả áp dụng cho các đường chạy đã kiểm thử. Kế hoạch Week 4 gồm rà soát báo cáo cuối, mapping yêu cầu, giới hạn và chuẩn bị defense. Giờ làm thực tế được bổ sung khi có số liệu cá nhân.
 
 ## 9. Evidence
 

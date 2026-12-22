@@ -62,7 +62,12 @@ Raw: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/tree/0192de989c503a03
 
 5. TEST VÀ AUDIT
 
-Baseline 17/17 và validation 5/5 PASS. Week 2 core 26/26, 20.000 differential và 10.000 LPS. Week 3 có 20.000 differential symbol, 10.000 LPS và 20.000 differential After. Audit kiểm tra 715 fingerprint và thống kê CSV. ASan/UBSan chưa chạy được do thiếu runtime.
+Baseline 17/17 và validation 5/5 PASS. Week 2 core 26/26, 20.000 differential và 10.000 LPS. Week 3 có 20.000 differential symbol, 10.000 LPS và 20.000 differential After. Audit kiểm tra 715 fingerprint và thống kê CSV.
+
+Ngày 22/12 UTC, bộ symbol và KMP After chạy trên Ubuntu 24.04, GCC 13.3.0 với ASan/UBSan và -fno-sanitize-recover=all. Hai bộ test đều exit 0, không có báo cáo lỗi sanitizer. Probe cố ý rò 123 byte được LeakSanitizer phát hiện, exit 1 như dự kiến. Lệnh và output được lưu trong evidence.
+
+Sanitizer log: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/b65a5af86441317520d57eb98836e5a5a0f20da1/docs/evidence/week-3/linux-sanitizers-2026-12-22.txt
+Linux run: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/actions/runs/50955220486
 
 Audit phát hiện oracle chưa chặn pattern rỗng và offset byte có thể vượt INT_MAX. Guard và checkedByteOffset được thêm cùng test biên. Chưa thử text nhiều GiB.
 Audit: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/0192de989c503a0364afbf575dacf9afa36f10c9/docs/reports/week-3/PHASE4_AUDIT.md
@@ -78,6 +83,6 @@ Project 17 liên hệ prefix function, O(n+m) và naive worst case. Kết quả 
 
 Điểm đáng chú ý là Naive nhanh hơn KMP ở 503/600 input. Naive có thể gặp mismatch sớm, còn KMP cần dựng LPS. Sau tối ưu vẫn có 59 ca chậm hơn. Số so sánh nguồn giảm chưa cho biết số lệnh CPU giảm bao nhiêu. Em cần xem số đo cùng điều kiện chạy và kiểm tra thêm trên môi trường khác nếu có điều kiện.
 
-Kết quả phụ thuộc máy, compiler và dữ liệu. ASan/UBSan chưa chạy được. Kế hoạch Week 4 là rà lại báo cáo, mapping, giới hạn và chuẩn bị defense.
+Kết quả phụ thuộc máy, compiler và dữ liệu. Sanitizer kiểm tra các đường chạy đã thực hiện. Kế hoạch Week 4 là rà lại báo cáo, mapping, giới hạn và chuẩn bị defense.
 
 Evidence và lịch sử: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/0192de989c503a0364afbf575dacf9afa36f10c9/docs/reports/week-3/WEEK3_EVIDENCE_INDEX.md
