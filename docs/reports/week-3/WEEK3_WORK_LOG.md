@@ -6,11 +6,14 @@ Ngày giờ trong bảng là **committer timestamp UTC** từ Git, không phải
 
 | Ngày | Công việc có evidence | Giờ thực tế của em |
 |---|---|---|
-| 17/12 | Kernel symbol, test và research 600 input | Chưa xác nhận |
-| 18/12 | Harness, After, đo và phân tích 622 cặp | Chưa xác nhận |
-| 19/12 | Audit, sửa lỗi biên và hướng dẫn ôn | Chưa xác nhận |
-| 20/12 | Sửa mapping, ví dụ và bản nháp | Chưa xác nhận |
-| 21/12 | Tổng hợp timeline, giải thích diff, bổ sung bài tự luyện và bản nháp | Chưa xác nhận |
+| 17/12 | Kernel symbol, test và research 600 input | 2 giờ |
+| 18/12 | Harness, After, đo và phân tích 622 cặp | 2 giờ |
+| 19/12 | Audit, sửa lỗi biên và hướng dẫn ôn | 2 giờ |
+| 20/12 | Sửa mapping, ví dụ và bản nháp | 2 giờ |
+| 21/12 | Tổng hợp timeline, giải thích diff, bổ sung bài tự luyện và bản nháp | 2 giờ |
+| 22/12 | Ôn tập cá nhân Week 3 | 1 giờ |
+
+Tổng giờ cá nhân đã xác nhận theo ngày là **11 giờ**. Mốc ngày trong bảng là ngày làm thực tế, timestamp Git bên dưới dùng UTC.
 
 ## 27 commit đến checkpoint 20/12
 

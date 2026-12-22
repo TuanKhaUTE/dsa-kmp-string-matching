@@ -15,7 +15,7 @@ Tuần 3 em mở rộng tìm kiếm sang alphabet 320, đối chiếu thí nghi�
 18/12 UTC: chuẩn bị harness, triển khai After, đo 622 cặp và phân tích.
 19/12 UTC: audit CSV, sửa oracle và kiểm tra byte offset, chạy regression.
 20–21/12 UTC: đối chiếu rubric, hoàn thiện ví dụ, tài liệu và evidence.
-Giờ làm thực tế: em sẽ điền theo ngày sau khi xác nhận. Timestamp Git ghi thời điểm commit.
+Giờ làm thực tế: 17–21/12, mỗi ngày 2 giờ; 22/12 ôn tập 1 giờ. Tổng 11 giờ. Timestamp Git ghi thời điểm commit.
 
 Timeline: https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/0192de989c503a0364afbf575dacf9afa36f10c9/docs/reports/week-3/WEEK3_WORK_LOG.md
 

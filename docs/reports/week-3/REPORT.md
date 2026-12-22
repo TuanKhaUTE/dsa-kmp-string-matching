@@ -11,7 +11,7 @@ Tuần 3 em mở rộng KMP sang dữ liệu symbol có alphabet 320, đối chi
 | 19/12 | Audit | Tính lại CSV, sửa oracle và kiểm tra offset |
 | 20–21/12 | Hoàn thiện hồ sơ | Mapping rubric, ví dụ và giải thích diff |
 
-Giờ làm cá nhân được ghi riêng trong [work log](WEEK3_WORK_LOG.md) khi em xác nhận số giờ thực tế. Timestamp Git ghi thời điểm commit.
+Giờ làm cá nhân đã xác nhận trong [work log](WEEK3_WORK_LOG.md), tổng 11 giờ. Timestamp Git ghi thời điểm commit.
 
 ## 2. Thiết kế thuật toán
 
@@ -77,7 +77,7 @@ Em đã xác nhận hoàn thành tự học, reflection và teach-back. Em có t
 
 ## 8. Giới hạn và kế hoạch
 
-Kết quả phụ thuộc máy, compiler và dữ liệu. ASan/UBSan đã chạy trên hai bộ test Linux, gồm kiểm tra leak. Kết quả áp dụng cho các đường chạy đã kiểm thử. Kế hoạch Week 4 gồm rà soát báo cáo cuối, mapping yêu cầu, giới hạn và chuẩn bị defense. Giờ làm thực tế được bổ sung khi có số liệu cá nhân.
+Kết quả phụ thuộc máy, compiler và dữ liệu. ASan/UBSan đã chạy trên hai bộ test Linux, gồm kiểm tra leak. Kết quả áp dụng cho các đường chạy đã kiểm thử. Kế hoạch Week 4 gồm rà soát báo cáo cuối, mapping yêu cầu, giới hạn và chuẩn bị defense.
 
 ## 9. Evidence
 
