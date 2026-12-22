@@ -1,0 +1,25 @@
+name: Week 3 Linux sanitizers
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/week3-sanitizers.yml'
+      - 'tools/week3/run_sanitizers_linux.sh'
+      - 'src/**'
+      - 'include/**'
+      - 'tests/week3_symbol_tests.cpp'
+      - 'tests/week3_optimization_tests.cpp'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sanitizers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Build and run GCC sanitizer tests
+        run: bash tools/week3/run_sanitizers_linux.sh
