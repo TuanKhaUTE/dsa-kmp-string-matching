@@ -1,8 +1,9 @@
 KHAI BÁO AI WEEK 3
 
 Công cụ: Codex / ChatGPT.
-Yêu cầu: Mở rộng symbol, thực hiện research, tối ưu KMP, kiểm thử và chuẩn bị hồ sơ.
+Yêu cầu: Mở rộng symbol, thực hiện research, gợi ý phương án mở rộng KMP, kiểm thử và chuẩn bị hồ sơ.
 Đầu ra: Codex thiết kế và viết kernel, test, generator, runner, validator, After và tài liệu; công cụ chạy benchmark và phân tích CSV. Baseline giữ attribution nhóm trước.
 Điều chỉnh: Sửa oracle pattern rỗng, kiểm tra offset vượt INT_MAX, sửa định dạng hash và làm rõ 100 bản chèn, speedup, so sánh source.
 Kiểm chứng: Chạy differential, LPS, collision, regression và tính lại thống kê, fingerprint từ raw. Codex cấu hình GitHub Actions Ubuntu GCC 13.3.0 chạy ASan/UBSan cho symbol và After, cả hai exit 0. Probe xác nhận LeakSanitizer hoạt động.
-Phần cá nhân: Sinh viên xác nhận đã hoàn thành tự học, reflection và teach-back, có thể tự triển khai lại thuật toán. Giờ làm cá nhân đã xác nhận trong work log, tổng 11 giờ.
+Phần cá nhân: Em tự học lại thuật toán, hoàn thành teach-back và reflection, giải thích cơ chế LPS, fallback và các thay đổi trong diff. Em đối chiếu kết quả kiểm thử và benchmark, tự triển khai thuật toán. Giờ làm cá nhân đã xác nhận trong work log, tổng 11 giờ.
+
