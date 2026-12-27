@@ -59,3 +59,16 @@ Nguyên văn: “KMP matching | String algorithms | prefix function, O(n+m), nai
 ### Nhãn yêu cầu nội bộ trước đây
 
 R1 KMP/overlap; R2 so sánh KMP/Naive; R3 Rabin–Karp/collision; R4 LPS properties; R5 nghiên cứu; R6 DNA. Đây là nhãn theo [baseline audit](BASELINE_AUDIT.md), không phải R1–R6 của rubric gốc. [Phase 4 audit](reports/week-3/PHASE4_AUDIT.md) là bản lịch sử có nhãn cũ.
+
+
+## Đối chiếu Week 4 ngày 27/12/2026
+
+| Mục | Evidence và phần còn thiếu |
+|---|---|
+| A1 | [Audit sạch](evidence/week-4/correctness-clean-20261227T073128Z.txt), [báo cáo](reports/week-4/REPORT.md), lịch sử diff và trace. Giờ Week 4 chờ xác nhận. |
+| A2 | [Ví dụ và câu hỏi](reports/week-4/REPORT.md) sát source. Sinh viên đã xác nhận teach-back Week 3. Tự kiểm tra và bảo vệ Week 4 chờ xác nhận. |
+| A3 | [AI log](../AI_USAGE_LOG.md) và [khai báo](../WEEK4_AI_DECLARATION.txt) ghi nguồn gốc, lỗi và cách kiểm tra. |
+| A4 | [Mapping Project 17](reports/week-4/REPORT.md) nối prefix function, O(n+m) và naive worst case với source, test và commit. |
+| A5 | [Word](reports/week-4/DSA_Final_Report_Week4_KMP.docx) và [portal](../WEEK4_PORTAL_SUBMISSION.txt) đã chuẩn bị. Thời điểm nộp chờ portal ghi nhận. |
+
+R1 có diff trung gian, R2 có bài ôn và phần teach-back Week 3 đã được xác nhận, R3 đối chiếu source và test, R4 giữ attribution và thiếu dữ liệu nhóm khác, R5 có audit CSV và sanitizer, R6 ghi nguồn gốc thay đổi trong AI log. Các dấu hiệu dùng để chuẩn bị câu hỏi kiểm tra. Điểm và kết quả bảo vệ do GVHD đánh giá.

@@ -226,3 +226,12 @@ Thêm một mục mới cho từng tương tác đáng kể: ngày thực tế; 
 - **Đầu ra:** Codex thêm workflow và script GitHub Actions, chạy trên Ubuntu 24.04 với GCC 13.3.0. Source thuật toán và benchmark giữ nguyên.
 - **Kiểm chứng:** [Log thực tế](docs/evidence/week-3/linux-sanitizers-2026-12-22.txt) ghi hai bộ test exit 0. Leak probe cố ý rò 123 byte, exit 1 và có báo cáo LeakSanitizer. [Lượt chạy](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/actions/runs/50955220486) thành công.
 - **Giới hạn:** Sanitizer kiểm tra các đường chạy đã thực hiện. Toolchain Windows trước đó thiếu runtime. Codex cập nhật báo cáo và khai báo, sinh viên chưa cung cấp giờ làm thực tế.
+
+
+## 2026-12-27 — Hoàn thiện hồ sơ Week 4
+
+- **Công cụ và model:** Codex, GPT-6.
+- **Yêu cầu:** Audit source và evidence, chạy correctness sạch, tổng hợp báo cáo cuối, rubric, câu hỏi bảo vệ, reflection và khai báo AI.
+- **Output:** Codex viết script audit, chạy test, tái tạo fingerprint, tính lại thống kê, biên tập Markdown, portal và Word. Codex chuẩn bị 10 câu hỏi cùng đáp án và self-quiz.
+- **Điều chỉnh và kiểm chứng:** [Log](docs/evidence/week-4/correctness-clean-20261227T073128Z.txt) ghi GCC 16.2.0, lệnh và exit code. [Audit JSON](docs/evidence/week-4/benchmark-audit-20261227T073128Z.json) ghi 715 fingerprint và 0 lỗi. Dữ liệu timing cũ được giữ nguyên.
+- **Phần cá nhân:** Sinh viên đã xác nhận tự học, reflection và teach-back Week 3, cùng việc Week 3 được GVHD duyệt. Giờ học, self-quiz và reflection cá nhân Week 4 chờ sinh viên xác nhận.

@@ -140,3 +140,10 @@ Script build original baseline tests, baseline benchmark-validation, Week 2 core
 ```
 
 Để chỉ chạy regression mà không benchmark timing, dùng `-BenchmarkMode none`. Harness hỗ trợ `-BenchmarkMode all`; Phase 3 đã chạy đủ 93 cells và lưu 2.511 raw timings, 279 summary medians, 93 Rabin–Karp diagnostics cùng input manifest. Tám negative CSV checks đều xác nhận validator từ chối dữ liệu sai. Research reproduction 600 cases chưa chạy; alphabet size 320 cần symbol-level `uint16_t` kernel riêng. Rubric mapping, log và số giờ em tự ghi được theo dõi riêng; thời gian tool không được tính là giờ sinh viên.
+
+
+## Week 4 – Báo cáo cuối
+
+[Báo cáo Markdown](docs/reports/week-4/REPORT.md) · [Word](docs/reports/week-4/DSA_Final_Report_Week4_KMP.docx) · [Portal](WEEK4_PORTAL_SUBMISSION.txt) · [Khai báo AI](WEEK4_AI_DECLARATION.txt) · [Work log](docs/reports/week-4/WORK_LOG.md)
+
+[Build sạch và kiểm tra benchmark](docs/evidence/week-4/correctness-clean-20261227T073128Z.txt) đã PASS. Các lượt timing lịch sử được giữ nguyên. Giờ học và reflection cá nhân Week 4 chờ sinh viên xác nhận.

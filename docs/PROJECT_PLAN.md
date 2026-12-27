@@ -70,3 +70,8 @@ Core source/tests/build script/evidence và complexity draft hiện có. Các l�
 - `docs/reports/week-2/WORK_LOG.md` phân biệt thời gian sinh viên với thời gian công cụ. Hiện chưa có xác nhận thời gian sinh viên; không tính thời gian agent chạy là giờ sinh viên.
 - Không commit compiler, executable, output tạm hoặc dữ liệu baseline bị sửa. Mọi output mới phải có command, version, seed (nếu có), commit SHA và giới hạn.
 - Repository cá nhân hiện Public theo phản hồi giảng viên được cung cấp và metadata GitHub REST API ngày 12/12/2026; không thay đổi visibility trong các phase hiện tại.
+
+
+## Cập nhật Week 4 ngày 27/12/2026
+
+Theo xác nhận của sinh viên, GVHD đã duyệt Week 3. [Báo cáo cuối](reports/week-4/REPORT.md) tổng hợp thuật toán, thực nghiệm, rubric và hướng dẫn bảo vệ. [Audit sạch](evidence/week-4/correctness-clean-20261227T073128Z.txt) và [kết quả đối chiếu CSV](evidence/week-4/benchmark-audit-20261227T073128Z.json) PASS. [Work log](reports/week-4/WORK_LOG.md) chờ giờ thực tế. Portal chờ sinh viên nộp.
