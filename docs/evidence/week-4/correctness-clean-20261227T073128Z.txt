@@ -1,0 +1,142 @@
+UTC_START=2026-12-27T07:31:28.1833190Z
+SOURCE_HEAD=121626ff97f578d4216e8453a9e957e7efb9822f
+BUILD_DIRECTORY=D:\School\DSA\dsa-kmp-string-matching\build\week4-clean-20261227T073128Z
+COMMAND D:\School\DSA\dsa-kmp-string-matching\tmp\msys2-toolchain\msys64\ucrt64\bin\g++.exe --version
+g++.exe (Rev7, Built by MSYS2 project) 16.2.0
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+EXIT_CODE=0
+COMMAND C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\python.exe --version
+Python 3.12.14
+EXIT_CODE=0
+COMMAND D:\School\DSA\dsa-kmp-string-matching\tmp\msys2-toolchain\msys64\ucrt64\bin\g++.exe -std=c++17 -O2 -Wall -Wextra -Wpedantic -Iinclude -Isrc -Itools/week3 -Ibaseline/include baseline/tests/test_cases.cpp baseline/src/naive.cpp baseline/src/kmp.cpp -o D:\School\DSA\dsa-kmp-string-matching\build\week4-clean-20261227T073128Z\baseline.exe
+EXIT_CODE=0
+COMMAND D:\School\DSA\dsa-kmp-string-matching\build\week4-clean-20261227T073128Z\baseline.exe
+[PASS] Basic match
+[PASS] Overlapping matches
+[PASS] No match
+[PASS] Pattern longer than text
+[PASS] Exact match
+[PASS] Empty text
+[PASS] Empty pattern
+[PASS] Single character pattern
+[PASS] Multiple matches
+[PASS] Overlapping pattern
+[PASS] Both empty
+[PASS] Single character not found
+
+--- LPS Tests ---
+[PASS] LPS: ABABAC
+[PASS] LPS: AAAA
+[PASS] LPS: ABCDE
+[PASS] LPS: AABAACAABAA
+[PASS] LPS:
+
+Tests passed: 17/17
+EXIT_CODE=0
+COMMAND D:\School\DSA\dsa-kmp-string-matching\tmp\msys2-toolchain\msys64\ucrt64\bin\g++.exe -std=c++17 -O2 -Wall -Wextra -Wpedantic -Iinclude -Isrc -Itools/week3 -Ibaseline/include baseline/tests/benchmark_validation.cpp baseline/src/naive.cpp baseline/src/kmp.cpp -o D:\School\DSA\dsa-kmp-string-matching\build\week4-clean-20261227T073128Z\baseline-validation.exe
+EXIT_CODE=0
+COMMAND D:\School\DSA\dsa-kmp-string-matching\build\week4-clean-20261227T073128Z\baseline-validation.exe
+[PASS] Natural small
+[PASS] Natural repeated
+[PASS] Adversarial no match
+[PASS] Adversarial overlap
+[PASS] Pattern absent
+
+Validation passed: 5/5
+EXIT_CODE=0
+COMMAND D:\School\DSA\dsa-kmp-string-matching\tmp\msys2-toolchain\msys64\ucrt64\bin\g++.exe -std=c++17 -O2 -Wall -Wextra -Wpedantic -Iinclude -Isrc -Itools/week3 -Ibaseline/include baseline/src/naive.cpp baseline/src/kmp.cpp src/rabin_karp.cpp tests/week2_core_tests.cpp -o D:\School\DSA\dsa-kmp-string-matching\build\week4-clean-20261227T073128Z\week2-core.exe
+EXIT_CODE=0
+COMMAND D:\School\DSA\dsa-kmp-string-matching\build\week4-clean-20261227T073128Z\week2-core.exe
+[PASS] Basic match
+[PASS] No match
+[PASS] Exact match
+[PASS] Multiple matches
+[PASS] Overlapping matches
+[PASS] Empty text
+[PASS] Empty pattern
+[PASS] Both empty
+[PASS] Pattern longer than text
+[PASS] Single-character pattern
+[PASS] Repeated-prefix input
+[PASS] High-bit byte values
+[PASS] Full byte range
+[PASS] Embedded null bytes
+[PASS] Week 1 hand trace
+[PASS] Week 1 overlap trace
+[PASS] Adversarial repeated-prefix mismatch
+[PASS] Adversarial dense output
+[PASS] Week 1 prefix function trace abacab
+[PASS] True hash candidate is verified and returned
+[PASS] Forced false collision is rejected by production verifier
+[PASS] False collision is found after a rolling-hash slide
+[PASS] True match and false collision share one input with exact counters
+[PASS] Random differential: executed=10000 seed=0x4b4d505f32303236
+[PASS] Match-rich differential: executed=10000 seed=0x4d41544348524943 scenarios(pattern-from-text, planted, repetitive, alphabets, full-byte, embedded-NUL, overlap, negative)=1250,1250,1250,1250,1250,1250,1250,1250
+[PASS] LPS properties: executed=10000 patterns, length 0..200, seed=0x50495f50524f5031
+
+Week 2 core checks passed: 26/26 groups; fixed_cases=18 collision_assertions=4 differential_cases_executed=10000 match_rich_cases_executed=10000 LPS_patterns_executed=10000
+EXIT_CODE=0
+COMMAND D:\School\DSA\dsa-kmp-string-matching\tmp\msys2-toolchain\msys64\ucrt64\bin\g++.exe -std=c++17 -O2 -Wall -Wextra -Wpedantic -Iinclude -Isrc -Itools/week3 -Ibaseline/include src/week2_benchmark.cpp baseline/src/naive.cpp baseline/src/kmp.cpp src/rabin_karp.cpp tests/week2_benchmark_tests.cpp -o D:\School\DSA\dsa-kmp-string-matching\build\week4-clean-20261227T073128Z\week2-benchmark-unit.exe
+EXIT_CODE=0
+COMMAND D:\School\DSA\dsa-kmp-string-matching\build\week4-clean-20261227T073128Z\week2-benchmark-unit.exe
+[PASS] Generator creates 93 deterministic cells (48/12/12/16/5) and smoke-cell outputs agree across all algorithms
+[PASS] Exact median, raw/summary/diagnostic CSV schemas, and escaping
+Week 2 benchmark unit checks passed: 2/2 groups
+EXIT_CODE=0
+COMMAND D:\School\DSA\dsa-kmp-string-matching\tmp\msys2-toolchain\msys64\ucrt64\bin\g++.exe -std=c++17 -O2 -Wall -Wextra -Wpedantic -Iinclude -Isrc -Itools/week3 -Ibaseline/include src/week2_benchmark.cpp tests/week2_benchmark_output_tests.cpp -o D:\School\DSA\dsa-kmp-string-matching\build\week4-clean-20261227T073128Z\week2-benchmark-output.exe
+EXIT_CODE=0
+COMMAND D:\School\DSA\dsa-kmp-string-matching\build\week4-clean-20261227T073128Z\week2-benchmark-output.exe docs/evidence/week-2/benchmark-full
+[PASS] core-93 CSV: cells=93 raw_rows=2511 summary_rows=279 diagnostic_rows=93 manifest_rows=93
+[PASS] 8 negative CSV corruption cases rejected
+EXIT_CODE=0
+COMMAND D:\School\DSA\dsa-kmp-string-matching\tmp\msys2-toolchain\msys64\ucrt64\bin\g++.exe -std=c++17 -O2 -Wall -Wextra -Wpedantic -Iinclude -Isrc -Itools/week3 -Ibaseline/include src/symbol_search.cpp tests/week3_symbol_tests.cpp -o D:\School\DSA\dsa-kmp-string-matching\build\week4-clean-20261227T073128Z\symbol.exe
+EXIT_CODE=0
+COMMAND D:\School\DSA\dsa-kmp-string-matching\build\week4-clean-20261227T073128Z\symbol.exe
+[PASS] fixed, alphabet and collision tests
+[PASS] adversarial tests
+[PASS] differential=20000 LPS_properties=10000 seed=0x5745454b33504831
+EXIT_CODE=0
+COMMAND D:\School\DSA\dsa-kmp-string-matching\tmp\msys2-toolchain\msys64\ucrt64\bin\g++.exe -std=c++17 -O2 -Wall -Wextra -Wpedantic -Iinclude -Isrc -Itools/week3 -Ibaseline/include src/symbol_search.cpp src/research_data.cpp tests/week3_research_tests.cpp -o D:\School\DSA\dsa-kmp-string-matching\build\week4-clean-20261227T073128Z\research-unit.exe
+EXIT_CODE=0
+COMMAND D:\School\DSA\dsa-kmp-string-matching\build\week4-clean-20261227T073128Z\research-unit.exe
+[PASS] generator boundaries, determinism, plants, invalid ids, collision diagnostics
+EXIT_CODE=0
+COMMAND D:\School\DSA\dsa-kmp-string-matching\tmp\msys2-toolchain\msys64\ucrt64\bin\g++.exe -std=c++17 -O2 -Wall -Wextra -Wpedantic -Iinclude -Isrc -Itools/week3 -Ibaseline/include -DSTUDENT_KMP_READY src/symbol_search.cpp src/student_kmp.cpp src/research_data.cpp tests/week3_optimization_tests.cpp -o D:\School\DSA\dsa-kmp-string-matching\build\week4-clean-20261227T073128Z\after.exe
+EXIT_CODE=0
+COMMAND D:\School\DSA\dsa-kmp-string-matching\build\week4-clean-20261227T073128Z\after.exe
+PASS edge/adversarial and 20000 differential cases; seed=0x4f50545f54455354; After checked
+EXIT_CODE=0
+COMMAND D:\School\DSA\dsa-kmp-string-matching\tmp\msys2-toolchain\msys64\ucrt64\bin\g++.exe -std=c++17 -O2 -Wall -Wextra -Wpedantic -Iinclude -Isrc -Itools/week3 -Ibaseline/include src/rabin_karp.cpp src/research_data.cpp tests/week3_audit_edge_tests.cpp -o D:\School\DSA\dsa-kmp-string-matching\build\week4-clean-20261227T073128Z\audit-edge.exe
+EXIT_CODE=0
+COMMAND D:\School\DSA\dsa-kmp-string-matching\build\week4-clean-20261227T073128Z\audit-edge.exe
+PASS checked byte offsets and research oracle edge cases
+EXIT_CODE=0
+COMMAND C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\python.exe -B tools/week3/test_optimization_validator.py
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.005s
+
+OK
+EXIT_CODE=0
+COMMAND C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\python.exe -B tools/week3/validate_research.py docs/evidence/week-3/research-full
+PASS cases=600 raw=16200 summary=1800 diagnostics=600 negative_tests=10 regenerated=False
+EXIT_CODE=0
+COMMAND C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\python.exe -B tools/week3/validate_optimization.py docs/evidence/week-3/optimization-full --research-manifest docs/evidence/week-3/research-full/manifest.csv
+PASS paired cases=622 raw=11196 summary=622
+EXIT_CODE=0
+COMMAND D:\School\DSA\dsa-kmp-string-matching\tmp\msys2-toolchain\msys64\ucrt64\bin\g++.exe -std=c++17 -O2 -Wall -Wextra -Wpedantic -Iinclude -Isrc -Itools/week3 -Ibaseline/include src/research_data.cpp src/week2_benchmark.cpp tools/week3/audit_fingerprints.cpp -o D:\School\DSA\dsa-kmp-string-matching\build\week4-clean-20261227T073128Z\fingerprints.exe
+EXIT_CODE=0
+COMMAND D:\School\DSA\dsa-kmp-string-matching\build\week4-clean-20261227T073128Z\fingerprints.exe > D:\School\DSA\dsa-kmp-string-matching\build\week4-clean-20261227T073128Z\fingerprints.csv
+EXIT_CODE=0 ROWS=716
+COMMAND C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\python.exe -B tools/week3/audit_benchmarks_independent.py --fingerprints D:\School\DSA\dsa-kmp-string-matching\build\week4-clean-20261227T073128Z\fingerprints.csv --output D:\School\DSA\dsa-kmp-string-matching\docs\evidence\week-4\benchmark-audit-20261227T073128Z.json
+OUTPUT_LINES=1
+EXIT_CODE=0
+AUDIT_JSON=D:\School\DSA\dsa-kmp-string-matching\docs\evidence\week-4\benchmark-audit-20261227T073128Z.json
+COMMAND C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\python.exe -B tools/week3/validate_phase3_docs.py
+PASS Markdown files=50 local_links=291 commit_links=3 SVG=valid source_blob=ea94dd13957828f6e2df4e0cc49616a469d78070
+EXIT_CODE=0
+RESULT=PASS
+UTC_END=2026-12-27T07:35:26.7046949Z
