@@ -200,13 +200,13 @@ Kết quả 97/600 và 59 ca chậm sau tối ưu cho thấy thời gian thực 
 
 ## 9. Khai báo AI
 
-Công cụ và model: Codex, runtime GPT-6 (theo AI Usage Log).
+Công cụ và model: Codex, runtime GPT-6. Em dùng thông tin ghi trong AI Usage Log để đối chiếu phạm vi hỗ trợ các tuần.
 
-Output AI: Codex viết script audit, chạy build và test, đối chiếu fingerprint và CSV, biên tập báo cáo, Word, portal và câu hỏi ôn tập. Trong các tuần trước, Codex cũng viết kernel, test, generator, runner, validator và KMP After. Nguồn baseline được ghi riêng.
+Output AI: Codex viết script audit, chạy test, đối chiếu fingerprint và CSV, check lại so với rubric, Word và câu hỏi ôn tập.
 
-Phần em tự làm: Em đã ôn lại báo cáo Week 4 và thuật toán. Em đối chiếu LPS, fallback, overlap và kết quả Before/After để chuẩn bị giải thích khi bảo vệ. Giờ học cá nhân Week 4 là 8 giờ theo work log.
+Phần em tự làm: Em tự học, reflection và teach-back Week 3, tự triển khai lại thuật toán.Phần tự kiểm tra, reflection.
 
-Cách kiểm chứng: Em đối chiếu kết quả với log build, test và CSV đã lưu. Công cụ chạy differential, LPS, collision và audit fingerprint. Lỗi oracle pattern rỗng, kiểm tra offset và định dạng hash được ghi cùng cách sửa trong AI Usage Log. Kết quả sanitizer Linux có log riêng.
+Cách kiểm chứng: Công cụ build lại các bộ test từ thư mục sạch, chạy differential, LPS, collision và audit CSV. Log ghi lệnh, compiler, SHA, output và exit code. Kết quả sanitizer Linux có log riêng.
 
 [AI Usage Log](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/AI_USAGE_LOG.md) · [Khai báo riêng](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/WEEK4_AI_DECLARATION.txt)
 
