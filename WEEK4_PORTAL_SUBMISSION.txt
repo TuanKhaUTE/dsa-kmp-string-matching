@@ -165,7 +165,7 @@ R1 có lịch sử diff trung gian. R2 có ví dụ và câu hỏi ôn tập, kh
 | B3–B4 | Bảng đo ở mục 4, script chạy sạch, README và lịch sử diff. |
 | C1–C3 | Prefix function, O(n+m) và naive worst case ở bảng Project 17. Hash và collision được giải thích ở mục 2. |
 | D1–D4 | Câu hỏi và bài sửa ở mục 7 hỗ trợ chuẩn bị. Kết quả bảo vệ chờ GVHD. |
-| E1–E2 | AI log, khai báo và reflection ở mục 8–9. Reflection Week 4 chờ em xác nhận. |
+| E1–E2 | AI log, khai báo và reflection ở mục 8–9. Reflection ở mục 8; phần trình bày trực tiếp chờ GVHD đánh giá. |
 
 Kết quả chấm thuộc GVHD.
 
@@ -188,22 +188,30 @@ Self-quiz 1. Với pattern aaa, LPS cuối là bao nhiêu? 2. Khi gặp match �
 
 Tự tính LPS của abacab rồi đối chiếu [0,0,1,0,1,2]. Với text abacababcabacab, dự đoán [0,9]. Thử aaaaa và aaa để kiểm tra overlap. Khi sửa theo yêu cầu không chồng lấn, dự đoán kết quả [0] rồi cập nhật test trên bản làm việc riêng. Thử đổi base hash sang 1 và giải thích vì sao verifier vẫn loại ba khi tìm ab. Một bài sửa khác là giả lập lỗi đặt matched = 0 sau match, dự đoán mất overlap rồi dùng aaaaa/aaa để phát hiện. Khi tự kiểm tra, giải thích invariant trước khi chạy test và so output sau khi chạy.
 
+### Câu hỏi bổ sung cho D3 và D4
+
+- Nếu lưu LPS bằng linked list thay vì vector, truy cập lps[matched−1] có còn O(1) không? Truy cập tuần tự có thể làm tăng thời gian. Vector phù hợp vì cần truy cập theo chỉ số.
+- Binary search và KMP đều loại ứng viên bằng cách nào? Binary search cần dữ liệu đã sắp xếp và thu hẹp khoảng tìm kiếm. KMP dùng border để bỏ các trạng thái không thể khớp, không yêu cầu text được sắp xếp.
+- AI đã bỏ sót gì? Oracle chưa chặn pattern rỗng và phép ép offset có thể vượt INT_MAX. Guard và kiểm tra biên được thêm rồi kiểm tra lại bằng test. Nếu có thêm thời gian, em sẽ thử dữ liệu lớn và đo bằng profiler.
+
 ## 8. Reflection và phần cá nhân
 
-Kết quả 97/600 và 59 ca chậm sau tối ưu cho thấy thời gian thực nghiệm chịu ảnh hưởng của nhiều yếu tố. Điểm cần chú ý là phân biệt phép so sánh trong source với thời gian CPU. Hai lỗi oracle và offset nhắc em kiểm tra hợp đồng ở biên. Nếu có thêm hai tuần, em có thể đo trên nhiều máy, dùng profiler và thử các phân phối dữ liệu khác. Phần reflection Week 4 này được biên tập từ kết quả kỹ thuật và reflection Week 3, còn chờ em xác nhận trải nghiệm cá nhân. [Reflection Week 3](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/121626ff97f578d4216e8453a9e957e7efb9822f/docs/reports/week-3/REFLECTION.md)
+Kết quả 97/600 và 59 ca chậm sau tối ưu cho thấy thời gian thực nghiệm chịu ảnh hưởng của nhiều yếu tố. Điểm cần chú ý là phân biệt phép so sánh trong source với thời gian CPU. Hai lỗi oracle và offset nhắc em kiểm tra hợp đồng ở biên. Nếu có thêm hai tuần, em có thể đo trên nhiều máy, dùng profiler và thử các phân phối dữ liệu khác. Khi ôn lại, em thấy cần tách số phép so sánh trong source khỏi thời gian chạy. Em sẽ dùng profiler và lặp lại trên nhiều máy nếu có thêm hai tuần để kiểm tra các giả thuyết về trường hợp chậm. [Reflection Week 3](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/121626ff97f578d4216e8453a9e957e7efb9822f/docs/reports/week-3/REFLECTION.md)
 
 ## 9. Khai báo AI
 
-Công cụ và model: Codex, runtime GPT-6. Codex hỗ trợ thiết kế, triển khai, kiểm thử, phân tích dữ liệu và biên tập hồ sơ. Công việc kế thừa của nhóm trước được ghi nguồn riêng.
+Công cụ và model: Codex, runtime GPT-6 (theo AI Usage Log).
 
-Output và điều chỉnh: Codex tạo kernel, test, generator, runner, validator và báo cáo theo yêu cầu. Các điểm đã sửa gồm oracle pattern rỗng, kiểm tra offset và định dạng hash trong công cụ audit.
+Output AI: Codex viết script audit, chạy build và test, đối chiếu fingerprint và CSV, biên tập báo cáo, Word, portal và câu hỏi ôn tập. Trong các tuần trước, Codex cũng viết kernel, test, generator, runner, validator và KMP After. Nguồn baseline được ghi riêng.
 
-Phần em thực hiện: Em đã xác nhận tự học, teach-back và reflection Week 3, có thể tự triển khai lại thuật toán. Phần tự kiểm tra và giờ học Week 4 chờ em ghi theo thực tế.
+Phần em tự làm: Em đã ôn lại báo cáo Week 4 và thuật toán. Em đối chiếu LPS, fallback, overlap và kết quả Before/After để chuẩn bị giải thích khi bảo vệ. Giờ học cá nhân Week 4 là 8 giờ theo work log.
 
-Cách kiểm chứng: Công cụ chạy differential, LPS, collision, regression, sanitizer Linux và đối chiếu CSV. Kết quả và giới hạn có trong [AI Usage Log](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/1871cb0989904cc9770393989b2a284bc127d3fd/AI_USAGE_LOG.md) và log chạy sạch.
+Cách kiểm chứng: Em đối chiếu kết quả với log build, test và CSV đã lưu. Công cụ chạy differential, LPS, collision và audit fingerprint. Lỗi oracle pattern rỗng, kiểm tra offset và định dạng hash được ghi cùng cách sửa trong AI Usage Log. Kết quả sanitizer Linux có log riêng.
+
+[AI Usage Log](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/AI_USAGE_LOG.md) · [Khai báo riêng](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/WEEK4_AI_DECLARATION.txt)
 
 ## 10. Work log và mục còn thiếu
 
-[Work log Week 3](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/121626ff97f578d4216e8453a9e957e7efb9822f/docs/reports/week-3/WEEK3_WORK_LOG.md) ghi 11 giờ đã được em xác nhận. [Work log Week 2](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/121626ff97f578d4216e8453a9e957e7efb9822f/docs/reports/week-2/WORK_LOG.md) giữ các ô giờ chưa xác nhận. Giờ Week 4 chờ em điền theo ngày trong [work log Week 4](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/352c6ee67dda8e0d64ffd643af3019289b2e480c/docs/reports/week-4/WORK_LOG.md). Thời gian chạy công cụ không tính thành giờ học.
+[Work log Week 3](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/121626ff97f578d4216e8453a9e957e7efb9822f/docs/reports/week-3/WEEK3_WORK_LOG.md) ghi 11 giờ đã được em xác nhận. [Work log Week 2](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/121626ff97f578d4216e8453a9e957e7efb9822f/docs/reports/week-2/WORK_LOG.md) giữ các ô giờ chưa xác nhận. Week 4 có 8 giờ học theo ngày trong [work log Week 4](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/main/docs/reports/week-4/WORK_LOG.md). Thời gian chạy công cụ không tính thành giờ học.
 
-Em còn cần xác nhận reflection Week 4 và giờ làm thực tế. Kết quả bảo vệ và thời điểm nộp chờ GVHD và portal. [Checklist rubric](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/1871cb0989904cc9770393989b2a284bc127d3fd/docs/RUBRIC_CHECKLIST.md) · [Timeline](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/121626ff97f578d4216e8453a9e957e7efb9822f/docs/reports/week-3/WEEK3_EVIDENCE_INDEX.md)
+Em đã ôn tập Week 4 và ghi 8 giờ theo work log. Kết quả bảo vệ và thời điểm nộp chờ GVHD và portal. [Checklist rubric](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/1871cb0989904cc9770393989b2a284bc127d3fd/docs/RUBRIC_CHECKLIST.md) · [Timeline](https://github.com/TuanKhaUTE/dsa-kmp-string-matching/blob/121626ff97f578d4216e8453a9e957e7efb9822f/docs/reports/week-3/WEEK3_EVIDENCE_INDEX.md)

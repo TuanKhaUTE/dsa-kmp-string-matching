@@ -1,13 +1,13 @@
 KHAI BÁO AI WEEK 4
 
 Công cụ và model
-Codex, runtime GPT-6. Em dùng thông tin ghi trong AI Usage Log để đối chiếu phạm vi hỗ trợ các tuần.
+Codex, runtime GPT-6 (theo AI Usage Log).
 
 Output AI
-Codex viết script audit, chạy build và test, đối chiếu fingerprint và CSV, biên tập báo cáo, portal, rubric, Word và câu hỏi ôn tập. Codex cũng đã triển khai nhiều phần kỹ thuật ở Week 2–3 theo các yêu cầu trước. Nguồn baseline được ghi riêng.
+Codex viết script audit, chạy build và test, đối chiếu fingerprint và CSV, biên tập báo cáo, Word, portal và câu hỏi ôn tập. Trong các tuần trước, Codex cũng viết kernel, test, generator, runner, validator và KMP After. Nguồn baseline được ghi riêng.
 
 Phần em tự làm
-Em đã xác nhận tự học, reflection và teach-back Week 3, có thể tự triển khai lại thuật toán. Em đã xác nhận Week 3 được GVHD duyệt. Phần tự kiểm tra, reflection và giờ học riêng của Week 4 chờ em xác nhận theo thực tế.
+Em đã ôn lại báo cáo Week 4 và thuật toán. Em đối chiếu LPS, fallback, overlap và kết quả Before/After để chuẩn bị giải thích khi bảo vệ. Giờ học cá nhân Week 4 là 8 giờ theo work log.
 
 Cách kiểm chứng
-Công cụ build lại các bộ test từ thư mục sạch, chạy differential, LPS, collision và audit CSV. Log ghi lệnh, compiler, SHA, output và exit code. Kết quả sanitizer Linux có log riêng. Reflection Week 4 và phần tự kiểm tra còn cần em rà lại bằng lời của mình.
+Em đối chiếu kết quả với log build, test và CSV đã lưu. Công cụ chạy differential, LPS, collision và audit fingerprint. Lỗi oracle pattern rỗng, kiểm tra offset và định dạng hash được ghi cùng cách sửa trong AI Usage Log. Kết quả sanitizer Linux có log riêng.

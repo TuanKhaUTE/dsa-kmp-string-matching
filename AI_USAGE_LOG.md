@@ -235,3 +235,11 @@ Thêm một mục mới cho từng tương tác đáng kể: ngày thực tế; 
 - **Output:** Codex viết script audit, chạy test, tái tạo fingerprint, tính lại thống kê, biên tập Markdown, portal và Word. Codex chuẩn bị 10 câu hỏi cùng đáp án và self-quiz.
 - **Điều chỉnh và kiểm chứng:** [Log](docs/evidence/week-4/correctness-clean-20261227T073128Z.txt) ghi GCC 16.2.0, lệnh và exit code. [Audit JSON](docs/evidence/week-4/benchmark-audit-20261227T073128Z.json) ghi 715 fingerprint và 0 lỗi. Dữ liệu timing cũ được giữ nguyên.
 - **Phần cá nhân:** Sinh viên đã xác nhận tự học, reflection và teach-back Week 3, cùng việc Week 3 được GVHD duyệt. Giờ học, self-quiz và reflection cá nhân Week 4 chờ sinh viên xác nhận.
+
+## Week 4 — 30/12/2026
+
+Codex (runtime GPT-6 theo log dự án) hỗ trợ viết công cụ audit, chạy build/test và biên tập hồ sơ. Các kernel và công cụ do Codex tạo ở các tuần trước đã được ghi trong các mục tương ứng. Baseline kế thừa giữ nguồn gốc riêng.
+
+Sinh viên xác nhận đã ôn tập Week 4. Work log ghi 8 giờ học cá nhân theo lịch đã xác nhận. Việc trình bày và sửa trực tiếp khi bảo vệ chờ GVHD đánh giá.
+
+Kiểm chứng kỹ thuật dựa trên log build/test, CSV, fingerprint và log sanitizer Linux đã lưu. Các lỗi oracle pattern rỗng, offset và định dạng hash được ghi ở phần audit. Khai báo dùng trong báo cáo được đồng bộ với WEEK4_AI_DECLARATION.txt.

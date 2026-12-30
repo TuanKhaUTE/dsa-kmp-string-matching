@@ -72,3 +72,12 @@ R1 KMP/overlap; R2 so sánh KMP/Naive; R3 Rabin–Karp/collision; R4 LPS propert
 | A5 | [Word](reports/week-4/DSA_Final_Report_Week4_KMP.docx) và [portal](../WEEK4_PORTAL_SUBMISSION.txt) đã chuẩn bị. Thời điểm nộp chờ portal ghi nhận. |
 
 R1 có diff trung gian, R2 có bài ôn và phần teach-back Week 3 đã được xác nhận, R3 đối chiếu source và test, R4 giữ attribution và thiếu dữ liệu nhóm khác, R5 có audit CSV và sanitizer, R6 ghi nguồn gốc thay đổi trong AI log. Các dấu hiệu dùng để chuẩn bị câu hỏi kiểm tra. Điểm và kết quả bảo vệ do GVHD đánh giá.
+
+## Week 4 — rà soát 30/12/2026
+
+- A1: Work log Week 4 ghi 8 giờ học cá nhân theo xác nhận của sinh viên, cùng evidence và lịch sử commit.
+- A2: Sinh viên xác nhận đã ôn tập Week 4. Câu hỏi và bài sửa trong mục 7 dùng để chuẩn bị. Bảo vệ trực tiếp chờ GVHD đánh giá.
+- A3: Khai báo AI trong mục 9 đồng bộ với WEEK4_AI_DECLARATION.txt; có output, phần cá nhân và cách kiểm chứng.
+- A4: Bảng Project 17 trong báo cáo liên hệ prefix function, O(n+m) và trường hợp xấu của Naive.
+- A5: REPORT.md, Word, portal và work log đã đồng bộ. Thời điểm nộp do portal ghi nhận.
+- B1–B4, C1–C3, D1–D4, E1–E2: xem bảng mapping trong báo cáo Week 4. Điểm bảo vệ và reflection được GVHD đánh giá theo thực tế.
